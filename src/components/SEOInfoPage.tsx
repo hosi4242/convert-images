@@ -1,6 +1,5 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect } from "react";
-import type { Language } from "@/i18n/languages";
 import LanguageSelector from "@/components/LanguageSelector";
 import { useI18n } from "@/i18n/I18nContext";
 import { faqItems, pages, practicalGuides, toolEntry, toolKeys, usageExamples, type PageKey } from "@/components/seoPageData";

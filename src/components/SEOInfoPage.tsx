@@ -5,7 +5,7 @@ import LanguageSelector from "@/components/LanguageSelector";
 import { useI18n } from "@/i18n/I18nContext";
 
 type PageKey =
-  | "image-converter" | "image-compressor" | "image-resizer" | "image-size-compare" | "image-dpi-calculator"
+  | "image-converter" | "image-compressor" | "image-resizer" | "image-size-compare" | "image-dpi-calculator" | "image-editor" | "batch-converter"
   | "qr-code" | "calculator" | "loan-calculator" | "installment-calculator" | "unit-converter" | "time-calculator"
   | "text-tools" | "text-cleaner" | "pdf-tools" | "about" | "privacy" | "terms" | "contact";
 

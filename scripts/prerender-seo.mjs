@@ -95,7 +95,7 @@ function buildTimerMetadata() {
 const vite = await createServer({ configFile: resolve("vite.config.ts"), server: { middlewareMode: true }, appType: "custom" });
 try {
   const [{ default: SEOInfoPage, getSEOPage }, { default: TimerPage }, { I18nProvider }] = await Promise.all([
-    vite.ssrLoadModule("/src/components/SEOInfoPage.tsx"),
+    vite.ssrLoadModule("/src/components/seoPageData.ts"),
     vite.ssrLoadModule("/src/components/TimerPage.tsx"),
     vite.ssrLoadModule("/src/i18n/I18nContext.tsx"),
   ]);

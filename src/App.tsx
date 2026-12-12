@@ -31,10 +31,14 @@ type ImageMode = "convert" | "compress" | "resize" | "edit" | "batch" | "compare
 type TextMode = "counter" | "cleaner";
 
 function App() {
-  if (window.location.pathname.replace(/\/$/,"") === "/timer") return <TimerPage />;
-  const seoPage = getSEOPage(window.location.pathname);
+  const pathname = window.location.pathname.replace(/\/$/, "");
+  if (pathname === "/timer") return <TimerPage />;
+  const seoPage = getSEOPage(pathname);
   if (seoPage) return <SEOInfoPage page={seoPage} />;
+  return <MainApp />;
+}
 
+function MainApp() {
   const { t, language } = useI18n();
   const ko = language === "ko";
   const copy = (k: string, e: string, j?: string, z?: string) => { void j; void z; return ko ? k : e; };

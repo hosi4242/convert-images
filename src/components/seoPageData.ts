@@ -1,4 +1,4 @@
-import { Calculator, FileText, Image as ImageIcon, Mail, QrCode, Ruler, Clock } from "lucide-react";
+import { Calculator, FileText, Image as ImageIcon, Mail, QrCode, Ruler, Clock, ShieldCheck, Type } from "lucide-react";
 import type { Language } from "@/i18n/languages";
 
 export type PageKey =

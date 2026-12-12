@@ -67,7 +67,7 @@ for (const route of routes) {
     const visibleFaqCount = (contentHtml.match(/<details\b/gi) ?? []).length;
     if (visibleFaqCount < 3) fail(route, `expected at least 3 visible FAQ entries; found ${visibleFaqCount}`);
 
-    const schemaMatch = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i);
+    const schemaMatch = html.match(/<script id="toolmingle-seo-jsonld" type="application\/ld\+json">([\s\S]*?)<\/script>/i);
     if (!schemaMatch) fail(route, "JSON-LD structured data is missing");
     let schema;
     try {

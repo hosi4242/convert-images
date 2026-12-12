@@ -51,6 +51,8 @@ function App() {
     "image-resizer": "resize",
     "image-size-compare": "compare",
     "image-dpi-calculator": "dpi",
+    "image-editor": "edit",
+    "batch-converter": "batch",
   }[requestedTool ?? ""] as ImageMode | undefined) ?? "convert");
   const [textMode, setTextMode] = useState<TextMode>(() => requestedTool === "text-cleaner" ? "cleaner" : "counter");
   const calculatorMode = ({

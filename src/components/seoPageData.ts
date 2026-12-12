@@ -292,12 +292,14 @@ const extendedFaqs: typeof faqItems = {
     ko: [
       {q:"한글 글자 수와 바이트 수가 다른 이유는 무엇인가요?",a:"글자 수는 입력된 문자 개수를 세고, UTF-8 바이트 수는 문자를 인코딩했을 때 필요한 바이트를 셉니다. 한글 한 글자는 일반적으로 UTF-8에서 3바이트이므로 두 값이 다를 수 있습니다."},
       {q:"공백과 줄바꿈도 계산에 포함되나요?",a:"입력한 텍스트를 기준으로 계산하므로 공백과 줄바꿈도 결과에 영향을 줄 수 있습니다. 특정 서비스의 글자 수 제한과 비교할 때는 해당 서비스가 공백·이모지·줄바꿈을 세는 방식을 확인하세요."},
-      {q:"입력한 텍스트가 서버로 전송되나요?",a:"글자 수와 바이트 수 계산은 브라우저에서 수행되며 입력 텍스트를 계산 목적으로 서버에 보내지 않습니다."}
+      {q:"입력한 텍스트가 서버로 전송되나요?",a:"글자 수와 바이트 수 계산은 브라우저에서 수행되며 입력 텍스트를 계산 목적으로 서버에 보내지 않습니다."},
+      {q:"이모지나 특수문자는 어떻게 계산되나요?",a:"글자 수는 JavaScript 문자열 길이를 기준으로 하므로 일부 이모지처럼 UTF-16 코드 단위 여러 개로 표현되는 문자는 2 이상으로 계산될 수 있습니다. 바이트 수는 UTF-8 인코딩 결과를 기준으로 합니다."}
     ],
     en: [
       {q:"Why are Korean character count and byte count different?",a:"Character count measures the number of characters, while UTF-8 byte count measures the encoded data length. A Korean syllable commonly uses three bytes in UTF-8, so the totals can differ."},
       {q:"Are spaces and line breaks included?",a:"The calculation is based on the text you enter, so spaces and line breaks can affect the result. Check how the destination service counts spaces, emoji, and line breaks before relying on a limit."},
-      {q:"Is my text sent to a server?",a:"Character and byte counting run in your browser; the entered text is not sent to a server for counting."}
+      {q:"Is my text sent to a server?",a:"Character and byte counting run in your browser; the entered text is not sent to a server for counting."},
+      {q:"How are emoji and special characters counted?",a:"Character count follows JavaScript string length, so some emoji represented by multiple UTF-16 code units may count as more than one. Byte count is based on the UTF-8 encoded result."}
     ]
   },
   "text-cleaner": {

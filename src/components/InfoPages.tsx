@@ -24,8 +24,8 @@ export default function InfoPages({ page, onBack }: { page: Page; onBack: () => 
          ko ? "파일을 선택하기 전에 각 도구의 처리 안내를 확인하세요. 브라우저에서 로컬 처리하는 기능은 파일을 변환 목적으로 외부 서버에 전송하지 않도록 설계되어 있습니다. 광고 및 방문 통계 등 외부 서비스는 별도로 적용될 수 있으며 자세한 내용은 개인정보처리방침에 안내합니다."
            : "Check each tool's processing note before selecting a file. Tools designed for local browser processing do not send files to an external server for conversion. Advertising and analytics services may operate separately; see the Privacy Policy for details."],
         [ko ? "운영 및 개선" : "Maintenance and feedback",
-         ko ? "기능의 정확성, 호환성, 사용 편의성을 지속적으로 점검하고 개선합니다. 모든 환경에서 결과를 보장할 수는 없으므로 중요한 작업은 원본을 보관하고 결과를 확인하세요. 오류나 개선 의견은 문의 페이지의 이메일로 보내주세요. 도구별 안내와 사용 예시를 먼저 살펴보면 입력 조건과 결과의 의미를 이해하는 데 도움이 됩니다."
-           : "We aim to improve usability, compatibility and reliability over time. Results cannot be guaranteed in every environment, so keep a copy of important originals and verify outputs. Please use the Contact page to report a problem or suggest an improvement. Reviewing each tool's guide and examples can also help clarify its input requirements and the meaning of its results."]
+         ko ? "기능의 정확성, 호환성, 사용 편의성을 지속적으로 점검하고 개선합니다. 모든 환경에서 결과를 보장할 수는 없으므로 중요한 작업은 원본을 보관하고 결과를 확인하세요. 오류나 개선 의견은 문의 페이지의 이메일로 보내주세요. 도구별 안내와 사용 예시를 먼저 살펴보면 입력 조건과 결과의 의미를 이해하는 데 도움이 됩니다. 파일을 처리하기 전에는 지원 형식과 예상 결과를 확인하고, 변환 후에는 파일이 정상적으로 열리는지 점검해 주세요."
+           : "We aim to improve usability, compatibility and reliability over time. Results cannot be guaranteed in every environment, so keep a copy of important originals and verify outputs. Please use the Contact page to report a problem or suggest an improvement. Reviewing each tool's guide and examples can also help clarify its input requirements and the meaning of its results. Before processing a file, check the supported formats and expected output, then open the result to confirm it works as intended."]
       ]
     },
     privacy: {

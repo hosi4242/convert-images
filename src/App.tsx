@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useCallback, useEffect } from "react";
+import { lazy, Suspense, useState, useCallback } from "react";
 import { AlertCircle, Home, Image as ImageIcon, QrCode, Calculator, Type, FileText, Clock3, Sparkles, ShieldCheck } from "lucide-react";
 import UploadBox from "@/components/UploadBox";
 import ConversionSettings from "@/components/ConversionSettings";
@@ -31,13 +31,17 @@ type ImageMode = "convert" | "compress" | "resize" | "edit" | "batch" | "compare
 type TextMode = "counter" | "cleaner";
 
 function App() {
-  if (window.location.pathname.replace(/\/$/,"") === "/timer") return <TimerPage />;
-  const seoPage = getSEOPage(window.location.pathname);
+  const pathname = window.location.pathname.replace(/\/$/, "");
+  if (pathname === "/timer") return <TimerPage />;
+  const seoPage = getSEOPage(pathname);
   if (seoPage) return <SEOInfoPage page={seoPage} />;
+  return <MainApp />;
+}
 
+function MainApp() {
   const { t, language } = useI18n();
   const ko = language === "ko";
-  const copy = (k: string, e: string, _j?: string, _z?: string) => ko ? k : e;
+  const copy = (k: string, e: string, j?: string, z?: string) => { void j; void z; return ko ? k : e; };
   const requestedTool = new URLSearchParams(window.location.search).get("tool");
   const [category, setCategory] = useState<Category>(() => {
     if (requestedTool === "qr-code") return "qr";
@@ -51,6 +55,8 @@ function App() {
     "image-resizer": "resize",
     "image-size-compare": "compare",
     "image-dpi-calculator": "dpi",
+    "image-editor": "edit",
+    "batch-converter": "batch",
   }[requestedTool ?? ""] as ImageMode | undefined) ?? "convert");
   const [textMode, setTextMode] = useState<TextMode>(() => requestedTool === "text-cleaner" ? "cleaner" : "counter");
   const calculatorMode = ({
@@ -335,6 +341,8 @@ function App() {
               ["/image-converter", ko ? "이미지 변환" : "Image conversion"],
               ["/image-compressor", ko ? "이미지 압축" : "Image compression"],
               ["/image-resizer", ko ? "이미지 크기 조절" : "Image resizing"],
+              ["/image-editor", ko ? "이미지 편집" : "Image editor"],
+              ["/batch-converter", ko ? "일괄 변환" : "Batch conversion"],
               ["/qr-code", ko ? "QR코드" : "QR code"],
               ["/calculator", ko ? "계산기" : "Calculator"],
               ["/timer", ko ? "온라인 타이머" : "Online timer"],

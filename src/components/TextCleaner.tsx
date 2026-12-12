@@ -23,7 +23,7 @@ export default function TextCleaner() {
     return lines.join("\n");
   }, [text, removeBlank, removeDuplicate, trimLines, collapseSpaces]);
 
-  const copy = async () => { if (!cleaned) return; try { await navigator.clipboard.writeText(cleaned); } catch {} };
+  const copy = async () => { if (!cleaned) return; try { await navigator.clipboard.writeText(cleaned); } catch { window.alert(ko ? "클립보드에 복사할 수 없습니다. 결과를 직접 선택해 복사해 주세요." : "Clipboard access is unavailable. Select and copy the result manually."); } };
 
   return (
     <section className="rounded-2xl border border-white/60 bg-white/80 p-4 shadow-md backdrop-blur-sm sm:p-5">

@@ -6,6 +6,8 @@
   <url><loc>https://toolmingle.dev/image-resizer</loc><priority>0.9</priority></url>
   <url><loc>https://toolmingle.dev/image-size-compare</loc><priority>0.9</priority></url>
   <url><loc>https://toolmingle.dev/image-dpi-calculator</loc><priority>0.8</priority></url>
+  <url><loc>https://toolmingle.dev/image-editor</loc><priority>0.9</priority></url>
+  <url><loc>https://toolmingle.dev/batch-converter</loc><priority>0.9</priority></url>
   <url><loc>https://toolmingle.dev/qr-code</loc><priority>0.9</priority></url>
   <url><loc>https://toolmingle.dev/calculator</loc><priority>0.8</priority></url>
   <url><loc>https://toolmingle.dev/loan-calculator</loc><priority>0.8</priority></url>

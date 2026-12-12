@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   validate:
@@ -34,6 +34,8 @@ jobs:
 
   refresh-lockfile:
     name: Refresh dependency lockfile (one-time branch maintenance)
+    permissions:
+      contents: write
     if: github.event_name == 'pull_request' && github.event.action == 'synchronize'
     runs-on: ubuntu-latest
     steps:

@@ -15,9 +15,9 @@ const toolRoutes = new Set(routes.filter((route) =>
 
 function visibleText(html) {
   return html
-    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
-    .replace(/<!--[\\s\\S]*?-->/g, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;|&#160;/g, " ")
     .replace(/&amp;/g, "&")
@@ -25,17 +25,17 @@ function visibleText(html) {
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
 function fail(route, reason) {
-  throw new Error(`${route}: ${reason}`);
+  throw new Error(\`\${route}: \${reason}\`);
 }
 
 let checkedToolPages = 0;
 for (const route of routes) {
-  const file = resolve("dist", `${route.slice(1)}.html`);
+  const file = resolve("dist", \`\${route.slice(1)}.html\`);
   let html;
   try {
     html = await readFile(file, "utf8");
@@ -43,20 +43,20 @@ for (const route of routes) {
     fail(route, "prerendered HTML file is missing");
   }
 
-  const canonical = `https://toolmingle.dev${route}`;
-  if (!html.includes(`href="${canonical}"`)) fail(route, "route-specific canonical URL is missing");
+  const canonical = \`https://toolmingle.dev\${route}\`;
+  if (!html.includes(\`href="\${canonical}"\`)) fail(route, "route-specific canonical URL is missing");
 
-  const h1Matches = [...html.matchAll(/<h1\\b[^>]*>([\\s\\S]*?)<\\/h1>/gi)];
+  const h1Matches = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
   if (h1Matches.length !== 1 || !visibleText(h1Matches[0][1])) {
-    fail(route, `expected exactly one non-empty H1; found ${h1Matches.length}`);
+    fail(route, \`expected exactly one non-empty H1; found \${h1Matches.length}\`);
   }
 
-  const articleMatch = html.match(/<article\\b[^>]*>([\\s\\S]*?)<\\/article>/i);
-  const contentHtml = articleMatch?.[1] ?? html.match(/<main\\b[^>]*>([\\s\\S]*?)<\\/main>/i)?.[1] ?? "";
+  const articleMatch = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i);
+  const contentHtml = articleMatch?.[1] ?? html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
   const contentLength = visibleText(contentHtml).length;
   const minimumLength = toolRoutes.has(route) ? 500 : 180;
   if (contentLength < minimumLength) {
-    fail(route, `visible main content is too short (${contentLength} chars; minimum ${minimumLength})`);
+    fail(route, \`visible main content is too short (\${contentLength} chars; minimum \${minimumLength})\`);
   }
 
   if (toolRoutes.has(route)) {
@@ -64,10 +64,10 @@ for (const route of routes) {
     if (!/사용 예시|Examples/i.test(contentHtml)) fail(route, "usage examples heading is absent from prerendered HTML");
     if (!/자주 묻는 질문|Frequently asked questions/i.test(contentHtml)) fail(route, "FAQ heading is absent from prerendered HTML");
 
-    const visibleFaqCount = (contentHtml.match(/<details\\b/gi) ?? []).length;
-    if (visibleFaqCount < 3) fail(route, `expected at least 3 visible FAQ entries; found ${visibleFaqCount}`);
+    const visibleFaqCount = (contentHtml.match(/<details\b/gi) ?? []).length;
+    if (visibleFaqCount < 3) fail(route, \`expected at least 3 visible FAQ entries; found \${visibleFaqCount}\`);
 
-    const schemaMatch = html.match(/<script[^>]*type="application\\/ld\\+json"[^>]*>([\\s\\S]*?)<\\/script>/i);
+    const schemaMatch = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i);
     if (!schemaMatch) fail(route, "JSON-LD structured data is missing");
     let schema;
     try {
@@ -79,11 +79,11 @@ for (const route of routes) {
     const faqSchema = graph.find((item) => item["@type"] === "FAQPage");
     const schemaFaqCount = faqSchema?.mainEntity?.length ?? 0;
     if (schemaFaqCount !== visibleFaqCount) {
-      fail(route, `visible FAQ count (${visibleFaqCount}) does not match FAQ structured data (${schemaFaqCount})`);
+      fail(route, \`visible FAQ count (\${visibleFaqCount}) does not match FAQ structured data (\${schemaFaqCount})\`);
     }
   }
 
-  console.log(`Prerender content verified: ${route} (${contentLength} visible characters)`);
+  console.log(\`Prerender content verified: \${route} (\${contentLength} visible characters)\`);
 }
 
-console.log(`Prerender content verification passed: ${routes.length} routes, ${checkedToolPages} tool pages`);
+console.log(\`Prerender content verification passed: \${routes.length} routes, \${checkedToolPages} tool pages\`);

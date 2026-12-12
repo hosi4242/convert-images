@@ -6,7 +6,7 @@ import { dirname, resolve } from "node:path";
 
 const routes = [
   "/image-converter", "/image-compressor", "/image-resizer",
-  "/image-size-compare", "/image-dpi-calculator", "/qr-code",
+  "/image-size-compare", "/image-dpi-calculator", "/image-editor", "/batch-converter", "/qr-code",
   "/calculator", "/loan-calculator", "/installment-calculator",
   "/unit-converter", "/time-calculator", "/text-tools",
   "/text-cleaner", "/pdf-tools", "/about", "/privacy",

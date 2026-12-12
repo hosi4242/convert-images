@@ -25,7 +25,7 @@ export default function ImageEditor({ uploadedImage, onReset }: Props) {
     setAngle(0); setFlipX(false); setFlipY(false); setCrop(false);
     setX(0); setY(0); setWidth(uploadedImage.width); setHeight(uploadedImage.height);
     setResult(null); setResultBlob(null); setError("");
-  }, [uploadedImage.file]);
+  }, [uploadedImage.file, uploadedImage.width, uploadedImage.height]);
 
   const outputFormat = getResizeOutputFormat(uploadedImage.file);
   const extension = outputFormat === "jpeg" ? "jpg" : outputFormat;
@@ -34,11 +34,6 @@ export default function ImageEditor({ uploadedImage, onReset }: Props) {
     return `rotate(${angle}deg) scaleX(${sx}) scaleY(${sy})`;
   }, [angle, flipX, flipY]);
 
-  const resetEdit = () => {
-    setAngle(0); setFlipX(false); setFlipY(false); setCrop(false);
-    setX(0); setY(0); setWidth(uploadedImage.width); setHeight(uploadedImage.height);
-    setResult(null); setResultBlob(null); setError("");
-  };
 
   const apply = async () => {
     setError("");

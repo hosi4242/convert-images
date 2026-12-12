@@ -94,11 +94,13 @@ function buildTimerMetadata() {
 
 const vite = await createServer({ configFile: resolve("vite.config.ts"), server: { middlewareMode: true }, appType: "custom" });
 try {
-  const [{ default: SEOInfoPage, getSEOPage }, { default: TimerPage }, { I18nProvider }] = await Promise.all([
+  const [{ default: SEOInfoPage }, seoPageData, { default: TimerPage }, { I18nProvider }] = await Promise.all([
     vite.ssrLoadModule("/src/components/SEOInfoPage.tsx"),
+    vite.ssrLoadModule("/src/components/seoPageData.ts"),
     vite.ssrLoadModule("/src/components/TimerPage.tsx"),
     vite.ssrLoadModule("/src/i18n/I18nContext.tsx"),
   ]);
+  const { getSEOPage, getSEOPageMetadata } = seoPageData;
   const template = await readFile(resolve("dist/index.html"), "utf8");
 
   for (const route of routes) {
@@ -123,8 +125,7 @@ try {
     if (timer) {
       ({ title, description, canonical, schema } = timer);
     } else {
-      const pageData = await vite.ssrLoadModule("/src/components/SEOInfoPage.tsx");
-      const data = pageData.getSEOPageMetadata(pageKey, language);
+      const data = getSEOPageMetadata(pageKey, language);
       title = data.title;
       description = data.description;
       canonical = siteUrl + route;

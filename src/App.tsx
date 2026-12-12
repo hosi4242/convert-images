@@ -337,6 +337,8 @@ function App() {
               ["/image-converter", ko ? "이미지 변환" : "Image conversion"],
               ["/image-compressor", ko ? "이미지 압축" : "Image compression"],
               ["/image-resizer", ko ? "이미지 크기 조절" : "Image resizing"],
+              ["/image-editor", ko ? "이미지 편집" : "Image editor"],
+              ["/batch-converter", ko ? "일괄 변환" : "Batch conversion"],
               ["/qr-code", ko ? "QR코드" : "QR code"],
               ["/calculator", ko ? "계산기" : "Calculator"],
               ["/timer", ko ? "온라인 타이머" : "Online timer"],

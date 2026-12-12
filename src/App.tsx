@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useCallback, useEffect } from "react";
+import { lazy, Suspense, useState, useCallback } from "react";
 import { AlertCircle, Home, Image as ImageIcon, QrCode, Calculator, Type, FileText, Clock3, Sparkles, ShieldCheck } from "lucide-react";
 import UploadBox from "@/components/UploadBox";
 import ConversionSettings from "@/components/ConversionSettings";
@@ -37,7 +37,7 @@ function App() {
 
   const { t, language } = useI18n();
   const ko = language === "ko";
-  const copy = (k: string, e: string, _j?: string, _z?: string) => ko ? k : e;
+  const copy = (k: string, e: string, j?: string, z?: string) => { void j; void z; return ko ? k : e; };
   const requestedTool = new URLSearchParams(window.location.search).get("tool");
   const [category, setCategory] = useState<Category>(() => {
     if (requestedTool === "qr-code") return "qr";

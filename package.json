@@ -8,7 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit -p tsconfig.app.json && vite build && node scripts/prerender-seo.mjs",
+    "build": "tsc --noEmit -p tsconfig.app.json && vite build && node scripts/prerender-seo.mjs && node scripts/verify-prerender-content.mjs",
+    "verify:prerender-content": "node scripts/verify-prerender-content.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",

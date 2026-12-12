@@ -214,6 +214,134 @@ export const faqItems: Partial<Record<PageKey, Partial<Record<Lang, QAItem[]>>>>
   "pdf-tools": { ko:[{q:"PDF 작업도 브라우저에서 처리되나요?",a:"지원되는 PDF 작업은 브라우저에서 처리하도록 설계되어 있습니다. 중요한 문서는 처리 후 결과를 확인하고 원본을 별도로 보관하세요."}], en:[{q:"Are PDF operations processed in the browser?",a:"Supported PDF operations are designed to run in the browser. Check important documents after processing and keep the original separately."}] }
 };
 
+
+const extendedFaqs: typeof faqItems = {
+  "qr-code": {
+    ko: [
+      {q:"어떤 종류의 QR 코드를 만들 수 있나요?",a:"URL, 일반 텍스트, 이메일 주소, 전화번호, Wi-Fi 접속 정보를 선택해 만들 수 있습니다. 입력 유형에 맞는 정보가 정확한지 확인한 뒤 생성하세요."},
+      {q:"Wi-Fi QR 코드에 비밀번호가 포함되나요?",a:"네. Wi-Fi 접속용 QR 코드에는 입력한 네트워크 이름과 보안 방식, 비밀번호 정보가 인코딩됩니다. 공개 장소에 게시하면 주변 사람이 네트워크에 접속할 수 있으므로 공유 범위를 고려하세요."},
+      {q:"QR 코드를 인쇄하기 전에 무엇을 확인해야 하나요?",a:"다운로드한 PNG를 실제 인쇄 크기로 출력하거나 화면에 표시해 여러 스마트폰으로 스캔해 보세요. 주변 여백이 잘리지 않았는지, 인쇄 후에도 명암 대비가 충분한지, 연결 주소와 입력 내용이 맞는지 확인하세요."}
+    ],
+    en: [
+      {q:"What types of QR codes can I create?",a:"You can create codes for URLs, plain text, email addresses, phone numbers, and Wi-Fi connection details. Check the entered information before generating the code."},
+      {q:"Does a Wi-Fi QR code contain the password?",a:"Yes. A Wi-Fi QR code encodes the network name, security type, and password you enter. Anyone who can scan a publicly displayed code may be able to join that network, so consider where you share it."},
+      {q:"What should I check before printing a QR code?",a:"Test the downloaded PNG at its intended print size with more than one phone if possible. Check that the quiet zone is not cropped, contrast remains clear, and the encoded URL or text is correct."}
+    ]
+  },
+  "calculator": {
+    ko: [
+      {q:"할인율과 할인 금액은 어떻게 계산하나요?",a:"할인 금액은 기준 가격에 할인율을 곱한 뒤 100으로 나눠 계산하고, 최종 가격은 기준 가격에서 할인 금액을 뺍니다. 예를 들어 20,000원에 15% 할인을 적용하면 3,000원이 할인되어 17,000원입니다."},
+      {q:"부가세 포함 금액과 별도 금액을 구분해야 하나요?",a:"네. 입력한 가격이 부가세 포함인지 별도인지에 따라 해석이 달라집니다. 이 도구의 계산 결과는 입력값을 바탕으로 한 참고값이므로 실제 세금 신고나 거래에는 적용되는 세율과 과세 기준을 확인하세요."},
+      {q:"마진율과 원가 대비 인상률은 같은 뜻인가요?",a:"같지 않습니다. 마진율은 이익을 판매가로 나눈 비율이고, 원가 대비 인상률은 이익을 원가로 나눈 비율입니다. 같은 판매가와 원가라도 두 비율은 서로 다를 수 있습니다."}
+    ],
+    en: [
+      {q:"How are a discount amount and discounted price calculated?",a:"The discount amount is the original price multiplied by the discount rate and divided by 100. Subtract that amount from the original price. For example, 15% off 20,000 means 3,000 off and a final price of 17,000."},
+      {q:"Should I distinguish VAT-inclusive and VAT-exclusive prices?",a:"Yes. The meaning of a result depends on whether the entered price includes VAT. Treat the calculation as an estimate and verify the applicable tax rate and rules for actual transactions or filings."},
+      {q:"Are profit margin and markup the same?",a:"No. Profit margin divides profit by the selling price, while markup divides profit by cost. The percentages can differ even when they use the same cost and selling price."}
+    ]
+  },
+  "loan-calculator": {
+    ko: [
+      {q:"이 계산기는 어떤 상환 방식을 기준으로 하나요?",a:"입력한 원금과 연이율, 기간을 바탕으로 매월 같은 금액을 내는 원리금균등 상환액을 추정합니다. 원금균등이나 만기일시상환 등 다른 방식의 실제 상환액과는 다릅니다."},
+      {q:"금리가 0%이면 어떻게 계산하나요?",a:"이자 없이 원금을 전체 상환 개월 수로 나눈 월 납입액을 계산합니다. 실제 대출에는 별도 수수료나 부대 비용이 있을 수 있습니다."},
+      {q:"계산 결과가 은행의 실제 상환액과 다른 이유는 무엇인가요?",a:"실제 상품은 금리 적용일, 일수 계산, 우대금리, 수수료, 상환 일정과 중도상환 조건 등이 다를 수 있습니다. 계약 전 금융기관의 상환 일정표와 총 비용을 확인하세요."}
+    ],
+    en: [
+      {q:"Which repayment method does this calculator estimate?",a:"It estimates equal monthly payments using the principal, annual rate, and term. Actual payments under equal-principal or bullet repayment schedules will differ."},
+      {q:"What happens when the interest rate is 0%?",a:"The principal is divided by the total number of monthly payments, with no interest added. A real loan may still include separate fees or other costs."},
+      {q:"Why might the result differ from a bank's payment schedule?",a:"Lenders may use different rate dates, day-count conventions, promotional rates, fees, payment dates, or early-repayment terms. Review the lender's official schedule and total borrowing cost before signing."}
+    ]
+  },
+  "installment-calculator": {
+    ko: [
+      {q:"할부 계산은 어떤 방식으로 월 납입액을 추정하나요?",a:"입력한 원금과 연이율을 월이율로 환산하고 개월 수를 적용해 매월 같은 금액을 내는 방식으로 추정합니다."},
+      {q:"무이자 할부 행사도 계산할 수 있나요?",a:"금리를 0으로 입력하면 이자를 제외하고 원금을 개월 수로 나눈 금액을 확인할 수 있습니다. 다만 카드사별 행사 조건이나 별도 수수료는 반영되지 않을 수 있습니다."},
+      {q:"실제 카드 명세서 금액과 다를 수 있나요?",a:"네. 카드사 수수료, 무이자·부분 무이자 조건, 첫 결제일과 청구 규칙에 따라 실제 금액이 달라질 수 있으므로 결제 화면의 안내를 확인하세요."}
+    ],
+    en: [
+      {q:"How does the installment calculator estimate monthly payments?",a:"It converts the entered annual rate to a monthly rate and estimates equal monthly payments over the selected number of months."},
+      {q:"Can I estimate an interest-free installment plan?",a:"Entering 0% estimates the principal divided by the number of months. Issuer-specific promotions or separate fees may not be included."},
+      {q:"Can the result differ from my card statement?",a:"Yes. Issuer fees, promotional or partial-interest-free terms, the first payment date, and billing rules can change the actual amount. Check the payment terms shown by your card provider."}
+    ]
+  },
+  "unit-converter": {
+    ko: [
+      {q:"어떤 단위 범주를 변환할 수 있나요?",a:"길이, 무게, 면적, 부피, 온도, 데이터 용량 범주의 지원 단위를 변환할 수 있습니다. 면적에는 평 단위도 포함되므로 해외 단위와 비교할 때 기준을 확인하세요."},
+      {q:"데이터 용량은 1000과 1024 중 어느 기준인가요?",a:"이 도구는 KB부터 상위 데이터 단위로 올라갈 때 1024 기준을 사용합니다. 저장장치 제조사나 네트워크 서비스가 1000 기준을 사용하는 경우 표시값이 다를 수 있습니다."},
+      {q:"온도 변환도 단순히 곱하거나 나누나요?",a:"아닙니다. 섭씨·화씨·켈빈은 기준점과 간격이 다르므로 각 온도 단위에 맞는 변환식을 적용합니다."}
+    ],
+    en: [
+      {q:"Which unit categories can I convert?",a:"Supported categories include length, weight, area, volume, temperature, and data size. Area conversions include pyeong, so check the unit convention when comparing international measurements."},
+      {q:"Does the data converter use 1,000 or 1,024 steps?",a:"This tool uses 1,024-based steps from KB to larger data units. Storage manufacturers and network services may use decimal 1,000-based units, which can produce different displayed values."},
+      {q:"Is temperature converted by simply multiplying or dividing?",a:"No. Celsius, Fahrenheit, and Kelvin have different zero points and scales, so the conversion uses the appropriate temperature formulas."}
+    ]
+  },
+  "time-calculator": {
+    ko: [
+      {q:"자정을 넘는 시간도 계산할 수 있나요?",a:"종료 시각이 시작 시각보다 이르면 다음 날 종료된 것으로 간주합니다. 예를 들어 22:30부터 01:00까지는 2시간 30분으로 계산됩니다."},
+      {q:"휴식 시간을 빼고 실제 작업 시간을 확인할 수 있나요?",a:"휴식 시간을 분 단위로 입력하면 전체 시간에서 해당 시간을 제외한 결과를 확인할 수 있습니다. 입력한 휴식 시간이 전체 구간보다 길지 않은지 확인하세요."},
+      {q:"며칠에 걸친 근무 시간도 계산하나요?",a:"이 도구는 시작·종료 시각 사이의 하루 경계 계산을 위한 간단한 도구이며, 여러 날짜에 걸친 교대 근무나 복잡한 근태 기록에는 적합하지 않습니다."}
+    ],
+    en: [
+      {q:"Can it calculate a time interval that crosses midnight?",a:"Yes. If the end time is earlier than the start time, it is treated as the following day. For example, 22:30 to 01:00 is 2 hours and 30 minutes."},
+      {q:"Can I subtract a break from the total duration?",a:"Enter the break in minutes to subtract it from the elapsed time. Make sure the break is not longer than the full interval."},
+      {q:"Can it calculate shifts spanning several days?",a:"It is a simple time-of-day calculator with support for crossing midnight, not a full timesheet tool for multi-day shifts or complex attendance records."}
+    ]
+  },
+  "text-tools": {
+    ko: [
+      {q:"한글 글자 수와 바이트 수가 다른 이유는 무엇인가요?",a:"글자 수는 입력된 문자 개수를 세고, UTF-8 바이트 수는 문자를 인코딩했을 때 필요한 바이트를 셉니다. 한글 한 글자는 일반적으로 UTF-8에서 3바이트이므로 두 값이 다를 수 있습니다."},
+      {q:"공백과 줄바꿈도 계산에 포함되나요?",a:"입력한 텍스트를 기준으로 계산하므로 공백과 줄바꿈도 결과에 영향을 줄 수 있습니다. 특정 서비스의 글자 수 제한과 비교할 때는 해당 서비스가 공백·이모지·줄바꿈을 세는 방식을 확인하세요."},
+      {q:"입력한 텍스트가 서버로 전송되나요?",a:"글자 수와 바이트 수 계산은 브라우저에서 수행되며 입력 텍스트를 계산 목적으로 서버에 보내지 않습니다."}
+    ],
+    en: [
+      {q:"Why are Korean character count and byte count different?",a:"Character count measures the number of characters, while UTF-8 byte count measures the encoded data length. A Korean syllable commonly uses three bytes in UTF-8, so the totals can differ."},
+      {q:"Are spaces and line breaks included?",a:"The calculation is based on the text you enter, so spaces and line breaks can affect the result. Check how the destination service counts spaces, emoji, and line breaks before relying on a limit."},
+      {q:"Is my text sent to a server?",a:"Character and byte counting run in your browser; the entered text is not sent to a server for counting."}
+    ]
+  },
+  "text-cleaner": {
+    ko: [
+      {q:"중복 줄 제거는 어떤 줄을 남기나요?",a:"같은 내용의 줄이 반복되면 첫 번째 줄을 남기고 뒤에 나오는 동일한 줄을 제거합니다. 대소문자나 문장부호가 다른 줄은 서로 다른 내용으로 취급될 수 있습니다."},
+      {q:"빈 줄을 모두 제거해야 하나요?",a:"아닙니다. 문단 구분이 필요한 글이라면 빈 줄을 유지하고, 목록이나 데이터처럼 줄 간격이 불필요한 경우에만 빈 줄 제거를 선택하세요."},
+      {q:"정리한 텍스트를 바로 게시해도 되나요?",a:"정리 후 문단, 목록, 코드 조각, 표처럼 줄바꿈이 의미를 갖는 부분이 유지됐는지 확인한 다음 복사하거나 저장하세요."}
+    ],
+    en: [
+      {q:"Which lines remain when duplicate lines are removed?",a:"The first occurrence is kept and later identical lines are removed. Lines with different capitalization or punctuation may be treated as different text."},
+      {q:"Should I remove every blank line?",a:"Not necessarily. Keep blank lines when they separate paragraphs; remove them only when line spacing is unnecessary, such as in some lists or data."},
+      {q:"Can I publish the cleaned text immediately?",a:"Review the result first, especially paragraph breaks, lists, code snippets, and tables where line breaks may carry meaning."}
+    ]
+  },
+  "pdf-tools": {
+    ko: [
+      {q:"이미지로 PDF를 만들 때 어떤 이미지 형식을 사용할 수 있나요?",a:"현재 이미지에서 PDF 만들기 기능은 JPG와 PNG 이미지를 지원합니다. 다른 형식은 먼저 이미지 변환 도구에서 지원되는 형식으로 바꾼 뒤 사용하세요."},
+      {q:"PDF 페이지를 합치거나 순서를 바꿀 수 있나요?",a:"여러 PDF를 선택해 하나로 합칠 수 있고, 페이지 관리 기능에서 선택한 페이지를 삭제하거나 순서를 변경할 수 있습니다. 저장 전 페이지 순서를 다시 확인하세요."},
+      {q:"PDF 분할은 어떤 방식으로 진행되나요?",a:"시작 페이지와 끝 페이지를 지정해 해당 범위의 새 PDF를 만들 수 있습니다. 입력한 페이지 번호가 문서의 실제 페이지 수 안에 있는지 확인하세요."},
+      {q:"PDF 파일의 내용을 서버에 업로드하나요?",a:"지원되는 PDF 작업은 브라우저에서 처리하도록 설계되어 있습니다. 민감한 문서는 작업 전후에 파일을 직접 확인하고 원본을 별도로 보관하세요."}
+    ],
+    en: [
+      {q:"Which image formats can I use to create a PDF?",a:"The image-to-PDF feature currently supports JPG and PNG images. Convert other formats to a supported image format first."},
+      {q:"Can I merge PDFs or change page order?",a:"You can select multiple PDFs to merge and use page management to delete or reorder pages. Review the final page sequence before saving."},
+      {q:"How does PDF splitting work?",a:"Enter a start page and an end page to create a new PDF containing that range. Make sure the page numbers are within the document's actual page count."},
+      {q:"Are PDF files uploaded to a server for processing?",a:"Supported PDF operations are designed to run in your browser. Review sensitive documents before and after processing and keep a separate original copy."}
+    ]
+  }
+};
+Object.assign(faqItems, extendedFaqs);
+
+const extendedExamples: typeof usageExamples = {
+  "qr-code": {ko:["이메일 QR 코드를 만들어 전단이나 명함에 넣고, 스캔했을 때 메일 작성 화면이 열리는지 확인할 수 있습니다.","매장 방문객용 Wi-Fi QR 코드를 만들되, 손님에게 공개해도 되는 별도 네트워크 정보를 사용하는 것이 좋습니다."],en:["Create an email QR code for a flyer or business card, then scan it to confirm that it opens the expected mail app.","Create a Wi-Fi QR code for visitors, preferably using a separate guest network intended for sharing."]},
+  "calculator": {ko:["20,000원에 15% 할인을 적용해 할인액 3,000원과 최종 금액 17,000원을 확인할 수 있습니다.","원가 8,000원과 판매가 12,000원을 입력해 이익과 마진율, 원가 대비 인상률의 차이를 살펴볼 수 있습니다."],en:["Apply a 15% discount to 20,000 to check the 3,000 savings and 17,000 final price.","Enter a cost of 8,000 and a selling price of 12,000 to compare profit, margin, and markup."]},
+  "loan-calculator": {ko:["원금 1,000만원, 연 4%, 1년 조건을 입력해 원리금균등 방식의 예상 월 납입액과 총 이자를 살펴볼 수 있습니다.","금리나 기간을 하나씩 바꿔 월 납입액과 총 이자가 어떻게 달라지는지 시나리오별로 비교할 수 있습니다."],en:["Enter a principal of 10,000,000, a 4% annual rate, and a one-year term to estimate equal monthly payments and total interest.","Change one rate or term at a time to compare how monthly payments and total interest respond."]},
+  "installment-calculator": {ko:["100만원을 연 4%, 12개월 조건으로 입력해 예상 월 납입액과 총 이자를 확인할 수 있습니다.","같은 원금을 6개월과 12개월로 각각 계산해 월 부담과 전체 이자 차이를 비교할 수 있습니다."],en:["Enter 1,000,000 at 4% annually over 12 months to estimate monthly payments and total interest.","Compare the same principal over 6 and 12 months to see the difference in monthly cost and total interest."]},
+  "unit-converter": {ko:["가구의 가로 길이를 120cm에서 인치로 바꿔 해외 쇼핑몰의 제품 규격과 비교할 수 있습니다.","실내 면적을 제곱미터와 평으로 각각 확인해 부동산 안내에 사용된 단위를 이해할 수 있습니다."],en:["Convert a 120 cm furniture width to inches when comparing dimensions on an international store.","Convert a room area between square meters and pyeong to understand property listings that use different units."]},
+  "time-calculator": {ko:["22:30 시작, 01:00 종료, 휴식 30분을 입력해 실제 작업 시간이 2시간인지 확인할 수 있습니다.","회의 시작과 종료 시각을 입력해 소요 시간을 확인하고 일정 사이에 필요한 여유 시간을 계산할 수 있습니다."],en:["Enter 22:30 as the start, 01:00 as the end, and a 30-minute break to check a net duration of 2 hours.","Enter meeting start and end times to estimate duration and plan the gap before the next appointment."]},
+  "text-tools": {ko:["한글 문장과 영문 문장을 함께 입력해 글자 수와 UTF-8 바이트 수가 어떻게 달라지는지 비교할 수 있습니다.","게시물 제목이나 소개 문구를 입력해 플랫폼에 붙여넣기 전에 길이를 점검할 수 있습니다."],en:["Enter Korean and English sentences together to compare character count with UTF-8 byte size.","Check the length of a post title or description before pasting it into a platform with a text limit."]},
+  "text-cleaner": {ko:["웹페이지에서 복사한 목록에 섞인 빈 줄과 반복 줄을 정리한 뒤 항목 순서가 유지됐는지 확인할 수 있습니다.","스프레드시트에서 복사한 텍스트의 줄 앞뒤 공백을 제거하고 필요한 빈 줄은 남겨 문단 구조를 보존할 수 있습니다."],en:["Clean blank and repeated lines from a list copied from a web page, then verify that the item order remains intact.","Trim leading and trailing spaces from spreadsheet text while keeping intentional blank lines that preserve paragraph structure."]},
+  "pdf-tools": {ko:["영수증이나 스캔한 JPG·PNG 여러 장을 한 PDF로 묶고 페이지 순서가 올바른지 확인할 수 있습니다.","긴 PDF에서 필요한 페이지 범위를 새 파일로 분리한 뒤 첫 페이지와 마지막 페이지가 의도한 범위인지 확인할 수 있습니다."],en:["Combine several JPG or PNG scans into one PDF and verify that the pages appear in the intended order.","Extract a needed page range into a new PDF and check that the first and last pages match the requested range."]}
+};
+Object.assign(usageExamples, extendedExamples);
+
 export const toolKeys: PageKey[] = ["image-converter","image-compressor","image-resizer","image-size-compare","image-dpi-calculator","image-editor","batch-converter","qr-code","calculator","loan-calculator","installment-calculator","unit-converter","time-calculator","text-tools","text-cleaner","pdf-tools"];
 
 export function getSEOPageMetadata(page: PageKey, language: Lang) {

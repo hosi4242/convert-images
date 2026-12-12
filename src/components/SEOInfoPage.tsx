@@ -108,6 +108,8 @@ const usageExamples: Partial<Record<PageKey, Partial<Record<Lang, string[]>>>> =
   "image-resizer": { ko:["프로필 사진을 필요한 픽셀 크기에 맞춰 조절할 수 있습니다.","웹사이트에 올릴 큰 사진의 가로·세로 크기를 줄일 수 있습니다."], en:["Resize a profile photo to the required pixel dimensions.","Reduce a large photo to a suitable width and height for a website."] },
   "image-size-compare": { ko:["압축 전후 두 이미지의 파일 용량을 비교할 수 있습니다.","JPG와 WebP처럼 형식이 다른 이미지의 용량을 비교할 수 있습니다."], en:["Compare an image before and after compression.","Compare the file sizes of different formats such as JPG and WebP."] },
   "image-dpi-calculator": { ko:["300 DPI 이미지의 예상 인쇄 크기를 픽셀 기준으로 확인할 수 있습니다.","인쇄용 이미지의 픽셀 크기를 기준으로 실제 출력 크기를 가늠할 수 있습니다."], en:["Estimate the print size of a 300 DPI image from its pixel dimensions.","Estimate physical output size from the pixel dimensions of a print image."] },
+  "image-editor": { ko:["사진을 시계 방향으로 90도 돌리고 좌우 반전해 방향을 바로잡을 수 있습니다.","원본 사진에서 필요한 영역의 X·Y 위치와 가로·세로 픽셀을 지정해 잘라낼 수 있습니다."], en:["Rotate a sideways photo by 90 degrees and flip it horizontally to correct its orientation.","Crop a photo by specifying the X/Y starting point and the width and height in pixels."] },
+  "batch-converter": { ko:["여행 사진 20장을 WebP 형식과 80% 품질로 한 번에 변환할 수 있습니다.","여러 제품 사진을 JPG로 통일해 문서나 쇼핑몰에 사용할 수 있습니다."], en:["Convert 20 travel photos to WebP at 80% quality in one batch.","Convert a set of product photos to JPG for use in documents or an online store."] },
   "qr-code": { ko:["웹사이트 주소를 QR코드로 만들어 명함이나 안내문에 넣을 수 있습니다.","Wi-Fi 접속 정보를 QR코드로 만들어 방문객이 쉽게 접속하도록 할 수 있습니다."], en:["Turn a website URL into a QR code for a card or notice.","Create a QR code for Wi-Fi information so visitors can connect easily."] },
   "calculator": { ko:["상품 가격에 할인율을 적용한 최종 금액을 계산할 수 있습니다.","판매가와 원가를 입력해 마진 금액과 비율을 확인할 수 있습니다."], en:["Calculate the final price after applying a discount rate.","Enter selling price and cost to check margin amount and percentage."] },
   "loan-calculator": { ko:["대출 원금과 금리, 기간을 입력해 예상 월 상환액을 확인할 수 있습니다.","여러 대출 조건을 비교할 때 예상 총 이자와 상환액을 참고할 수 있습니다."], en:["Enter loan principal, rate, and term to estimate the monthly payment.","Use estimated total interest and repayment when comparing loan scenarios."] },
@@ -139,6 +141,14 @@ const practicalGuides: Partial<Record<PageKey, Partial<Record<Lang, string>>>> =
   "image-dpi-calculator": {
     ko: "예상 인쇄 크기는 각 픽셀 수를 DPI로 나눠 인치로 계산하고, 인치 값에 2.54를 곱해 센티미터로 바꿉니다. 예를 들어 3000×2000px를 300 DPI로 출력하면 약 10×6.67인치(25.4×16.9cm)입니다. 이는 이론상 크기이며 실제 출력은 프린터와 여백 설정에 따라 달라질 수 있습니다.",
     en: "Estimated print dimensions are calculated by dividing each pixel dimension by DPI to get inches, then multiplying inches by 2.54 for centimeters. A 3000×2000-pixel image at 300 DPI is about 10×6.67 inches (25.4×16.9 cm). This is a theoretical size; printer and margin settings can change the actual output."
+  },
+  "image-editor": {
+    ko: "편집기는 90도 단위 회전, 좌우·상하 반전, 픽셀 좌표 기반 자르기를 지원합니다. 예를 들어 휴대폰에서 옆으로 저장된 사진을 90도 돌리거나, 사진 가장자리의 불필요한 배경을 X·Y 위치와 가로·세로 값으로 잘라낼 수 있습니다. 자르기 범위는 원본 이미지 안에 있어야 하며, 적용 전 미리보기에서 결과를 확인하세요.",
+    en: "The editor supports 90-degree rotation, horizontal and vertical flips, and cropping by pixel coordinates. For example, rotate a sideways phone photo or crop unwanted background by setting the X/Y position and crop dimensions. The crop must stay within the original image; review the preview before applying the edit."
+  },
+  "batch-converter": {
+    ko: "여러 파일에 동일한 출력 형식과 품질 설정을 적용해 최대 30개까지 순차 변환합니다. JPG·PNG·WebP·HEIC·HEIF 입력을 선택할 수 있고 JPG·PNG·WebP·AVIF로 저장할 수 있습니다. 품질은 50·70·80·90·100% 중에서 선택하며, 사진마다 질감과 색상 정보가 달라 같은 설정에서도 결과 용량은 달라집니다. 결과 목록에서 파일별 성공·실패 상태를 확인하고 필요한 파일을 각각 다운로드하세요.",
+    en: "Apply one output format and quality setting to up to 30 files, processed sequentially. Supported inputs include JPG, PNG, WebP, HEIC, and HEIF; output options are JPG, PNG, WebP, and AVIF. Choose 50%, 70%, 80%, 90%, or 100% quality. Since images contain different textures and color details, the resulting file sizes will vary. Review each file's status and download the results you need."
   },
   "qr-code": {
     ko: "URL·짧은 텍스트·이메일·전화번호·Wi-Fi 접속 정보를 QR 코드에 담아 PNG로 저장할 수 있습니다. 인쇄물에 넣을 때는 실제 크기로 출력한 뒤 휴대폰 카메라로 스캔해 보세요. QR 코드는 입력한 내용을 누구나 읽을 수 있으므로 비밀번호나 공개하면 안 되는 개인정보는 넣지 마세요.",
@@ -181,7 +191,7 @@ const practicalGuides: Partial<Record<PageKey, Partial<Record<Lang, string>>>> =
 const toolEntry: Partial<Record<PageKey, string>> = {
   "image-converter": "image-converter", "image-compressor": "image-compressor",
   "image-resizer": "image-resizer", "image-size-compare": "image-size-compare",
-  "image-dpi-calculator": "image-dpi-calculator", "qr-code": "qr-code",
+  "image-dpi-calculator": "image-dpi-calculator", "image-editor": "image-editor", "batch-converter": "batch-converter", "qr-code": "qr-code",
   "calculator": "calculator", "loan-calculator": "loan-calculator",
   "installment-calculator": "installment-calculator", "unit-converter": "unit-converter",
   "time-calculator": "time-calculator", "text-tools": "text-tools",
@@ -194,6 +204,8 @@ const faqItems: Partial<Record<PageKey, Partial<Record<Lang, QAItem[]>>>> = {
   "image-resizer": { ko:[{q:"이미지 비율을 유지할 수 있나요?",a:"사진이 찌그러지는 것을 줄이려면 원본 가로세로 비율을 유지하는 것이 좋습니다."},{q:"이미지 크기를 줄이면 용량도 줄어드나요?",a:"픽셀 수가 줄어들면 일반적으로 파일 용량을 줄이는 데 도움이 되지만 실제 용량은 이미지와 형식에 따라 달라집니다."}], en:[{q:"Can I keep the original aspect ratio?",a:"Keeping the original aspect ratio helps prevent distortion."},{q:"Does resizing reduce file size?",a:"Reducing pixel dimensions often helps reduce file size, but the actual result depends on the image and format."}] },
   "image-size-compare": { ko:[{q:"무엇을 비교할 수 있나요?",a:"두 이미지의 파일 크기와 형식, 용량 차이와 증감률을 비교할 수 있습니다."}], en:[{q:"What can I compare?",a:"You can compare the file size, format, absolute difference, and percentage change of two images."}] },
   "image-dpi-calculator": { ko:[{q:"DPI가 높으면 인쇄 크기가 커지나요?",a:"같은 픽셀 크기라면 DPI가 높을수록 계산되는 물리적 인쇄 크기는 작아집니다."}], en:[{q:"Does a higher DPI make the print larger?",a:"For the same pixel dimensions, a higher DPI produces a smaller calculated physical print size."}] },
+  "image-editor": { ko:[{q:"이미지를 몇 도씩 회전할 수 있나요?",a:"회전 버튼을 누를 때마다 90도씩 회전하며 반대 방향 버튼으로 되돌릴 수 있습니다."},{q:"자르기 영역은 어떻게 지정하나요?",a:"X와 Y 시작 좌표, 가로와 세로 크기를 원본 이미지의 픽셀 단위로 입력합니다. 영역은 원본 이미지 안에 있어야 합니다."}], en:[{q:"How much can I rotate an image?",a:"Each rotation control changes the image by 90 degrees, and the reverse control rotates it in the opposite direction."},{q:"How do I set the crop area?",a:"Enter the X and Y starting coordinates and the crop width and height in pixels. The crop area must remain within the original image."}] },
+  "batch-converter": { ko:[{q:"한 번에 몇 개까지 변환할 수 있나요?",a:"한 번에 최대 30개까지 지원되는 이미지 파일을 선택할 수 있습니다."},{q:"모든 파일이 같은 형식과 품질로 변환되나요?",a:"한 번 선택한 출력 형식과 품질 설정이 선택한 파일 전체에 적용됩니다. 변환 결과는 파일별로 확인하고 다운로드할 수 있습니다."}], en:[{q:"How many images can I convert at once?",a:"You can select up to 30 supported image files in one batch."},{q:"Does every file use the same format and quality?",a:"The selected output format and quality setting apply to the entire batch. You can review and download each file's result individually."}] },
   "qr-code": { ko:[{q:"QR코드를 만든 뒤 스마트폰으로 확인할 수 있나요?",a:"생성된 QR코드는 배포하거나 인쇄하기 전에 스마트폰으로 직접 스캔해 정보가 정확한지 확인하는 것을 권장합니다."}], en:[{q:"Should I test the QR code before sharing it?",a:"Yes. Scan it with a smartphone before publishing or printing to make sure the encoded information is correct."}] },
   "calculator": { ko:[{q:"계산 결과를 실제 금융·세무 업무에 사용해도 되나요?",a:"계산 결과는 참고용이며 실제 업무에서는 해당 거래나 제도에 적용되는 공식 기준을 함께 확인해야 합니다."}], en:[{q:"Can I use the result for financial or tax decisions?",a:"The result is for reference. Verify the official rules and conditions that apply to the actual transaction or situation."}] },
   "loan-calculator": { ko:[{q:"실제 은행 대출 금액과 같나요?",a:"아닙니다. 실제 상품은 금리 조건, 수수료, 상환 방식 등에 따라 계산 결과가 달라질 수 있습니다."}], en:[{q:"Will this match an actual bank loan?",a:"Not necessarily. Actual products can differ because of rates, fees, repayment methods, and other conditions."}] },
@@ -205,7 +217,7 @@ const faqItems: Partial<Record<PageKey, Partial<Record<Lang, QAItem[]>>>> = {
   "pdf-tools": { ko:[{q:"PDF 작업도 브라우저에서 처리되나요?",a:"지원되는 PDF 작업은 브라우저에서 처리하도록 설계되어 있습니다. 중요한 문서는 처리 후 결과를 확인하고 원본을 별도로 보관하세요."}], en:[{q:"Are PDF operations processed in the browser?",a:"Supported PDF operations are designed to run in the browser. Check important documents after processing and keep the original separately."}] }
 };
 
-const toolKeys: PageKey[] = ["image-converter","image-compressor","image-resizer","image-size-compare","image-dpi-calculator","qr-code","calculator","loan-calculator","installment-calculator","unit-converter","time-calculator","text-tools","text-cleaner","pdf-tools"];
+const toolKeys: PageKey[] = ["image-converter","image-compressor","image-resizer","image-size-compare","image-dpi-calculator","image-editor","batch-converter","qr-code","calculator","loan-calculator","installment-calculator","unit-converter","time-calculator","text-tools","text-cleaner","pdf-tools"];
 
 export function getSEOPageMetadata(page: PageKey, language: Lang) {
   const data = pages[page][language] ?? pages[page].en!;
@@ -291,6 +303,8 @@ export default function SEOInfoPage({ page }: { page: PageKey }) {
     "image-resizer":["image-converter","image-compressor","image-dpi-calculator","image-size-compare"],
     "image-size-compare":["image-compressor","image-converter","image-resizer","image-dpi-calculator"],
     "image-dpi-calculator":["image-resizer","image-converter","image-compressor","image-size-compare"],
+    "image-editor":["image-resizer","image-converter","batch-converter","image-compressor"],
+    "batch-converter":["image-converter","image-compressor","image-size-compare","image-editor"],
     "qr-code":["text-tools","text-cleaner","image-converter"],
     "calculator":["loan-calculator","installment-calculator","unit-converter","time-calculator"],
     "loan-calculator":["installment-calculator","calculator","unit-converter","time-calculator"],

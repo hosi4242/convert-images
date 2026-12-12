@@ -123,7 +123,7 @@ try {
     if (timer) {
       ({ title, description, canonical, schema } = timer);
     } else {
-      const pageData = await vite.ssrLoadModule("/src/components/SEOInfoPage.tsx");
+      const pageData = await vite.ssrLoadModule("/src/components/seoPageData.ts");
       const data = pageData.getSEOPageMetadata(pageKey, language);
       title = data.title;
       description = data.description;

@@ -1,6 +1,9 @@
 name: Validate SEO PR
 
 on:
+  push:
+    branches:
+      - feature/seo-image-converter-inline
   pull_request:
     branches:
       - main

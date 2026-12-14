@@ -17,7 +17,7 @@ const PDFTools = lazy(() => import("@/components/PDFTools"));
 import InfoPages from "@/components/InfoPages";
 import InfoPageNav, { type InfoPageKey } from "@/components/InfoPageNav";
 import SEOInfoPage from "@/components/SEOInfoPage";
-import { getSEOPage } from "@/components/seoPageData";
+import { getSEOPage, pages, practicalGuides, usageExamples, faqItems } from "@/components/seoPageData";
 import TimerPage from "@/components/TimerPage";
 import { convertImage, isSupportedImage, createPreviewUrl, isHeicFile, type ImageFormat, type ConversionResult } from "@/utils/imageConverter";
 import type { UploadedImage } from "@/types";

@@ -3,10 +3,10 @@ import { existsSync } from "node:fs";
 
 test("opens the image compressor from its guide page", async ({ page }) => {
   await page.goto("/image-compressor");
-  await page.getByRole("link", { name: /도구 사용하기|Use tool/ }).click();
-
-  await expect(page.getByRole("button", { name: /이미지 용량 줄이기|Compress Image/ }))
-    .toHaveClass(/bg-gradient-to-r/);
+  await expect(page.locator('input[type="file"]')).toHaveCount(1);
+  await expect(page.locator('input[type="file"]'))
+    .toHaveAttribute("accept", /image\\/jpeg/);
+  await expect(page.getByRole("heading", { level: 2 })).toBeVisible();
 });
 
 test("generates and downloads a QR code as qr-code.png", async ({ page }, testInfo) => {

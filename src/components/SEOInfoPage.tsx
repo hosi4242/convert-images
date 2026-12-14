@@ -165,7 +165,7 @@ export default function SEOInfoPage({ page }: { page: PageKey }) {
             </section>
           )}
 
-          {!infoPages.includes(page) && page !== "image-converter" && (
+          {!infoPages.includes(page) && page !== "image-converter" && page !== "image-compressor" && (
             <div className="mt-7 rounded-2xl border border-blue-100 bg-blue-50/70 p-4 sm:p-5">
               <h2 className="font-bold text-slate-800">{label("바로 사용하기","Use the tool")}</h2>
               <p className="mt-1 text-sm leading-6 text-slate-600">{label("버튼을 누르면 이 기능이 선택된 상태로 열립니다. 필요한 값을 입력하거나 파일을 추가해 결과를 확인하세요.","This opens the home page with this tool selected. Enter the requested values or add a file to see your result.")}</p>

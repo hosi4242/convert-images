@@ -6,7 +6,8 @@ test("opens the image compressor from its guide page", async ({ page }) => {
   await expect(page.locator('input[type="file"]')).toHaveCount(1);
   await expect(page.locator('input[type="file"]'))
     .toHaveAttribute("accept", expect.stringContaining("image/jpeg"));
-  await expect(page.getByRole("heading", { level: 2 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Reduce Image Size|이미지 용량 줄이기/ }))
+    .toBeVisible();
 });
 
 test("generates and downloads a QR code as qr-code.png", async ({ page }, testInfo) => {

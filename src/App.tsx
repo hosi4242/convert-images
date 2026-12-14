@@ -308,6 +308,63 @@ function MainApp() {
          </div>}
         </Suspense>
 
+        {category === "image" && (imageMode === "convert" || imageMode === "compress") && (() => {
+          const guideKey = imageMode === "compress" ? "image-compressor" : "image-converter";
+          const guide = pages[guideKey][language] ?? pages[guideKey].en!;
+          const practical = practicalGuides[guideKey]?.[language] ?? practicalGuides[guideKey]?.en;
+          const examples = usageExamples[guideKey]?.[language] ?? usageExamples[guideKey]?.en ?? [];
+          const questions = faqItems[guideKey]?.[language] ?? faqItems[guideKey]?.en ?? [];
+          return (
+            <section className="mt-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="selected-image-guide">
+              <div className="mb-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-blue-600">{ko ? "상세 사용 안내" : "DETAILED TOOL GUIDE"}</p>
+                <h2 id="selected-image-guide" className="mt-1 text-xl font-extrabold text-slate-800">{guide.heading}</h2>
+                <p className="mt-2 text-sm leading-7 text-slate-600">{guide.intro}</p>
+              </div>
+              <div className="space-y-5">
+                {guide.sections.map(([title, body]) => (
+                  <div key={title}>
+                    <h3 className="font-bold text-slate-800">{title}</h3>
+                    <p className="mt-1.5 text-sm leading-7 text-slate-600">{body}</p>
+                  </div>
+                ))}
+              </div>
+              {practical && (
+                <div className="mt-6 rounded-xl border border-blue-100 bg-blue-50/60 p-4">
+                  <h3 className="font-bold text-slate-800">{ko ? "계산·처리 기준과 확인할 점" : "How this tool works"}</h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-600">{practical}</p>
+                </div>
+              )}
+              {examples.length > 0 && (
+                <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <h3 className="font-bold text-slate-800">{ko ? "사용 예시" : "Examples"}</h3>
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-600">
+                    {examples.map((example, index) => <li key={index}>{example}</li>)}
+                  </ul>
+                </div>
+              )}
+              {questions.length > 0 && (
+                <div className="mt-6 rounded-xl border border-slate-200">
+                  <h3 className="border-b border-slate-100 px-4 py-3 font-bold text-slate-800">{ko ? "자주 묻는 질문" : "Frequently asked questions"}</h3>
+                  <div className="divide-y divide-slate-100">
+                    {questions.map((item, index) => (
+                      <details key={index} className="group px-4">
+                        <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 py-3 text-sm font-semibold text-slate-700 marker:hidden">
+                          <span>{item.q}</span><span className="text-slate-400 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                        </summary>
+                        <p className="pb-4 text-sm leading-6 text-slate-600">{item.a}</p>
+                      </details>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <div className="mt-5">
+                <a href={`/${guideKey}`} className="text-sm font-semibold text-blue-600 hover:underline">{ko ? "상세 안내 페이지 보기" : "View the full tool guide"} →</a>
+              </div>
+            </section>
+          );
+        })()}
+
         {!infoPage && (
           <section className="mt-6 rounded-2xl border border-slate-200/70 bg-white/80 p-5 shadow-sm sm:p-6">
             <div className="mb-5">

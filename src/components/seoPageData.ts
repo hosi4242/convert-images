@@ -124,8 +124,8 @@ export const practicalGuides: Partial<Record<PageKey, Partial<Record<Lang, strin
     en: "Before converting, check the required file format and whether transparency must be preserved. For example, converting a transparent PNG to JPEG composites it on white; choose PNG or WebP when transparency matters, then reopen the saved file to verify it."
   },
   "image-compressor": {
-    ko: "압축 도구는 원본 크기의 90%, 70%, 50% 품질 설정으로 WebP 파일을 만듭니다. 같은 사진도 내용과 질감에 따라 결과 용량이 달라지므로, 먼저 중간 설정으로 변환한 뒤 원본과 결과의 용량·화질을 비교해 선택하세요. 압축 후 파일이 항상 더 작아지는 것은 아닙니다.",
-    en: "The compressor creates a WebP file with 90%, 70%, or 50% quality settings. File size varies with image content and texture, so try the middle setting first and compare both size and appearance with the original. Compression does not guarantee a smaller file every time."
+    ko: "압축 품질은 90%, 70%, 50% 중에서 선택합니다. 숫자가 낮을수록 일반적으로 용량을 더 줄이는 대신 세부 묘사가 손상될 수 있습니다. 같은 사진도 내용과 질감에 따라 결과 용량이 달라지므로, 먼저 중간 설정으로 변환한 뒤 원본과 결과의 용량·화질을 비교해 선택하세요. 압축 후 파일이 항상 더 작아지는 것은 아닙니다.",
+    en: "Choose 90%, 70%, or 50% compression quality. Lower settings generally reduce file size more but can soften fine details. File size varies with image content and texture, so try the middle setting first and compare both size and appearance with the original. Compression does not guarantee a smaller file every time."
   },
   "image-resizer": {
     ko: "가로세로 비율 잠금이 기본으로 켜져 있어 한쪽 픽셀 값을 바꾸면 다른 쪽도 비율에 맞춰 조정됩니다. 예를 들어 2400×1600 이미지를 가로 1200px로 줄이면 세로는 800px가 됩니다. 비율 잠금을 풀면 사진이 늘어나 보일 수 있고, 한 변은 1~10,000px 범위로 설정할 수 있습니다.",

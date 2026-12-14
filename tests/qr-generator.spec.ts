@@ -5,7 +5,7 @@ test("opens the image compressor from its guide page", async ({ page }) => {
   await page.goto("/image-compressor");
   await expect(page.locator('input[type="file"]')).toHaveCount(1);
   await expect(page.locator('input[type="file"]'))
-    .toHaveAttribute("accept", /image\\/jpeg/);
+    .toHaveAttribute("accept", expect.stringContaining("image/jpeg"));
   await expect(page.getByRole("heading", { level: 2 })).toBeVisible();
 });
 
@@ -31,4 +31,3 @@ test("generates and downloads a QR code as qr-code.png", async ({ page }, testIn
   expect(download.suggestedFilename()).toBe("qr-code.png");
   expect(existsSync(downloadPath)).toBe(true);
 });
-

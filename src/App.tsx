@@ -308,8 +308,8 @@ function MainApp() {
          </div>}
         </Suspense>
 
-        {category === "image" && (imageMode === "convert" || imageMode === "compress" || imageMode === "resize") && (() => {
-          const guideKey = imageMode === "compress" ? "image-compressor" : imageMode === "resize" ? "image-resizer" : "image-converter";
+        {category === "image" && (["convert", "compress", "resize", "edit", "batch", "compare", "dpi"].includes(imageMode)) && (() => {
+          const guideKey = ({ convert: "image-converter", compress: "image-compressor", resize: "image-resizer", edit: "image-editor", batch: "batch-converter", compare: "image-size-compare", dpi: "image-dpi-calculator" } as const)[imageMode];
           const guide = pages[guideKey][language] ?? pages[guideKey].en!;
           const practical = practicalGuides[guideKey]?.[language] ?? practicalGuides[guideKey]?.en;
           const examples = usageExamples[guideKey]?.[language] ?? usageExamples[guideKey]?.en ?? [];
@@ -365,7 +365,7 @@ function MainApp() {
           );
         })()}
 
-        {!infoPage && !(category === "image" && (imageMode === "convert" || imageMode === "compress" || imageMode === "resize")) && (
+        {!infoPage && !(category === "image" && (["convert", "compress", "resize", "edit", "batch", "compare", "dpi"].includes(imageMode))) && (
           <section className="mt-6 rounded-2xl border border-slate-200/70 bg-white/80 p-5 shadow-sm sm:p-6">
             <div className="mb-5">
               <p className="text-xs font-bold uppercase tracking-wider text-blue-600">{ko ? "서비스 안내" : "ABOUT THE TOOLS"}</p>

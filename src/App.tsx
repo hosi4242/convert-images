@@ -365,7 +365,7 @@ function MainApp() {
           );
         })()}
 
-        {!infoPage && (
+        {!infoPage && !(category === "image" && (imageMode === "convert" || imageMode === "compress")) && (
           <section className="mt-6 rounded-2xl border border-slate-200/70 bg-white/80 p-5 shadow-sm sm:p-6">
             <div className="mb-5">
               <p className="text-xs font-bold uppercase tracking-wider text-blue-600">{ko ? "서비스 안내" : "ABOUT THE TOOLS"}</p>

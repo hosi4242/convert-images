@@ -5,6 +5,7 @@ import { useI18n } from "@/i18n/I18nContext";
 import { faqItems, pages, practicalGuides, toolEntry, toolKeys, usageExamples, type PageKey } from "@/components/seoPageData";
 import ImageConverterTool from "@/components/ImageConverterTool";
 import SEOImageCompressor from "@/components/SEOImageCompressor";
+import SEOImageResizer from "@/components/SEOImageResizer";
 
 export default function SEOInfoPage({ page }: { page: PageKey }) {
   const { language } = useI18n();
@@ -122,6 +123,7 @@ export default function SEOInfoPage({ page }: { page: PageKey }) {
         <article className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-8">
           {page === "image-converter" && <div className="mb-8"><ImageConverterTool /></div>}
           {page === "image-compressor" && <SEOImageCompressor />}
+          {page === "image-resizer" && <SEOImageResizer />}
           {data.sections.map(([title,body])=>(
             <section key={title} className="border-b border-slate-100 py-5 first:pt-0 last:border-b-0 last:pb-0">
               <h2 className="text-base font-extrabold text-slate-800 sm:text-lg">{title}</h2>
@@ -165,7 +167,7 @@ export default function SEOInfoPage({ page }: { page: PageKey }) {
             </section>
           )}
 
-          {!infoPages.includes(page) && page !== "image-converter" && page !== "image-compressor" && (
+          {!infoPages.includes(page) && page !== "image-converter" && page !== "image-compressor" && page !== "image-resizer" && (
             <div className="mt-7 rounded-2xl border border-blue-100 bg-blue-50/70 p-4 sm:p-5">
               <h2 className="font-bold text-slate-800">{label("바로 사용하기","Use the tool")}</h2>
               <p className="mt-1 text-sm leading-6 text-slate-600">{label("버튼을 누르면 이 기능이 선택된 상태로 열립니다. 필요한 값을 입력하거나 파일을 추가해 결과를 확인하세요.","This opens the home page with this tool selected. Enter the requested values or add a file to see your result.")}</p>

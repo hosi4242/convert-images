@@ -4,6 +4,7 @@ import LanguageSelector from "@/components/LanguageSelector";
 import { useI18n } from "@/i18n/I18nContext";
 import { faqItems, pages, practicalGuides, toolEntry, toolKeys, usageExamples, type PageKey } from "@/components/seoPageData";
 import ImageConverterTool from "@/components/ImageConverterTool";
+import SEOImageCompressor from "@/components/SEOImageCompressor";
 
 export default function SEOInfoPage({ page }: { page: PageKey }) {
   const { language } = useI18n();
@@ -120,6 +121,7 @@ export default function SEOInfoPage({ page }: { page: PageKey }) {
 
         <article className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-8">
           {page === "image-converter" && <div className="mb-8"><ImageConverterTool /></div>}
+          {page === "image-compressor" && <SEOImageCompressor />}
           {data.sections.map(([title,body])=>(
             <section key={title} className="border-b border-slate-100 py-5 first:pt-0 last:border-b-0 last:pb-0">
               <h2 className="text-base font-extrabold text-slate-800 sm:text-lg">{title}</h2>

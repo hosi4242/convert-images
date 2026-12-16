@@ -383,7 +383,7 @@ export default function PDFTools() {
             <ImagePlus className="h-9 w-9 text-blue-500" />
             <span className="mt-3 text-sm font-bold text-slate-700">{ko ? "JPG 또는 PNG 이미지 선택" : "Select JPG or PNG images"}</span>
             <span className="mt-1 text-xs text-slate-500">{ko ? "여러 장을 한 번에 선택하거나 파일을 여러 번 추가할 수 있습니다." : "Select multiple images at once or add files multiple times."}</span>
-            <input id="pdf-image-input" type="file" accept="image/*" multiple className="hidden" onChange={(e) => { addImages(e.target.files); e.currentTarget.value = ""; }} />
+            <input id="pdf-image-input" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple className="hidden" onChange={(e) => { addImages(e.target.files); e.currentTarget.value = ""; }} />
           </label>
           {images.length > 0 && <div className="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600">{ko ? "선택된 이미지:" : "Selected images:"} <strong>{images.length}{ko ? "개" : ""}</strong></div>}
           <div className="flex flex-wrap gap-2">
@@ -450,9 +450,9 @@ export default function PDFTools() {
           </label>
           {pageFile && pageDoc && <div className="rounded-xl bg-slate-50 p-4">
             <p className="break-all text-sm font-bold text-slate-700">{pageFile.name}</p>
-            <p className="mt-1 text-xs text-slate-500">{ko ? "삭제할 페이지는 번호를 눌러 선택하고, 순서를 바꿀 페이지는 번호를 눌러 선택한 뒤 위/아래 버튼을 사용하세요." : "Select pages to delete, or select one page and use the up/down buttons to reorder it."}</p>
+            <p className="mt-1 text-xs text-slate-500">{ko ? "삭제할 페이지는 ‘삭제 선택’을 누르고, 순서를 바꿀 페이지는 ‘순서 선택’을 누른 뒤 위/아래 버튼을 사용하세요." : "Use “Select delete” to mark pages for removal. Use “Reorder” to choose one page, then move it with the up/down buttons."}</p>
             <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8">
-              {pageOrder.map((pageIndex, position) => <button key={pageIndex} type="button" onClick={() => { setOrderSelected(pageIndex); setSelectedPages((current) => current.includes(pageIndex) ? current.filter((p) => p !== pageIndex) : [...current, pageIndex]); }} className={"rounded-lg border px-2 py-3 text-sm font-bold " + (orderSelected === pageIndex ? "border-blue-400 bg-blue-50 text-blue-700" : selectedPages.includes(pageIndex) ? "border-red-300 bg-red-50 text-red-600" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-100")}>{position + 1}<span className="block text-[10px] font-normal opacity-70">P{pageIndex + 1}</span></button>)}
+              {pageOrder.map((pageIndex, position) => <div key={pageIndex} className="rounded-lg border border-slate-200 bg-white p-2 text-center"><p className="text-sm font-extrabold text-slate-700">{position + 1} <span className="text-[10px] font-normal text-slate-400">P{pageIndex + 1}</span></p><div className="mt-2 grid grid-cols-1 gap-1"><button type="button" onClick={() => setOrderSelected(pageIndex)} aria-pressed={orderSelected === pageIndex} className={"rounded-md px-2 py-1.5 text-[11px] font-bold " + (orderSelected === pageIndex ? "bg-blue-600 text-white" : "bg-blue-50 text-blue-700 hover:bg-blue-100")}>{ko ? "순서 선택" : "Reorder"}</button><button type="button" onClick={() => setSelectedPages((current) => current.includes(pageIndex) ? current.filter((p) => p !== pageIndex) : [...current, pageIndex])} aria-pressed={selectedPages.includes(pageIndex)} className={"rounded-md px-2 py-1.5 text-[11px] font-bold " + (selectedPages.includes(pageIndex) ? "bg-red-600 text-white" : "bg-red-50 text-red-700 hover:bg-red-100")}>{selectedPages.includes(pageIndex) ? (ko ? "삭제 선택됨" : "Delete selected") : (ko ? "삭제 선택" : "Select delete")}</button></div></div>)}
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" onClick={() => movePage(-1)} disabled={orderSelected === null || pageOrder.indexOf(orderSelected) === 0 || busy} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 disabled:opacity-40">{ko ? "↑ 위로" : "↑ Move up"}</button>

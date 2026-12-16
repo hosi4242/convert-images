@@ -11,8 +11,8 @@ export default function InfoPages({ page, onBack }: { page: Page; onBack: () => 
       icon: ShieldCheck,
       title: ko ? "사이트 소개" : "About ToolMingle",
       intro: ko
-        ? "ToolMingle은 일상에서 반복되는 디지털 작업을 더 간단하게 해결하기 위해 만든 무료 온라인 도구 모음입니다. 복잡한 프로그램을 설치하거나 계정을 만들지 않고 필요한 기능을 바로 찾아 사용할 수 있도록 설계합니다."
-        : "ToolMingle is a free collection of practical browser tools built to make everyday digital tasks simpler. The goal is to help visitors find and use a useful feature without installing a desktop application or creating an account.",
+        ? "ToolMingle은 이미지 파일 변환과 정리, PDF 작업, QR 코드 생성, 일상 계산, 텍스트 분석처럼 자주 반복하는 디지털 작업을 한곳에서 처리할 수 있도록 만든 무료 온라인 도구 모음입니다. 각 도구의 목적과 입력 조건, 결과를 확인하는 방법을 안내해 사용자가 자신의 작업에 맞는 기능을 선택할 수 있도록 돕습니다. 별도 프로그램 설치나 회원가입 없이 브라우저에서 이용할 수 있습니다."
+        : "ToolMingle is a free collection of browser-based utilities for common digital tasks, including image conversion and editing, PDF operations, QR code creation, everyday calculations and text tools. Each tool guide explains its purpose, input requirements and how to review the result so visitors can choose an appropriate feature. The tools are available in the browser without a desktop installation or account registration.",
       sections: [
         [ko ? "어떤 도구를 제공하나요?" : "Tools available",
          ko ? "이미지 변환·압축·크기 조절·편집·일괄 변환·용량 비교·DPI 계산, QR 코드 생성, 퍼센트와 할인 계산, 대출 및 할부 추정, 단위·시간 변환, 텍스트 분석·정리, PDF 작업, 온라인 타이머를 제공합니다. 도구별 지원 형식과 입력 조건은 해당 도구 페이지에서 확인할 수 있습니다."
@@ -39,11 +39,11 @@ export default function InfoPages({ page, onBack }: { page: Page; onBack: () => 
          ko ? "브라우저에서 직접 처리하도록 구현된 이미지 도구는 선택한 파일을 사이트 서버에 업로드하지 않고 사용자의 브라우저에서 처리합니다. 모든 도구와 모든 파일 형식이 동일한 방식으로 처리된다고 단정할 수 없으므로 각 기능의 안내를 확인하세요. 파일은 직접 다운로드하거나 저장하기 전까지 사용자의 작업 환경에 남아 있을 수 있습니다."
            : "Image tools implemented for direct browser processing work on selected files without uploading them to this site's server. Not every tool or file format necessarily works the same way, so read the processing note for the feature you use. Files may remain in your local working environment until you download or otherwise save them."],
         [ko ? "방문 통계 및 기술 정보" : "Analytics and technical information",
-         ko ? "사이트 HTML에는 Cloudflare Web Analytics beacon과 Google Tag Manager 컨테이너 코드가 포함되어 있습니다. Google Tag Manager에서 추가로 실행되는 태그와 수집 항목은 컨테이너 설정에 따라 달라질 수 있습니다. 방문·기술 정보 처리에는 각 제공자의 정책이 적용됩니다."
-           : "The site HTML includes the Cloudflare Web Analytics beacon and a Google Tag Manager container. Additional tags and data collection through GTM depend on the container configuration. Each provider's privacy terms apply to its processing of visit and technical information."],
+         ko ? "사이트에는 Cloudflare Web Analytics beacon과 Google Tag Manager(GTM) 컨테이너 코드가 포함되어 있습니다. GTM을 통해 어떤 추가 태그가 실행되고 어떤 정보가 처리되는지는 컨테이너 설정과 활성화된 태그에 따라 달라질 수 있습니다. 이러한 서비스는 방문·기술 정보를 처리할 수 있으며, 관련 처리에는 각 제공자의 개인정보 보호 정책과 설정이 적용됩니다. 사용자는 브라우저 설정이나 제공자별 선택 도구를 통해 일부 쿠키 및 추적 기술을 관리할 수 있습니다."
+           : "The site includes the Cloudflare Web Analytics beacon and a Google Tag Manager (GTM) container. Additional tags and the information they process depend on the GTM container configuration and the tags enabled within it. These services may process visit and technical information, subject to each provider's privacy terms and settings. Visitors can manage some cookies and tracking technologies through browser settings or provider-specific controls."],
         [ko ? "광고 및 Google AdSense" : "Advertising and Google AdSense",
-         ko ? "사이트에는 Google AdSense 광고 스크립트가 포함되어 있습니다. 광고가 제공되는 경우 Google 및 파트너가 쿠키 또는 유사 기술, IP 주소, 브라우저·기기 정보를 이용해 광고를 제공하고 측정할 수 있습니다. 광고 개인 최적화와 관련된 선택은 Google 계정 및 광고 설정에 따라 달라질 수 있습니다. Google 개인정보처리방침: https://policies.google.com/privacy"
-           : "The site includes Google AdSense code. When ads are served, Google and its partners may use cookies or similar technologies, IP addresses, and browser or device information to deliver and measure ads. Personalization choices may depend on your Google account and ad settings. Google Privacy Policy: https://policies.google.com/privacy"],
+         ko ? "사이트에는 Google AdSense 광고 스크립트가 포함되어 있습니다. 광고가 표시되는 경우 Google 및 광고 파트너는 광고 제공, 빈도 제한, 측정 및 부정행위 방지를 위해 쿠키 또는 유사 기술과 브라우저·기기 관련 정보를 처리할 수 있습니다. 개인 맞춤 광고의 제공 여부와 관련 선택지는 사용자의 지역, Google 계정 및 광고 설정에 따라 달라질 수 있습니다. Google의 정보 처리 방식은 Google 개인정보처리방침에서 확인할 수 있습니다: https://policies.google.com/privacy"
+           : "The site includes Google AdSense code. When ads are displayed, Google and its advertising partners may process cookies or similar technologies and browser or device information for ad delivery, frequency capping, measurement and fraud prevention. The availability of personalized advertising and related choices may depend on your location, Google account and ad settings. See Google's Privacy Policy for details: https://policies.google.com/privacy"],
         [ko ? "문의 및 방침 변경" : "Contact and updates",
          ko ? "개인정보 처리에 관한 문의는 lucidpoverty@gmail.com 으로 보내주세요. 서비스 기능이나 외부 서비스가 변경되면 이 방침도 수정될 수 있으며, 페이지에 게시된 최신 내용을 확인하시기 바랍니다."
            : "For privacy-related questions, email lucidpoverty@gmail.com. This notice may be updated when site features or third-party services change; please review the latest version published here."]
@@ -60,8 +60,8 @@ export default function InfoPages({ page, onBack }: { page: Page; onBack: () => 
          ko ? "서비스를 관련 법령에 따라 이용하고, 타인의 권리 침해, 서비스 운영 방해, 보안 우회 또는 악용을 시도하지 않아야 합니다."
            : "Use the service in accordance with applicable laws. Do not infringe others' rights, disrupt operation, bypass security or misuse the tools."],
         [ko ? "결과와 정확성" : "Results and accuracy",
-         ko ? "계산·변환 결과는 참고 및 편의 목적으로 제공됩니다. 입력값, 반올림, 파일 형식, 브라우저 환경에 따라 결과가 달라질 수 있습니다. 중요한 금융·세무·업무·인쇄 결과는 공식 자료 또는 전문가와 확인하세요. 대출·할부 계산은 금융상품 제안이나 금융 조언이 아닙니다."
-           : "Calculations and conversions are provided for convenience and reference. Results may vary with inputs, rounding, file formats and browser environments. Verify important financial, tax, business or print decisions against official sources or a qualified professional. Loan and installment estimates are not financial offers or advice."],
+         ko ? "계산·변환 결과는 일반적인 참고와 편의를 위한 것입니다. 결과는 입력값, 계산 가정, 반올림 방식, 파일 형식 및 브라우저 환경에 따라 달라질 수 있습니다. 금융·세무·법률·업무·인쇄 등 중요한 결정에는 결과를 단독으로 사용하지 말고 관련 기관의 공식 자료나 자격을 갖춘 전문가를 통해 확인하세요. 대출 및 할부 계산은 사용자가 입력한 조건에 따른 추정치이며 금융상품의 실제 견적, 승인 또는 금융 조언이 아닙니다."
+           : "Calculations and conversions are provided for general reference and convenience. Results may vary with inputs, assumptions, rounding methods, file formats and browser environments. Do not rely on a result alone for important financial, tax, legal, business or print decisions; verify it with official sources or a qualified professional. Loan and installment calculations are estimates based on user-entered assumptions and are not actual financial quotes, approvals or financial advice."],
         [ko ? "파일 및 백업" : "Files and backups",
          ko ? "파일 작업 전 원본을 보관할 책임은 사용자에게 있습니다. 다운로드한 결과가 필요한 용도에 맞는지 직접 확인하세요."
            : "You are responsible for keeping original copies before file operations. Check that downloaded results meet your needs."],
@@ -84,8 +84,8 @@ export default function InfoPages({ page, onBack }: { page: Page; onBack: () => 
          ko ? "lucidpoverty@gmail.com 으로 문의해 주세요. 사이트 운영자는 문의 내용을 확인하고 답변하기 위해 이메일 주소와 메시지 내용을 처리할 수 있습니다."
            : "Email lucidpoverty@gmail.com. The site operator may process your email address and message to review and respond to your inquiry."],
         [ko ? "오류를 신고할 때" : "When reporting a problem",
-         ko ? "가능하면 문제가 발생한 도구 이름 또는 페이지 주소, 사용한 브라우저와 기기, 재현 순서, 표시된 오류 문구를 적어주세요. 비밀번호, 인증 코드, 민감한 개인정보 또는 원본 파일은 보내지 마세요."
-           : "If possible, include the tool or page URL, browser and device, steps to reproduce, and the exact error message. Do not send passwords, verification codes, sensitive personal information or original files."],
+         ko ? "가능하면 문제가 발생한 도구 이름 또는 페이지 주소, 사용한 브라우저와 기기, 재현 순서, 표시된 오류 문구를 적어주세요. 화면 캡처를 첨부할 때는 이메일 주소, 계정 정보, 파일 내용 등 민감한 정보가 보이지 않도록 확인해 주세요. 비밀번호, 인증 코드, 결제 정보, 민감한 개인정보 또는 원본 파일은 보내지 마세요."
+           : "If possible, include the tool or page URL, browser and device, steps to reproduce the issue, and the exact error message. Before attaching a screenshot, check that it does not expose email addresses, account details or file contents. Do not send passwords, verification codes, payment details, sensitive personal information or original files."],
         [ko ? "답변 시간" : "Response time",
          ko ? "문의량과 문제의 복잡도에 따라 답변이 늦어질 수 있습니다. 모든 문의에 개별 답변을 보장하지는 않습니다."
            : "Response time depends on inquiry volume and complexity. An individual reply to every message cannot be guaranteed."]

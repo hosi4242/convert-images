@@ -131,6 +131,10 @@ function MainApp() {
   const subButton = (active: boolean) =>
     `group flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 text-center text-xs font-bold leading-tight transition-all sm:px-3 sm:text-sm ${active ? "bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow-sm" : "bg-white/70 text-gray-600 hover:bg-white"}`;
 
+
+  const activeGuideKey = category === "image"
+    ? ({convert:"image-converter",compress:"image-compressor",resize:"image-resizer",edit:"image-editor",batch:"batch-converter",compare:"image-size-compare",dpi:"image-dpi-calculator"} as const)[imageMode]
+    : category === "pdf" ? "pdf-tools" : category === "qr" ? "qr-code" : category === "calculator" ? "calculator" : category === "text" ? (textMode === "cleaner" ? "text-cleaner" : "text-tools") : null;
   return (
     <div className="min-h-screen">
       <header className="relative overflow-hidden border-b border-blue-100/50 bg-gradient-to-br from-blue-600 via-sky-500 to-cyan-400 shadow-lg shadow-blue-200/30">
@@ -308,88 +312,29 @@ function MainApp() {
          </div>}
         </Suspense>
 
-        {category === "image" && (["convert", "compress", "resize", "edit", "batch", "compare", "dpi"].includes(imageMode)) && (() => {
-          const guideKey = ({ convert: "image-converter", compress: "image-compressor", resize: "image-resizer", edit: "image-editor", batch: "batch-converter", compare: "image-size-compare", dpi: "image-dpi-calculator" } as const)[imageMode];
-          const guide = pages[guideKey][language] ?? pages[guideKey].en!;
-          const practical = practicalGuides[guideKey]?.[language] ?? practicalGuides[guideKey]?.en;
-          const examples = usageExamples[guideKey]?.[language] ?? usageExamples[guideKey]?.en ?? [];
-          const questions = faqItems[guideKey]?.[language] ?? faqItems[guideKey]?.en ?? [];
-          return (
-            <section className="mt-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="selected-image-guide">
-              <div className="mb-5">
-                <p className="text-xs font-bold uppercase tracking-wider text-blue-600">{ko ? "상세 사용 안내" : "DETAILED TOOL GUIDE"}</p>
-                <h2 id="selected-image-guide" className="mt-1 text-xl font-extrabold text-slate-800">{guide.heading}</h2>
-                <p className="mt-2 text-sm leading-7 text-slate-600">{guide.intro}</p>
-              </div>
-              <div className="space-y-5">
-                {guide.sections.map(([title, body]) => (
-                  <div key={title}>
-                    <h3 className="font-bold text-slate-800">{title}</h3>
-                    <p className="mt-1.5 text-sm leading-7 text-slate-600">{body}</p>
-                  </div>
-                ))}
-              </div>
-              {practical && (
-                <div className="mt-6 rounded-xl border border-blue-100 bg-blue-50/60 p-4">
-                  <h3 className="font-bold text-slate-800">{ko ? "계산·처리 기준과 확인할 점" : "How this tool works"}</h3>
-                  <p className="mt-2 text-sm leading-7 text-slate-600">{practical}</p>
-                </div>
-              )}
-              {examples.length > 0 && (
-                <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
-                  <h3 className="font-bold text-slate-800">{ko ? "사용 예시" : "Examples"}</h3>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-600">
-                    {examples.map((example, index) => <li key={index}>{example}</li>)}
-                  </ul>
-                </div>
-              )}
-              {questions.length > 0 && (
-                <div className="mt-6 rounded-xl border border-slate-200">
-                  <h3 className="border-b border-slate-100 px-4 py-3 font-bold text-slate-800">{ko ? "자주 묻는 질문" : "Frequently asked questions"}</h3>
-                  <div className="divide-y divide-slate-100">
-                    {questions.map((item, index) => (
-                      <details key={index} className="group px-4">
-                        <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 py-3 text-sm font-semibold text-slate-700 marker:hidden">
-                          <span>{item.q}</span><span className="text-slate-400 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-                        </summary>
-                        <p className="pb-4 text-sm leading-6 text-slate-600">{item.a}</p>
-                      </details>
-                    ))}
-                  </div>
-                </div>
-              )}
-              <div className="mt-5">
-                <a href={`/${guideKey}`} className="text-sm font-semibold text-blue-600 hover:underline">{ko ? "상세 안내 페이지 보기" : "View the full tool guide"} →</a>
-              </div>
-            </section>
-          );
-        })()}
-
-        {!infoPage && !(category === "image" && (["convert", "compress", "resize", "edit", "batch", "compare", "dpi"].includes(imageMode))) && (
-          <section className="mt-6 rounded-2xl border border-slate-200/70 bg-white/80 p-5 shadow-sm sm:p-6">
-            <div className="mb-5">
-              <p className="text-xs font-bold uppercase tracking-wider text-blue-600">{ko ? "서비스 안내" : "ABOUT THE TOOLS"}</p>
-              <h2 className="mt-1 text-lg font-extrabold text-slate-800 sm:text-xl">{ko ? "필요한 작업에 맞는 도구를 간편하게 선택하세요" : "Choose the right tool for your task"}</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-500">{ko ? "자주 사용하는 이미지 작업부터 PDF, QR 코드, 생활 계산, 텍스트 확인, 온라인 타이머까지 별도 프로그램 설치 없이 브라우저에서 이용할 수 있습니다." : "Use common image tools, PDF, QR generation, everyday calculations, text utilities, and an online timer directly in your browser without installing software."}</p>
-            </div>
-            <div className="mb-5">
-              <h3 className="mb-3 font-bold text-slate-800">{ko ? "도구별 안내" : "Tool guide"}</h3>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl bg-slate-50 p-4"><h4 className="font-bold text-slate-800">{ko ? "이미지 도구" : "Image tools"}</h4><p className="mt-1.5 text-sm leading-6 text-slate-500">{ko ? "JPG, PNG, WebP, AVIF, HEIC·HEIF 등의 이미지 형식을 변환하고, WebP 압축, 가로·세로 픽셀 크기 조정, 회전·좌우 및 상하 반전·영역 자르기, 최대 30개 이미지 일괄 변환, 두 이미지의 파일 용량 비교, 픽셀과 DPI를 이용한 예상 인쇄 크기 계산을 제공합니다." : "Convert JPG, PNG, WebP, AVIF, and HEIC/HEIF images; compress images to WebP; resize width and height in pixels; rotate, flip, and crop images; batch-convert up to 30 images; compare the file sizes of two images; and estimate print size from pixels and DPI."}</p></div>
-                <div className="rounded-xl bg-slate-50 p-4"><h4 className="font-bold text-slate-800">{ko ? "QR 코드" : "QR code"}</h4><p className="mt-1.5 text-sm leading-6 text-slate-500">{ko ? "URL, 일반 텍스트, 이메일 주소, 전화번호, Wi-Fi 정보를 QR 코드로 생성하고 PNG 이미지로 다운로드할 수 있습니다. Wi-Fi는 WPA/WPA2, WEP, 오픈 네트워크 형식을 지원합니다." : "Create QR codes for URLs, text, email addresses, phone numbers, and Wi-Fi information, then download them as PNG images. Wi-Fi supports WPA/WPA2, WEP, and open networks."}</p></div>
-                <div className="rounded-xl bg-slate-50 p-4"><h4 className="font-bold text-slate-800">{copy("복합 계산기","Calculator","計算ツール","计算器")}</h4><p className="mt-1.5 text-sm leading-6 text-slate-500">{ko ? "기본 사칙연산과 나머지·거듭제곱, 퍼센트 계산, 할인 가격, 부가세, 날짜 차이, 단위 변환, 비율, 증감률, 마진·이익·마크업, 대출 원리금균등상환, 할부 계산, 시간 차이 계산을 한곳에서 이용할 수 있습니다. 길이·무게·면적·부피·온도·데이터 단위 변환도 지원합니다." : "Use basic arithmetic including remainder and powers, percentage calculations, discounts, VAT, date differences, unit conversion, ratios, percentage change, profit/margin/markup, amortizing loan payments, installment payments, and time differences. Unit conversion covers length, weight, area, volume, temperature, and data."}</p></div>
-                <div className="rounded-xl bg-slate-50 p-4"><h4 className="font-bold text-slate-800">{ko ? "텍스트 도구" : "Text tools"}</h4><p className="mt-1.5 text-sm leading-6 text-slate-500">{ko ? "글자 수와 UTF-8 바이트 수를 확인하고, 텍스트의 각 줄 앞뒤 공백 제거, 연속 공백 정리, 빈 줄 제거, 중복 줄 제거를 선택하여 정리할 수 있습니다. 정리 결과는 바로 복사할 수 있습니다." : "Check character counts and UTF-8 byte size, then clean pasted text by trimming each line, collapsing repeated spaces, removing blank lines, or removing duplicate lines. The cleaned result can be copied directly."}</p></div>
-                <div className="rounded-xl bg-slate-50 p-4"><h4 className="font-bold text-slate-800">{ko ? "온라인 타이머" : "Online timer"}</h4><p className="mt-1.5 text-sm leading-6 text-slate-500">{ko ? "1·5·10·15·25·30·60분의 빠른 설정과 직접 설정을 지원하며, 시간·분·초를 입력해 원하는 길이로 설정할 수 있습니다. 시작, 일시정지, 계속, 초기화, 종료 알림음 켜기·끄기, 전체 화면을 지원합니다." : "Choose 1, 5, 10, 15, 25, 30, or 60 minutes, or set a custom duration using hours, minutes, and seconds. Start, pause, resume, and reset the countdown, toggle the end sound, and use fullscreen mode."}</p></div>
-                <div className="rounded-xl bg-slate-50 p-4"><h4 className="font-bold text-slate-800">{ko ? "PDF 도구" : "PDF tools"}</h4><p className="mt-1.5 text-sm leading-6 text-slate-500">{ko ? "JPG·PNG 이미지를 하나의 PDF로 만들고, 여러 PDF를 하나로 합치며, PDF 페이지를 선택해 삭제하거나 순서를 재정렬하고, 원하는 시작·끝 페이지 범위를 분할할 수 있습니다. PDF의 페이지 수와 파일 크기 같은 기본 정보도 확인할 수 있습니다." : "Create a PDF from JPG or PNG images, merge multiple PDFs, delete selected pages, reorder pages, split a selected page range, and check basic PDF information such as page count and file size."}</p></div>
-              </div>
-            </div>
-            <div className="mt-4 rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-3">
-              <p className="text-xs leading-5 text-blue-700">{ko ? "파일 기반 이미지 작업은 브라우저에서 처리되며, 사이트는 변환을 위해 사용자의 이미지 파일을 외부 서버에 업로드하지 않습니다." : "Image file operations are processed in the browser, and the site does not upload your image files to an external server for conversion."}</p>
-            </div>
-          </section>
-        )}
-
-        </>}
+        {!infoPage && (() => {
+          const guide = activeGuideKey ? (pages[activeGuideKey][language] ?? pages[activeGuideKey].en!) : null;
+          const practical = activeGuideKey ? (practicalGuides[activeGuideKey]?.[language] ?? practicalGuides[activeGuideKey]?.en) : null;
+          const examples = activeGuideKey ? (usageExamples[activeGuideKey]?.[language] ?? usageExamples[activeGuideKey]?.en ?? []) : [];
+          const questions = activeGuideKey ? (faqItems[activeGuideKey]?.[language] ?? faqItems[activeGuideKey]?.en ?? []) : [];
+          const timer = category === "time" ? {
+            heading: ko ? "온라인 타이머 사용 안내" : "Online timer guide",
+            intro: ko ? "브라우저에서 카운트다운을 실행합니다. 프리셋을 선택하거나 시간·분·초를 직접 설정해 집중, 휴식, 요리, 운동 등에 활용할 수 있습니다." : "Run a countdown in your browser. Choose a preset or enter hours, minutes, and seconds for focus sessions, breaks, cooking, and exercise.",
+            sections: ko ? [["빠른 설정","1·5·10·15·25·30·60분 중 하나를 선택해 시작할 수 있습니다."],["직접 설정","직접 설정에서 시간·분·초를 입력하고 적용하세요. 0보다 큰 시간이 필요합니다."],["일시정지와 초기화","일시정지 후 남은 시간을 유지한 채 다시 시작할 수 있습니다. 초기화하면 설정 시간으로 돌아갑니다."],["알림음과 전체 화면","종료 알림음을 켜거나 끄고 전체 화면으로 시간을 크게 표시할 수 있습니다."],["사용 시 유의사항","기기 절전이나 브라우저 백그라운드 제한이 알림음에 영향을 줄 수 있으므로 중요한 일정에는 별도 알람도 사용하세요."]] : [["Presets","Choose 1, 5, 10, 15, 25, 30, or 60 minutes."],["Custom duration","Enter hours, minutes, and seconds. The duration must be greater than zero."],["Pause and reset","Pause and resume while keeping the remaining time. Reset returns to the configured duration."],["Sound and fullscreen","Toggle the completion sound and use fullscreen to make the countdown easier to see."],["Note","Device power-saving and browser background restrictions may affect sound. Use a separate alarm for critical reminders."]],
+            examples: ko ? ["25분 집중 후 5분 휴식하는 작업 주기를 설정할 수 있습니다.","요리나 운동에 필요한 분·초 단위 시간을 설정할 수 있습니다."] : ["Set a 25-minute focus session followed by a 5-minute break.","Use a minutes-and-seconds countdown for cooking or exercise."],
+            questions: ko ? [{q:"원하는 시간을 직접 설정할 수 있나요?",a:"네. 시간·분·초를 입력해 원하는 길이로 설정할 수 있습니다."},{q:"일시정지 후 다시 시작할 수 있나요?",a:"네. 남은 시간을 유지한 채 다시 시작할 수 있습니다."}] : [{q:"Can I set a custom duration?",a:"Yes. Enter the hours, minutes, and seconds you need."},{q:"Can I pause and resume?",a:"Yes. The remaining time is preserved when paused."}]
+          } : null;
+          const data = guide ?? timer;
+          if (!data) return null;
+          return <section className="mt-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="selected-tool-guide">
+            <div className="mb-5"><p className="text-xs font-bold uppercase tracking-wider text-blue-600">{ko ? "상세 사용 안내" : "DETAILED TOOL GUIDE"}</p><h2 id="selected-tool-guide" className="mt-1 text-xl font-extrabold text-slate-800">{data.heading}</h2><p className="mt-2 text-sm leading-7 text-slate-600">{data.intro}</p></div>
+            <div className="space-y-5">{data.sections.map(([title,body])=><div key={title}><h3 className="font-bold text-slate-800">{title}</h3><p className="mt-1.5 text-sm leading-7 text-slate-600">{body}</p></div>)}</div>
+            {practical && <div className="mt-6 rounded-xl border border-blue-100 bg-blue-50/60 p-4"><h3 className="font-bold text-slate-800">{ko ? "처리 기준과 확인할 점" : "How this tool works"}</h3><p className="mt-2 text-sm leading-7 text-slate-600">{practical}</p></div>}
+            {(examples.length>0 || timer) && <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4"><h3 className="font-bold text-slate-800">{ko ? "사용 예시" : "Examples"}</h3><ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-600">{(timer ? timer.examples : examples).map((v,i)=><li key={i}>{v}</li>)}</ul></div>}
+            {(questions.length>0 || timer) && <div className="mt-6 rounded-xl border border-slate-200"><h3 className="border-b border-slate-100 px-4 py-3 font-bold text-slate-800">{ko ? "자주 묻는 질문" : "Frequently asked questions"}</h3><div className="divide-y divide-slate-100">{(timer ? timer.questions : questions).map((q,i)=><details key={i} className="group px-4"><summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 py-3 text-sm font-semibold text-slate-700 marker:hidden"><span>{q.q}</span><span className="text-slate-400" aria-hidden="true">+</span></summary><p className="pb-4 text-sm leading-6 text-slate-600">{q.a}</p></details>)}</div></div>}
+            {activeGuideKey && <div className="mt-5"><a href={`/${activeGuideKey}`} className="text-sm font-semibold text-blue-600 hover:underline">{ko ? "상세 안내 페이지 보기" : "View the full tool guide"} →</a></div>}
+          </section>;
+        })()}        </>}
         <footer className="mt-6 border-t border-slate-200/60 pt-5 pb-6 text-center text-xs leading-5 text-gray-500">
           <p>{ko ? "ToolMingle · 이미지 · QR · 계산 · 텍스트 · 타이머 · PDF" : "ToolMingle · Image · QR · Calculator · Timer · Text · PDF"}</p>
           <p className="mt-1">{ko ? "설치 없이 브라우저에서 간편하게 이용하세요." : "Simple browser-based tools with no installation required."}</p>

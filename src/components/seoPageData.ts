@@ -544,6 +544,267 @@ for (const [key, localized] of Object.entries(imageContentDepthSections) as [Pag
 
 export const toolKeys: PageKey[] = ["image-converter","image-compressor","image-resizer","image-size-compare","image-dpi-calculator","image-editor","batch-converter","qr-code","calculator","loan-calculator","installment-calculator","unit-converter","time-calculator","text-tools","text-cleaner","pdf-tools"];
 
+/** Troubleshooting FAQs based on the current tool implementation. */
+const troubleshootingFaqs: typeof faqItems = {
+  "image-converter": {
+    ko: [
+      {q:"이미지를 선택했는데 미리보기가 나타나지 않으면 어떻게 하나요?",a:"지원 형식인지 먼저 확인하세요. HEIC·HEIF 파일은 브라우저의 이미지 디코딩 지원 여부에 따라 열리지 않을 수 있습니다. 문제가 계속되면 JPG나 PNG로 변환한 파일을 사용해 보세요."},
+      {q:"50MB가 넘는 이미지도 변환할 수 있나요?",a:"현재 이미지 변환 도구는 50MB를 초과하는 파일을 처리하지 않습니다. 이미지 크기나 해상도를 줄인 뒤 다시 선택해 주세요."},
+      {q:"AVIF 변환을 실행할 수 없다는 메시지가 나오면 어떻게 하나요?",a:"AVIF 출력은 브라우저의 인코딩 지원 여부에 영향을 받습니다. 해당 형식을 지원하지 않는 환경에서는 WebP, PNG 또는 JPG를 선택해 변환해 보세요."}
+    ],
+    en: [
+      {q:"What should I do if the image preview does not appear?",a:"First check that the file uses a supported format. HEIC and HEIF files may not open depending on the browser's image-decoding support. If the issue continues, try a JPG or PNG copy."},
+      {q:"Can I convert an image larger than 50 MB?",a:"The image converter currently does not process files larger than 50 MB. Reduce the image dimensions or file size, then select it again."},
+      {q:"What if AVIF conversion is reported as unsupported?",a:"AVIF output depends on the browser's encoding support. If it is unavailable in your environment, choose WebP, PNG, or JPG instead."}
+    ]
+  },
+  "image-compressor": {
+    ko: [
+      {q:"이미지 압축이 실패하면 무엇을 확인해야 하나요?",a:"파일을 다시 선택해 시도하고, 큰 이미지라면 해상도나 파일 크기를 줄인 사본으로 테스트해 보세요. 브라우저 메모리가 부족할 수 있으므로 사용하지 않는 탭을 닫고 페이지를 새로 연 뒤 다시 시도할 수도 있습니다."}
+    ],
+    en: [
+      {q:"What should I check if image compression fails?",a:"Select the file again and retry. For a large image, test a copy with smaller dimensions or file size. Browser memory may be limited, so close unused tabs, reload the page, and try again."}
+    ]
+  },
+  "batch-converter": {
+    ko: [
+      {q:"30개보다 많은 파일을 선택하면 모두 변환되나요?",a:"아닙니다. 현재 도구는 지원되는 이미지 중 최대 30개까지만 처리합니다. 지원하지 않는 형식은 선택 목록에서 제외되므로, 원하는 파일이 포함됐는지 확인하고 30개 이하로 나누어 선택하세요."}
+    ],
+    en: [
+      {q:"Will every file be converted if I select more than 30?",a:"No. The tool processes up to 30 supported images at a time. Unsupported formats are filtered out, so check that the intended files are included and split larger batches into groups of 30 or fewer."}
+    ]
+  },
+  "image-editor": {
+    ko: [
+      {q:"자르기 작업에서 범위 오류가 발생하면 어떻게 수정하나요?",a:"X·Y 시작 좌표와 자르기 영역의 가로·세로 크기가 원본 이미지 경계를 벗어나지 않는지 확인하세요. 값을 줄이거나 시작 좌표를 조정해 전체 영역이 원본 안에 들어오도록 설정하면 됩니다."}
+    ],
+    en: [
+      {q:"How do I fix a crop-area error?",a:"Check that the X and Y starting coordinates and the crop width and height stay within the source image boundaries. Reduce the dimensions or adjust the starting coordinates so the full crop area fits inside the original."}
+    ]
+  },
+  "pdf-tools": {
+    ko: [
+      {q:"PDF 파일을 읽거나 합치는 작업이 실패하면 어떻게 하나요?",a:"선택한 파일이 정상적인 PDF인지 확인하고 다른 PDF 뷰어에서 열리는지 테스트하세요. 파일이 손상되었거나 비표준 방식으로 저장되었다면 원본 프로그램에서 새 PDF로 다시 저장한 뒤 시도해 보세요."}
+    ],
+    en: [
+      {q:"What should I do if a PDF cannot be read or merged?",a:"Confirm that the selected file is a valid PDF and try opening it in another PDF viewer. If it is damaged or was saved in an unusual way, export or save a fresh PDF from the original application and try again."}
+    ]
+  }
+};
+for (const [key, localized] of Object.entries(troubleshootingFaqs) as [PageKey, Partial<Record<Lang, QAItem[]>>][]) {
+  const target = faqItems[key] ?? {};
+  for (const language of ["ko", "en"] as const) {
+    const extra = localized[language];
+    if (extra?.length) target[language] = [...(target[language] ?? []), ...extra];
+  }
+  faqItems[key] = target;
+}
+
+const extendedExamples: typeof usageExamples = {
+  "qr-code": {ko:["이메일 QR 코드를 만들어 전단이나 명함에 넣고, 스캔했을 때 메일 작성 화면이 열리는지 확인할 수 있습니다.","매장 방문객용 Wi-Fi QR 코드를 만들되, 손님에게 공개해도 되는 별도 네트워크 정보를 사용하는 것이 좋습니다."],en:["Create an email QR code for a flyer or business card, then scan it to confirm that it opens the expected mail app.","Create a Wi-Fi QR code for visitors, preferably using a separate guest network intended for sharing."]},
+  "calculator": {ko:["20,000원에 15% 할인을 적용해 할인액 3,000원과 최종 금액 17,000원을 확인할 수 있습니다.","원가 8,000원과 판매가 12,000원을 입력해 이익과 마진율, 원가 대비 인상률의 차이를 살펴볼 수 있습니다."],en:["Apply a 15% discount to 20,000 to check the 3,000 savings and 17,000 final price.","Enter a cost of 8,000 and a selling price of 12,000 to compare profit, margin, and markup."]},
+  "loan-calculator": {ko:["원금 1,000만원, 연 4%, 1년 조건을 입력해 원리금균등 방식의 예상 월 납입액과 총 이자를 살펴볼 수 있습니다.","금리나 기간을 하나씩 바꿔 월 납입액과 총 이자가 어떻게 달라지는지 시나리오별로 비교할 수 있습니다."],en:["Enter a principal of 10,000,000, a 4% annual rate, and a one-year term to estimate equal monthly payments and total interest.","Change one rate or term at a time to compare how monthly payments and total interest respond."]},
+  "installment-calculator": {ko:["100만원을 연 4%, 12개월 조건으로 입력해 예상 월 납입액과 총 이자를 확인할 수 있습니다.","같은 원금을 6개월과 12개월로 각각 계산해 월 부담과 전체 이자 차이를 비교할 수 있습니다."],en:["Enter 1,000,000 at 4% annually over 12 months to estimate monthly payments and total interest.","Compare the same principal over 6 and 12 months to see the difference in monthly cost and total interest."]},
+  "unit-converter": {ko:["가구의 가로 길이를 120cm에서 인치로 바꿔 해외 쇼핑몰의 제품 규격과 비교할 수 있습니다.","실내 면적을 제곱미터와 평으로 각각 확인해 부동산 안내에 사용된 단위를 이해할 수 있습니다."],en:["Convert a 120 cm furniture width to inches when comparing dimensions on an international store.","Convert a room area between square meters and pyeong to understand property listings that use different units."]},
+  "time-calculator": {ko:["22:30 시작, 01:00 종료, 휴식 30분을 입력해 실제 작업 시간이 2시간인지 확인할 수 있습니다.","회의 시작과 종료 시각을 입력해 소요 시간을 확인하고 일정 사이에 필요한 여유 시간을 계산할 수 있습니다."],en:["Enter 22:30 as the start, 01:00 as the end, and a 30-minute break to check a net duration of 2 hours.","Enter meeting start and end times to estimate duration and plan the gap before the next appointment."]},
+  "text-tools": {ko:["한글 문장과 영문 문장을 함께 입력해 글자 수와 UTF-8 바이트 수가 어떻게 달라지는지 비교할 수 있습니다.","게시물 제목이나 소개 문구를 입력해 플랫폼에 붙여넣기 전에 길이를 점검할 수 있습니다."],en:["Enter Korean and English sentences together to compare character count with UTF-8 byte size.","Check the length of a post title or description before pasting it into a platform with a text limit."]},
+  "text-cleaner": {ko:["웹페이지에서 복사한 목록에 섞인 빈 줄과 반복 줄을 정리한 뒤 항목 순서가 유지됐는지 확인할 수 있습니다.","스프레드시트에서 복사한 텍스트의 줄 앞뒤 공백을 제거하고 필요한 빈 줄은 남겨 문단 구조를 보존할 수 있습니다."],en:["Clean blank and repeated lines from a list copied from a web page, then verify that the item order remains intact.","Trim leading and trailing spaces from spreadsheet text while keeping intentional blank lines that preserve paragraph structure."]},
+  "pdf-tools": {ko:["영수증이나 스캔한 JPG·PNG 여러 장을 한 PDF로 묶고 페이지 순서가 올바른지 확인할 수 있습니다.","긴 PDF에서 필요한 페이지 범위를 새 파일로 분리한 뒤 첫 페이지와 마지막 페이지가 의도한 범위인지 확인할 수 있습니다."],en:["Combine several JPG or PNG scans into one PDF and verify that the pages appear in the intended order.","Extract a needed page range into a new PDF and check that the first and last pages match the requested range."]}
+};
+Object.assign(usageExamples, extendedExamples);
+
+
+/**
+ * Additional practical guidance for the main tool pages.
+ * Kept separate from the core page definitions so the existing content,
+ * tool behavior, FAQ data, and shared page rendering remain unchanged.
+ */
+const contentDepthSections: Partial<Record<PageKey, Partial<Record<Lang, Array<[string, string]>>>>> = {
+  "batch-converter": {
+    ko: [
+      ["여러 파일을 한 번에 처리할 때","일괄 변환은 같은 출력 형식과 품질 설정을 여러 이미지에 적용할 때 유용합니다. 서로 다른 목적의 이미지가 섞여 있다면 변환 전에 파일을 목적별로 나누고, 결과 목록에서 각 파일의 성공 여부를 확인하세요."],
+      ["파일 선택과 결과 관리","현재 한 번에 최대 30개의 지원 이미지 파일을 선택할 수 있습니다. 파일 수가 많거나 원본 크기가 큰 경우 기기 메모리와 브라우저 성능에 따라 처리 시간이 달라질 수 있으므로, 문제가 생기면 파일 수를 줄여 나누어 처리하세요."]
+    ],
+    en: [
+      ["Working with multiple files","Batch conversion is useful when several images need the same output format and quality setting. If the images serve different purposes, group them before conversion and review the status of every result."],
+      ["Selecting files and managing results","You can select up to 30 supported image files in one batch. Processing time can vary with device memory, browser performance, and source file size. If a batch is difficult to process, split it into smaller groups."]
+    ]
+  },
+  "qr-code": {
+    ko: [
+      ["QR 유형에 맞는 정보 입력","웹 주소는 오타나 불필요한 공백이 없는지 확인하고, 이메일·전화번호는 실제 연결할 연락처를 입력하세요. Wi-Fi QR에는 네트워크 이름과 보안 정보가 포함될 수 있으므로 공개용으로 만들 때는 개인용 네트워크 대신 게스트 네트워크를 사용하는 편이 안전합니다."],
+      ["화면과 인쇄물에서 읽히는지 확인","QR 코드는 생성 직후 화면에서 보이는 것만으로 충분하지 않습니다. 다운로드한 이미지를 실제 게시 크기로 표시하거나 인쇄한 뒤 여러 기기에서 스캔해 보세요. 코드 주변의 여백을 자르지 말고 배경과 코드의 명암 대비를 유지하세요."]
+    ],
+    en: [
+      ["Enter information for the right QR type","Check URLs for typos and extra spaces, and make sure email addresses or phone numbers point to the intended contact. A Wi-Fi QR code can contain network credentials, so a guest network is safer than sharing details for a personal network."],
+      ["Test screen and print readability","Seeing a generated QR code on screen is not enough. Test the downloaded image at its intended display or print size, preferably with more than one device. Keep the clear margin around the code and maintain strong contrast with its background."]
+    ]
+  },
+  "calculator": {
+    ko: [
+      ["계산 전에 기준값을 먼저 정하세요","할인·비율·마진 계산은 어떤 값을 기준으로 삼는지에 따라 해석이 달라집니다. 할인율은 원래 가격을 기준으로 하고, 마진율은 판매가를 기준으로 하며, 인상률은 원가를 기준으로 합니다. 입력값의 단위와 세금 포함 여부도 먼저 확인하세요."],
+      ["결과를 실제 거래에 적용할 때","계산 결과는 입력한 숫자와 선택한 계산 방식에 따른 참고값입니다. 반올림, 부가세, 배송비, 쿠폰 중복, 플랫폼 수수료 등 실제 거래 조건이 추가되면 최종 금액이 달라질 수 있으므로 결제·정산 전 해당 서비스의 조건을 확인하세요."]
+    ],
+    en: [
+      ["Set the reference value before calculating","Discount, percentage, and margin calculations depend on which value is used as the reference. A discount is based on the original price, margin is based on the selling price, and markup is based on cost. Check units and whether tax is included before entering values."],
+      ["Applying a result to a real transaction","The result is a reference based on the numbers and calculation method entered. Rounding, VAT, shipping, combined coupons, and platform fees can change the final amount, so review the applicable terms before payment or settlement."]
+    ]
+  },
+  "loan-calculator": {
+    ko: [
+      ["월 납입액과 총이자를 함께 비교하세요","대출 기간을 늘리면 월 납입액은 낮아질 수 있지만 전체 기간에 걸쳐 부담하는 이자는 커질 수 있습니다. 금리와 기간을 한 번에 여러 개 바꾸기보다 한 항목씩 조정해 월 납입액과 총 상환액의 변화를 비교하세요."],
+      ["계산에 포함되지 않을 수 있는 비용","계산값은 입력한 원금·연이율·기간을 바탕으로 한 추정치이며 금융기관의 실제 상환 일정과 일치한다고 보장하지 않습니다. 우대금리 조건, 보증료, 인지세, 기타 수수료, 금리 변동 및 중도상환 비용은 별도로 확인해야 합니다."]
+    ],
+    en: [
+      ["Compare the monthly payment with total interest","A longer loan term may reduce the monthly payment while increasing the total interest paid over time. Change one input at a time and compare the monthly payment with the overall repayment amount."],
+      ["Costs that may not be included","The estimate is based on the principal, annual rate, and term entered; it is not guaranteed to match a lender's schedule. Check eligibility conditions for promotional rates, guarantee fees, taxes, other charges, rate changes, and early-repayment costs separately."]
+    ]
+  },
+  "installment-calculator": {
+    ko: [
+      ["기간별 월 부담과 전체 비용 비교","같은 구매 금액이라도 할부 개월 수와 적용 금리에 따라 월 납입액과 전체 이자가 달라집니다. 짧은 기간과 긴 기간을 각각 계산해 매월 감당할 금액뿐 아니라 최종적으로 지불할 총액도 함께 비교하세요."],
+      ["무이자·부분 무이자 조건 확인","계산기에 0%를 입력한 결과는 이자를 단순 제외한 추정값입니다. 실제 카드 할부 행사에는 적용 대상 가맹점, 특정 개월 수, 수수료 부담 회차 등 별도 조건이 있을 수 있으므로 결제 단계에서 카드사와 판매자의 안내를 확인하세요."]
+    ],
+    en: [
+      ["Compare monthly affordability and total cost","The same purchase amount can produce different monthly payments and total interest depending on the term and rate. Compare shorter and longer terms, considering both the monthly amount and the final total paid."],
+      ["Check interest-free and partial-interest promotions","A 0% result is a simple estimate that excludes interest. Actual card promotions may depend on eligible merchants, selected terms, or which installments carry fees. Review the issuer's and seller's conditions at checkout."]
+    ]
+  },
+  "unit-converter": {
+    ko: [
+      ["단위 체계를 확인하고 비교하세요","같은 이름처럼 보이는 단위라도 국가·산업·제품 분야에 따라 표기 관행이 다를 수 있습니다. 해외 쇼핑의 제품 치수, 조리법의 부피, 부동산 면적처럼 다른 기준을 비교할 때는 원래 단위와 변환 결과를 함께 확인하세요."],
+      ["데이터 용량과 반올림에 유의하세요","데이터 단위는 1000 기준과 1024 기준이 혼용될 수 있습니다. 이 도구의 데이터 변환 결과는 안내된 계산 기준에 따른 값이며, 저장장치나 통신 서비스가 표시하는 수치와 다를 수 있습니다. 소수점 반올림으로 작은 차이가 생길 수도 있습니다."]
+    ],
+    en: [
+      ["Check the measurement convention","Similar unit labels can follow different conventions across countries, industries, or product categories. When comparing international product dimensions, recipe quantities, or property areas, keep the original unit visible alongside the converted value."],
+      ["Understand data-size conventions and rounding","Data units may use either decimal 1,000-based or binary 1,024-based steps. This tool follows the convention described in its guide, which may differ from figures shown by storage manufacturers or network providers. Decimal rounding can also create small differences."]
+    ]
+  },
+  "time-calculator": {
+    ko: [
+      ["자정을 넘는 일정과 휴식 시간","종료 시각이 시작 시각보다 이른 경우 다음 날 종료되는 일정으로 계산할 수 있습니다. 야간 근무나 장시간 작업은 시작일과 종료일을 별도로 기록해 두고, 휴식 시간을 입력했다면 실제 휴식이 전체 구간 안에 포함되는지 확인하세요."],
+      ["근태·급여 계산에는 별도 기준이 필요합니다","단순 시간 차이는 출퇴근 기록이나 일정 계획에 참고할 수 있지만, 법정 근로시간·연장근로·야간수당·휴일수당 계산에는 고용 형태와 지역 법령, 사업장 규정이 영향을 줍니다. 급여 산정에는 공식 근태 기록과 적용 기준을 확인하세요."]
+    ],
+    en: [
+      ["Overnight schedules and breaks","If the end time is earlier than the start time, the interval can be treated as ending the following day. For overnight work or long tasks, record the actual start and end dates separately and make sure any break entered falls within the interval."],
+      ["Timekeeping and payroll need additional rules","A simple duration can help with scheduling or reviewing a time interval, but legal working hours, overtime, night premiums, and holiday pay depend on employment terms and local rules. Use official time records and applicable policies for payroll."]
+    ]
+  },
+  "text-tools": {
+    ko: [
+      ["글자 수 제한이 있는 곳에 붙여넣기 전","게시물 제목, 소개 문구, 신청서 답변처럼 길이 제한이 있는 텍스트는 입력 후 글자 수와 UTF-8 바이트 수를 각각 확인하세요. 서비스마다 공백·줄바꿈·이모지를 세는 방식이 다르므로 최종 입력란에서 표시되는 제한도 확인하는 것이 안전합니다."],
+      ["문자 수와 사람이 인식하는 글자 수의 차이","일부 이모지나 결합 문자는 화면에서 한 글자처럼 보여도 내부 문자열에서는 여러 코드 단위로 표현될 수 있습니다. 따라서 도구의 문자 수와 특정 플랫폼의 글자 수가 다를 수 있으며, 엄격한 제한이 있는 경우 대상 플랫폼에서 최종 확인하세요."]
+    ],
+    en: [
+      ["Before pasting into a field with a length limit","For post titles, descriptions, or application responses, check both character count and UTF-8 byte size. Services differ in how they count spaces, line breaks, and emoji, so also review the limit shown in the destination field."],
+      ["String length is not always the same as perceived characters","Some emoji and combining characters look like one symbol but are represented by multiple code units internally. The tool's count may therefore differ from a platform's count. Verify the final text in the destination service when the limit is strict."]
+    ]
+  },
+  "text-cleaner": {
+    ko: [
+      ["정리 옵션은 원문 복사본으로 시험하세요","공백이나 빈 줄을 제거하면 문단 간격, 목록 구조, 코드 들여쓰기처럼 의미가 있는 서식도 달라질 수 있습니다. 중요한 문서는 원본을 보관하고, 일부 문단에 먼저 적용해 결과가 의도와 맞는지 확인한 뒤 전체 텍스트를 정리하세요."],
+      ["정리 후 확인할 항목","중복 줄 제거 후에는 서로 다른 항목이 우연히 같은 문장으로 처리되지 않았는지 확인하세요. 복사한 텍스트에 표·코드·주소·번호 목록이 포함되어 있다면 줄 순서와 구분 기호가 유지됐는지 살펴보고 필요한 부분을 직접 수정하세요."]
+    ],
+    en: [
+      ["Test cleanup options on a copy","Removing spaces or blank lines can also change meaningful formatting, such as paragraph spacing, list structure, or code indentation. Keep the original and test the options on a small section before cleaning the full text."],
+      ["Review the result after cleaning","After removing duplicate lines, make sure distinct items were not unintentionally treated as identical. If the copied text contains tables, code, URLs, or numbered lists, check that line order and separators remain correct."]
+    ]
+  },
+  "pdf-tools": {
+    ko: [
+      ["문서 목적에 맞게 PDF 결과 확인","이미지를 PDF로 만들거나 여러 문서를 병합한 뒤에는 페이지 수, 순서, 방향, 잘림 여부를 확인하세요. 스캔 이미지를 PDF로 묶을 때는 글자가 읽히는지 확대해 보고, 제출용 문서라면 제출처가 요구하는 페이지 크기와 파일 용량도 확인하세요."],
+      ["원본과 민감한 문서 관리","페이지 삭제·분할·재정렬은 새 결과 파일을 만드는 작업이므로 원본을 별도로 보관하세요. 브라우저에서 처리되는 기능이라도 공유 기기에서는 다운로드 폴더와 최근 파일 목록에 문서가 남을 수 있으므로 작업 후 기기 사용 환경을 확인하세요."]
+    ],
+    en: [
+      ["Review the PDF for its intended purpose","After creating a PDF from images or merging documents, check the page count, order, orientation, and cropping. Zoom in to confirm that scanned text is readable, and check page-size and file-size requirements when submitting a document."],
+      ["Manage originals and sensitive documents","Page deletion, splitting, and reordering create a new result file, so keep the original separately. Even when a feature runs in the browser, downloaded documents may remain in the Downloads folder or recent-file lists on a shared device."]
+    ]
+  }
+};
+
+for (const [key, localized] of Object.entries(contentDepthSections) as [PageKey, Partial<Record<Lang, Array<[string, string]>>>][]) {
+  for (const language of ["ko", "en"] as const) {
+    const target = pages[key][language];
+    const extra = localized[language];
+    if (target && extra) target.sections.push(...extra);
+  }
+}
+
+
+/** Extra practical guidance for the remaining image tools, in both languages. */
+const imageContentDepthSections: Partial<Record<PageKey, Partial<Record<Lang, Array<[string, string]>>>>> = {
+  "image-converter": {
+    ko: [
+      ["투명도와 사진 품질을 고려한 형식 선택","JPG는 투명 배경을 지원하지 않으므로 투명한 로고를 JPG로 바꾸면 배경이 단색으로 채워질 수 있습니다. 사진은 WebP나 AVIF를 비교해 보고, 호환성이 중요한 문서나 서비스에서는 요구하는 형식을 우선 선택하세요."],
+      ["원본과 변환 결과를 함께 보관하세요","변환은 색상 프로파일, 메타데이터, 애니메이션 지원 등에 영향을 줄 수 있습니다. 중요한 사진이나 디자인 파일은 원본을 보관하고, 결과 파일을 실제 사용할 서비스에 올리기 전에 열어 색상과 투명도가 의도대로 유지됐는지 확인하세요."]
+    ],
+    en: [
+      ["Choose a format based on transparency and image content","JPG does not support transparent backgrounds, so converting a transparent logo to JPG may replace transparency with a solid background. Compare WebP or AVIF for photos, and use the format required by the destination service when compatibility is important."],
+      ["Keep the original alongside the converted file","Conversion can affect color profiles, metadata, and animation support. Keep the source for important photos or design assets, and open the result before uploading it to confirm that colors and transparency look as expected."]
+    ]
+  },
+  "image-compressor": {
+    ko: [
+      ["이미지 종류에 따라 압축 품질을 다르게 선택하세요","풍경이나 인물 사진은 중간 품질에서도 자연스럽게 보일 수 있지만, 작은 글씨가 있는 캡처 화면이나 선이 많은 도표는 압축 흔적이 더 쉽게 드러납니다. 같은 파일을 여러 품질로 시험하고 실제 표시 크기에서 비교하세요."],
+      ["압축률보다 최종 사용 조건을 우선하세요","웹 업로드 제한이 있다면 결과 파일의 실제 용량을 확인하고, 이메일이나 문서에 첨부한다면 수신자가 읽을 수 있는 선명도를 유지하세요. 반복해서 압축하면 화질이 더 저하될 수 있으므로 가능하면 매번 원본에서 새 결과를 만드세요."]
+    ],
+    en: [
+      ["Choose compression quality for the type of image","A landscape or portrait may look natural at a medium setting, while screenshots with small text and diagrams with fine lines reveal compression artifacts more easily. Test more than one quality level and compare at the size people will actually view."],
+      ["Prioritize the final use, not just the compression ratio","If a website has an upload limit, check the result's actual file size. For email or documents, preserve enough clarity for the recipient to read the image. Repeated compression can reduce quality, so create each new version from the original when possible."]
+    ]
+  },
+  "image-resizer": {
+    ko: [
+      ["화면 표시 크기와 픽셀 크기를 구분하세요","웹페이지에서 이미지가 표시되는 CSS 크기와 파일 자체의 픽셀 크기는 다를 수 있습니다. 고해상도 화면에서는 표시 크기보다 큰 픽셀 이미지가 필요할 수 있으므로, 게시 위치와 기기 환경을 고려해 목표 크기를 정하세요."],
+      ["확대와 축소 결과를 각각 확인하세요","축소는 불필요한 픽셀을 줄이는 데 유용하지만, 확대는 원본에 없던 세부 정보를 복원하지 못합니다. 작은 원본을 크게 확대해야 한다면 선명도 저하를 예상하고, 가능하면 더 큰 원본을 사용하세요."]
+    ],
+    en: [
+      ["Distinguish display size from pixel dimensions","The CSS size at which an image appears on a webpage can differ from the image file's pixel dimensions. High-density screens may need more pixels than the displayed CSS size, so choose target dimensions with the destination and devices in mind."],
+      ["Review enlargements and reductions separately","Downsizing can remove unnecessary pixels, but enlarging cannot restore detail that was not present in the source. If a small original must be enlarged, expect some loss of sharpness and use a larger source when available."]
+    ]
+  },
+  "image-size-compare": {
+    ko: [
+      ["용량 차이와 시각적 품질은 별개입니다","파일 크기가 작아졌다는 사실만으로 이미지가 더 좋아졌다고 판단할 수는 없습니다. 비교하는 두 파일의 픽셀 크기와 실제 보이는 품질을 함께 확인하고, 글자·경계·질감처럼 중요한 부분을 확대해 살펴보세요."],
+      ["비교 결과를 기록할 때","압축이나 변환 설정을 평가한다면 원본 파일, 출력 형식, 픽셀 크기, 설정값을 함께 기록하세요. 같은 조건으로 비교해야 어떤 설정이 용량을 줄였는지 나중에도 재현하고 판단하기 쉽습니다."]
+    ],
+    en: [
+      ["File size and visual quality are different measures","A smaller file is not automatically a better image. Compare pixel dimensions and visible quality as well as file size, zooming in on important details such as text, edges, and textures."],
+      ["Record the conditions when comparing results","When evaluating compression or conversion settings, note the source file, output format, pixel dimensions, and settings used. Consistent conditions make it easier to reproduce the comparison and identify which setting reduced the file size."]
+    ]
+  },
+  "image-dpi-calculator": {
+    ko: [
+      ["인쇄 크기와 픽셀 수의 관계","예상 인쇄 크기는 픽셀 수를 목표 PPI 값으로 나누어 계산합니다. 같은 이미지라도 목표 인쇄 크기를 크게 잡으면 인치당 픽셀 수가 낮아지고, 더 작은 크기로 인쇄하면 픽셀 밀도가 높아집니다."],
+      ["인쇄소 제출 전 사양을 확인하세요","DPI 계산 결과만으로 인쇄 품질이 보장되지는 않습니다. 인쇄소가 요구하는 재단 여백, 색상 모드, 파일 형식, 실제 출력 크기와 해상도 기준을 별도로 확인하고 중요한 작업은 최종 시안이나 샘플 출력을 검토하세요."]
+    ],
+    en: [
+      ["Understand the relationship between print size and pixels","Estimated print dimensions are calculated by dividing pixel dimensions by the target PPI value. The same image has fewer pixels per inch at a larger print size and more pixels per inch when printed smaller."],
+      ["Check print-provider specifications before submitting","A DPI estimate alone cannot guarantee print quality. Confirm the provider's requirements for bleed, color mode, file format, final dimensions, and resolution. For important work, review a proof or sample output."]
+    ]
+  },
+  "image-editor": {
+    ko: [
+      ["회전·반전·자르기 후 구도를 확인하세요","좌우 반전은 글자나 로고가 거꾸로 보이게 만들 수 있고, 자르기는 사진의 맥락이나 중요한 피사체를 제외할 수 있습니다. 편집 결과를 다운로드하기 전에 미리보기에서 방향, 텍스트, 주요 대상이 올바른지 확인하세요."],
+      ["여러 편집본이 필요하면 원본에서 시작하세요","이미 편집한 결과를 다시 자르고 회전하는 과정을 반복하면 원하는 구도를 잃거나 이미지 품질 관리가 어려워질 수 있습니다. 서로 다른 용도의 편집본을 만들 때는 원본을 기준으로 각각 작업하고 파일 이름을 구분해 저장하세요."]
+    ],
+    en: [
+      ["Check composition after rotating, flipping, or cropping","A horizontal flip can make text or logos appear backward, while cropping can remove context or an important subject. Before downloading, use the preview to check orientation, text, and the placement of key elements."],
+      ["Start from the original when you need multiple edits","Repeatedly editing an already edited result can make it harder to preserve the intended composition and manage image quality. For different uses, create each version from the original and save the files with distinct names."]
+    ]
+  }
+};
+
+for (const [key, localized] of Object.entries(imageContentDepthSections) as [PageKey, Partial<Record<Lang, Array<[string, string]>>>][]) {
+  for (const language of ["ko", "en"] as const) {
+    const target = pages[key][language];
+    const extra = localized[language];
+    if (target && extra) target.sections.push(...extra);
+  }
+}
+
+export const toolKeys: PageKey[] = ["image-converter","image-compressor","image-resizer","image-size-compare","image-dpi-calculator","image-editor","batch-converter","qr-code","calculator","loan-calculator","installment-calculator","unit-converter","time-calculator","text-tools","text-cleaner","pdf-tools"];
+
 export function getSEOPageMetadata(page: PageKey, language: Lang) {
   const data = pages[page][language] ?? pages[page].en!;
   const faq = faqItems[page]?.[language] ?? faqItems[page]?.en ?? [];

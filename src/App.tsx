@@ -17,7 +17,7 @@ const PDFTools = lazy(() => import("@/components/PDFTools"));
 import InfoPages from "@/components/InfoPages";
 import InfoPageNav, { type InfoPageKey } from "@/components/InfoPageNav";
 import SEOInfoPage from "@/components/SEOInfoPage";
-import { getSEOPage, pages, practicalGuides, usageExamples, faqItems } from "@/components/seoPageData";
+import { getSEOPage, pages, practicalGuides, usageExamples, faqItems, toolKeys } from "@/components/seoPageData";
 import TimerPage from "@/components/TimerPage";
 import { convertImage, isSupportedImage, createPreviewUrl, isHeicFile, type ImageFormat, type ConversionResult } from "@/utils/imageConverter";
 import type { UploadedImage } from "@/types";
@@ -30,6 +30,7 @@ const CONVERSION_QUALITY = 0.9;
 type Category = "image" | "qr" | "calculator" | "text" | "pdf" | "time";
 type ImageMode = "convert" | "compress" | "resize" | "edit" | "batch" | "compare" | "dpi";
 type TextMode = "counter" | "cleaner";
+type CalculatorMode = "basic" | "percent" | "discount" | "vat" | "date" | "unit" | "ratio" | "change" | "margin" | "loan" | "installment" | "time";
 
 function App() {
   const pathname = window.location.pathname.replace(/\/$/, "");
@@ -66,6 +67,7 @@ function MainApp() {
     "unit-converter": "unit",
     "time-calculator": "time",
   } as const)[requestedTool as "loan-calculator" | "installment-calculator" | "unit-converter" | "time-calculator"] ?? "basic";
+  const [activeCalculatorMode, setActiveCalculatorMode] = useState<CalculatorMode>(calculatorMode);
   const [uploadedImage, setUploadedImage] = useState<UploadedImage | null>(null);
   const [format, setFormat] = useState<ImageFormat>("webp");
   const [isConverting, setIsConverting] = useState(false);
@@ -134,7 +136,7 @@ function MainApp() {
 
   const activeGuideKey = category === "image"
     ? ({convert:"image-converter",compress:"image-compressor",resize:"image-resizer",edit:"image-editor",batch:"batch-converter",compare:"image-size-compare",dpi:"image-dpi-calculator"} as const)[imageMode]
-    : category === "pdf" ? "pdf-tools" : category === "qr" ? "qr-code" : category === "calculator" ? "calculator" : category === "text" ? (textMode === "cleaner" ? "text-cleaner" : "text-tools") : null;
+    : category === "pdf" ? "pdf-tools" : category === "qr" ? "qr-code" : category === "calculator" ? ({loan:"loan-calculator",installment:"installment-calculator",unit:"unit-converter",time:"time-calculator"} as const)[activeCalculatorMode as "loan" | "installment" | "unit" | "time"] ?? "calculator" : category === "text" ? (textMode === "cleaner" ? "text-cleaner" : "text-tools") : null;
   return (
     <div className="min-h-screen">
       <header className="relative overflow-hidden border-b border-blue-100/50 bg-gradient-to-br from-blue-600 via-sky-500 to-cyan-400 shadow-lg shadow-blue-200/30">
@@ -186,7 +188,7 @@ function MainApp() {
               <span className="whitespace-nowrap">{copy("QR 코드","QR Code","QRコード","二维码")}</span>
               <span className={`whitespace-nowrap text-[10px] font-medium ${category === "qr" ? "text-blue-500" : "text-slate-400"}`}>{ko ? "URL · 텍스트 · Wi-Fi" : "URL · Text · Wi-Fi"}</span>
             </button>
-            <button type="button" onClick={() => { selectCategory("calculator"); rememberTool("calculator"); }} className={categoryButton(category === "calculator")}>
+            <button type="button" onClick={() => { selectCategory("calculator"); setActiveCalculatorMode("basic"); rememberTool("calculator"); }} className={categoryButton(category === "calculator")}>
               <Calculator className={`h-6 w-6 transition-transform group-hover:scale-105 ${category === "calculator" ? "text-blue-600" : "text-slate-400"}`} />
               <span className="whitespace-nowrap">{copy("복합 계산기","Calculator","計算ツール","计算器")}</span>
               <span className={`whitespace-nowrap text-[10px] font-medium ${category === "calculator" ? "text-blue-500" : "text-slate-400"}`}>{ko ? "비율 · 할인 · 부가세" : "Percent · Discount · VAT"}</span>
@@ -293,7 +295,7 @@ function MainApp() {
         <Suspense fallback={<div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">{ko ? "도구를 불러오는 중..." : "Loading tool..."}</div>}>
           {category === "time" ? <TimerPage /> :
           category === "qr" ? <QRGenerator /> :
-         category === "calculator" ? <CompoundCalculator initialMode={calculatorMode} /> :
+         category === "calculator" ? <CompoundCalculator initialMode={calculatorMode} onModeChange={setActiveCalculatorMode} /> :
          category === "text" ? (textMode === "cleaner" ? <TextCleaner /> : <TextCounter />) :
          category === "pdf" ? <PDFTools /> :
          imageMode === "batch" ? <BatchConverter /> :
@@ -332,7 +334,7 @@ function MainApp() {
             {practical && <div className="mt-6 rounded-xl border border-blue-100 bg-blue-50/60 p-4"><h3 className="font-bold text-slate-800">{ko ? "처리 기준과 확인할 점" : "How this tool works"}</h3><p className="mt-2 text-sm leading-7 text-slate-600">{practical}</p></div>}
             {(examples.length>0 || timer) && <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4"><h3 className="font-bold text-slate-800">{ko ? "사용 예시" : "Examples"}</h3><ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-600">{(timer ? timer.examples : examples).map((v,i)=><li key={i}>{v}</li>)}</ul></div>}
             {(questions.length>0 || timer) && <div className="mt-6 rounded-xl border border-slate-200"><h3 className="border-b border-slate-100 px-4 py-3 font-bold text-slate-800">{ko ? "자주 묻는 질문" : "Frequently asked questions"}</h3><div className="divide-y divide-slate-100">{(timer ? timer.questions : questions).map((q,i)=><details key={i} className="group px-4"><summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 py-3 text-sm font-semibold text-slate-700 marker:hidden"><span>{q.q}</span><span className="text-slate-400" aria-hidden="true">+</span></summary><p className="pb-4 text-sm leading-6 text-slate-600">{q.a}</p></details>)}</div></div>}
-            {activeGuideKey && <div className="mt-5"><a href={`/${activeGuideKey}`} className="text-sm font-semibold text-blue-600 hover:underline">{ko ? "상세 안내 페이지 보기" : "View the full tool guide"} →</a></div>}
+            {(activeGuideKey || timer) && <div className="mt-5"><a href={activeGuideKey ? `/${activeGuideKey}` : "/timer"} className="text-sm font-semibold text-blue-600 hover:underline">{ko ? "상세 안내 페이지 보기" : "View the full tool guide"} →</a></div>}
           </section>;
         })()}        </>}
         <footer className="mt-6 border-t border-slate-200/60 pt-5 pb-6 text-center text-xs leading-5 text-gray-500">
@@ -341,17 +343,12 @@ function MainApp() {
           <p className="mt-2 text-[11px] leading-5 text-slate-400">{ko ? "무료 온라인 이미지·QR·계산·텍스트·PDF·타이머 도구를 제공합니다." : "Free online tools for images, QR codes, calculations, text, PDFs, and timers."}</p>
           <nav className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1.5" aria-label={ko ? "도구 안내" : "Tool guides"}>
             {[
-              ["/image-converter", ko ? "이미지 변환" : "Image conversion"],
-              ["/image-compressor", ko ? "이미지 압축" : "Image compression"],
-              ["/image-resizer", ko ? "이미지 크기 조절" : "Image resizing"],
-              ["/image-editor", ko ? "이미지 편집" : "Image editor"],
-              ["/batch-converter", ko ? "일괄 변환" : "Batch conversion"],
-              ["/qr-code", ko ? "QR코드" : "QR code"],
-              ["/calculator", ko ? "계산기" : "Calculator"],
-              ["/timer", ko ? "온라인 타이머" : "Online timer"],
-              ["/text-tools", ko ? "텍스트 도구" : "Text tools"],
-              ["/pdf-tools", ko ? "PDF 도구" : "PDF tools"]
-            ].map(([href, label]) => (
+              ...toolKeys.map((key) => ({
+                href: `/${key}`,
+                label: (pages[key][language] ?? pages[key].en!).heading
+              })),
+              { href: "/timer", label: ko ? "온라인 타이머" : "Online Timer" }
+            ].map(({ href, label }) => (
               <a key={href} href={href} className="text-[11px] font-medium text-slate-400 hover:text-blue-600">{label}</a>
             ))}
           </nav>

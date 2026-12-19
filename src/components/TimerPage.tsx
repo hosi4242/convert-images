@@ -222,6 +222,27 @@ export default function TimerPage() {
           </ol>
         </section>}
 
+        {standalone && <section className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+          <h2 className="text-lg font-extrabold text-slate-800">{copy("온라인 타이머를 활용하는 방법","Ways to use an online timer","オンラインタイマーの活用方法","在线计时器的使用场景")}</h2>
+          <div className="mt-3 grid gap-4 text-sm leading-6 text-slate-600 sm:grid-cols-3">
+            <article>
+              <h3 className="font-bold text-slate-800">{copy("공부와 집중 시간","Study and focus","勉強と集中","学习与专注")}</h3>
+              <p className="mt-1">{copy("25분처럼 정해진 시간 동안 한 가지 작업에 집중하고 짧게 쉬는 방식으로 활용할 수 있습니다. 개인의 집중 패턴에 맞춰 시간을 조절해 보세요.","Set a focused work period, such as 25 minutes, followed by a short break. Adjust the duration to suit your own working rhythm.","25分などの作業時間を設定し、短い休憩と組み合わせて使えます。自分の集中リズムに合わせて調整してください。","可以设置25分钟等专注时段，并搭配短暂休息。请根据自己的专注节奏调整时长。")}</p>
+            </article>
+            <article>
+              <h3 className="font-bold text-slate-800">{copy("요리와 생활 습관","Cooking and daily routines","料理と日常習慣","烹饪与日常习惯")}</h3>
+              <p className="mt-1">{copy("조리 시간, 스트레칭, 휴식, 짧은 운동처럼 시작과 종료 시점을 놓치기 쉬운 일상 작업에 사용할 수 있습니다.","Use it for cooking, stretching, breaks, or short exercise sessions when you want a clear start and finish.","調理、ストレッチ、休憩、短い運動など、開始と終了の目安が必要な日常の作業に便利です。","可用于烹饪、伸展、休息或短时运动，帮助掌握开始和结束时间。")}</p>
+            </article>
+            <article>
+              <h3 className="font-bold text-slate-800">{copy("회의와 작업 구간","Meetings and work blocks","会議と作業時間","会议与工作时段")}</h3>
+              <p className="mt-1">{copy("발표 연습이나 회의 안건별 시간을 정해 두면 정해진 일정 안에서 진행 상황을 확인하는 데 도움이 됩니다.","Set a time limit for presentation practice or each meeting topic to keep track of the available time.","発表練習や会議の議題ごとに時間を設定すると、予定時間内で進行状況を把握しやすくなります。","为演讲练习或会议议题设置时限，有助于掌握预定时间内的进度。")}</p>
+            </article>
+          </div>
+          <div className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-900">
+            {copy("정확한 시간 측정이 필요한 경우 참고하세요. 브라우저가 백그라운드 탭의 실행을 제한하거나 기기가 절전 모드에 들어가면 화면의 카운트다운과 알림이 늦어질 수 있습니다. 중요한 실험이나 공식 시간 측정에는 별도의 시계를 함께 사용하세요.","Timing note: Browsers may throttle background tabs, and device sleep can delay the displayed countdown or alert. Use a separate clock for experiments or other situations that require precise timekeeping.","時間計測に関する注意：ブラウザーがバックグラウンドタブの動作を制限したり、端末がスリープ状態になったりすると、表示や通知が遅れる場合があります。正確な計測には別の時計も使用してください。","计时提示：浏览器可能会限制后台标签页运行，设备进入睡眠状态也可能导致倒计时或提醒延迟。需要精确计时时，请同时使用独立时钟。")}
+          </div>
+        </section>}
+
         {standalone && <section className="mt-4 rounded-2xl border border-slate-200 bg-white shadow-sm">
           <h2 className="border-b border-slate-100 px-5 py-4 font-extrabold text-slate-800">{copy("자주 묻는 질문","Frequently asked questions","よくある質問","常见问题")}</h2>
           {(ko ? [["온라인 타이머는 무료인가요?","네. 별도 설치나 회원가입 없이 무료로 사용할 수 있습니다."],["원하는 시간을 직접 설정할 수 있나요?","네. 직접 설정을 눌러 시간, 분, 초를 입력하면 원하는 시간으로 설정할 수 있습니다."],["타이머가 끝나면 소리가 나나요?","소리 설정이 켜져 있으면 종료 시 알림음이 재생됩니다."],["모바일에서도 사용할 수 있나요?","네. 휴대폰과 태블릿에서도 사용할 수 있습니다."]] : [["Is the online timer free?","Yes. It is free to use without installation or sign-up."],["Can I set a custom duration?","Yes. Choose Custom and enter hours, minutes, and seconds."],["Will the timer play a sound?","When sound is enabled, an alert sound plays when the timer finishes."],["Can I use it on mobile?","Yes. It works on phones and tablets as well as desktop browsers."]]).map(([q,a])=><details key={q} className="border-b border-slate-100 px-5 last:border-b-0"><summary className="cursor-pointer py-4 text-sm font-bold text-slate-700">{q}</summary><p className="pb-4 text-sm leading-6 text-slate-600">{a}</p></details>)}

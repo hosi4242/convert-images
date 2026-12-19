@@ -4,7 +4,7 @@ import { useI18n } from "@/i18n/I18nContext";
 
 type CalcMode = "basic"|"percent"|"discount"|"vat"|"date"|"unit"|"ratio"|"change"|"margin"|"loan"|"installment"|"time";
 
-export default function CompoundCalculator({ initialMode = "basic" }: { initialMode?: CalcMode }) {
+export default function CompoundCalculator({ initialMode = "basic", onModeChange }: { initialMode?: CalcMode; onModeChange?: (mode: CalcMode) => void }) {
   const { language } = useI18n(); const ko=language==="ko";
   const [mode,setMode]=useState<CalcMode>(initialMode);
   const [a,setA]=useState(""); const [b,setB]=useState(""); const [op,setOp]=useState("+");
@@ -38,7 +38,7 @@ export default function CompoundCalculator({ initialMode = "basic" }: { initialM
 
   return <section className="rounded-2xl border border-white/60 bg-white/80 p-4 shadow-md backdrop-blur-sm sm:p-5">
     <div className="mb-4 flex items-center gap-2"><Calculator className="h-5 w-5 text-blue-600"/><div><h2 className="text-lg font-bold text-gray-800">{ko?"복합 계산기":"Compound Calculator"}</h2><p className="text-xs text-gray-500">{ko?"자주 사용하는 계산을 한곳에서 빠르게 처리하세요.":"Common calculations in one place."}</p></div></div>
-    <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">{tools.map(([id,Icon,label])=><button key={id} type="button" onClick={()=>{setMode(id);reset()}} className={`flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 text-xs font-bold sm:text-sm ${mode===id?"bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow-sm":"bg-white text-gray-600 hover:bg-blue-50"}`}><Icon className="h-4 w-4 shrink-0"/>{label}</button>)}</div>
+    <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">{tools.map(([id,Icon,label])=><button key={id} type="button" onClick={()=>{setMode(id);onModeChange?.(id);reset()}} className={`flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 text-xs font-bold sm:text-sm ${mode===id?"bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow-sm":"bg-white text-gray-600 hover:bg-blue-50"}`}><Icon className="h-4 w-4 shrink-0"/>{label}</button>)}</div>
 
     {mode==="basic"&&<div className="space-y-3"><div className="grid grid-cols-[minmax(0,1fr)_4rem_minmax(0,1fr)] gap-2"><input className={field} inputMode="decimal" value={a} onChange={e=>setA(e.target.value)} placeholder={ko?"첫 번째 숫자":"First number"}/><select className={field+" px-2"} value={op} onChange={e=>setOp(e.target.value)}><option>+</option><option>-</option><option>×</option><option>÷</option><option>%</option><option>^</option></select><input className={field} inputMode="decimal" value={b} onChange={e=>setB(e.target.value)} placeholder={ko?"두 번째 숫자":"Second number"}/></div>{result(basic,ko?"계산 결과":"Result")}</div>}
     {mode==="percent"&&<div className="space-y-3"><input className={field} inputMode="decimal" value={a} onChange={e=>setA(e.target.value)} placeholder={ko?"기준 금액 또는 숫자":"Base amount or number"}/><div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"><input className={field} inputMode="decimal" value={percent} onChange={e=>setPercent(e.target.value)} placeholder={ko?"퍼센트":"Percent"}/><b>%</b></div>{result(percentResult,ko?"계산 결과":"Result")}</div>}

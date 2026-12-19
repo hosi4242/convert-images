@@ -469,6 +469,79 @@ for (const [key, localized] of Object.entries(contentDepthSections) as [PageKey,
   }
 }
 
+
+/** Extra practical guidance for the remaining image tools, in both languages. */
+const imageContentDepthSections: Partial<Record<PageKey, Partial<Record<Lang, Array<[string, string]>>>>> = {
+  "image-converter": {
+    ko: [
+      ["투명도와 사진 품질을 고려한 형식 선택","JPG는 투명 배경을 지원하지 않으므로 투명한 로고를 JPG로 바꾸면 배경이 단색으로 채워질 수 있습니다. 사진은 WebP나 AVIF를 비교해 보고, 호환성이 중요한 문서나 서비스에서는 요구하는 형식을 우선 선택하세요."],
+      ["원본과 변환 결과를 함께 보관하세요","변환은 색상 프로파일, 메타데이터, 애니메이션 지원 등에 영향을 줄 수 있습니다. 중요한 사진이나 디자인 파일은 원본을 보관하고, 결과 파일을 실제 사용할 서비스에 올리기 전에 열어 색상과 투명도가 의도대로 유지됐는지 확인하세요."]
+    ],
+    en: [
+      ["Choose a format based on transparency and image content","JPG does not support transparent backgrounds, so converting a transparent logo to JPG may replace transparency with a solid background. Compare WebP or AVIF for photos, and use the format required by the destination service when compatibility is important."],
+      ["Keep the original alongside the converted file","Conversion can affect color profiles, metadata, and animation support. Keep the source for important photos or design assets, and open the result before uploading it to confirm that colors and transparency look as expected."]
+    ]
+  },
+  "image-compressor": {
+    ko: [
+      ["이미지 종류에 따라 압축 품질을 다르게 선택하세요","풍경이나 인물 사진은 중간 품질에서도 자연스럽게 보일 수 있지만, 작은 글씨가 있는 캡처 화면이나 선이 많은 도표는 압축 흔적이 더 쉽게 드러납니다. 같은 파일을 여러 품질로 시험하고 실제 표시 크기에서 비교하세요."],
+      ["압축률보다 최종 사용 조건을 우선하세요","웹 업로드 제한이 있다면 결과 파일의 실제 용량을 확인하고, 이메일이나 문서에 첨부한다면 수신자가 읽을 수 있는 선명도를 유지하세요. 반복해서 압축하면 화질이 더 저하될 수 있으므로 가능하면 매번 원본에서 새 결과를 만드세요."]
+    ],
+    en: [
+      ["Choose compression quality for the type of image","A landscape or portrait may look natural at a medium setting, while screenshots with small text and diagrams with fine lines reveal compression artifacts more easily. Test more than one quality level and compare at the size people will actually view."],
+      ["Prioritize the final use, not just the compression ratio","If a website has an upload limit, check the result's actual file size. For email or documents, preserve enough clarity for the recipient to read the image. Repeated compression can reduce quality, so create each new version from the original when possible."]
+    ]
+  },
+  "image-resizer": {
+    ko: [
+      ["화면 표시 크기와 픽셀 크기를 구분하세요","웹페이지에서 이미지가 표시되는 CSS 크기와 파일 자체의 픽셀 크기는 다를 수 있습니다. 고해상도 화면에서는 표시 크기보다 큰 픽셀 이미지가 필요할 수 있으므로, 게시 위치와 기기 환경을 고려해 목표 크기를 정하세요."],
+      ["확대와 축소 결과를 각각 확인하세요","축소는 불필요한 픽셀을 줄이는 데 유용하지만, 확대는 원본에 없던 세부 정보를 복원하지 못합니다. 작은 원본을 크게 확대해야 한다면 선명도 저하를 예상하고, 가능하면 더 큰 원본을 사용하세요."]
+    ],
+    en: [
+      ["Distinguish display size from pixel dimensions","The CSS size at which an image appears on a webpage can differ from the image file's pixel dimensions. High-density screens may need more pixels than the displayed CSS size, so choose target dimensions with the destination and devices in mind."],
+      ["Review enlargements and reductions separately","Downsizing can remove unnecessary pixels, but enlarging cannot restore detail that was not present in the source. If a small original must be enlarged, expect some loss of sharpness and use a larger source when available."]
+    ]
+  },
+  "image-size-compare": {
+    ko: [
+      ["용량 차이와 시각적 품질은 별개입니다","파일 크기가 작아졌다는 사실만으로 이미지가 더 좋아졌다고 판단할 수는 없습니다. 비교하는 두 파일의 픽셀 크기와 실제 보이는 품질을 함께 확인하고, 글자·경계·질감처럼 중요한 부분을 확대해 살펴보세요."],
+      ["비교 결과를 기록할 때","압축이나 변환 설정을 평가한다면 원본 파일, 출력 형식, 픽셀 크기, 설정값을 함께 기록하세요. 같은 조건으로 비교해야 어떤 설정이 용량을 줄였는지 나중에도 재현하고 판단하기 쉽습니다."]
+    ],
+    en: [
+      ["File size and visual quality are different measures","A smaller file is not automatically a better image. Compare pixel dimensions and visible quality as well as file size, zooming in on important details such as text, edges, and textures."],
+      ["Record the conditions when comparing results","When evaluating compression or conversion settings, note the source file, output format, pixel dimensions, and settings used. Consistent conditions make it easier to reproduce the comparison and identify which setting reduced the file size."]
+    ]
+  },
+  "image-dpi-calculator": {
+    ko: [
+      ["인쇄 크기와 픽셀 수의 관계","예상 인쇄 크기는 픽셀 수를 목표 PPI 값으로 나누어 계산합니다. 같은 이미지라도 목표 인쇄 크기를 크게 잡으면 인치당 픽셀 수가 낮아지고, 더 작은 크기로 인쇄하면 픽셀 밀도가 높아집니다."],
+      ["인쇄소 제출 전 사양을 확인하세요","DPI 계산 결과만으로 인쇄 품질이 보장되지는 않습니다. 인쇄소가 요구하는 재단 여백, 색상 모드, 파일 형식, 실제 출력 크기와 해상도 기준을 별도로 확인하고 중요한 작업은 최종 시안이나 샘플 출력을 검토하세요."]
+    ],
+    en: [
+      ["Understand the relationship between print size and pixels","Estimated print dimensions are calculated by dividing pixel dimensions by the target PPI value. The same image has fewer pixels per inch at a larger print size and more pixels per inch when printed smaller."],
+      ["Check print-provider specifications before submitting","A DPI estimate alone cannot guarantee print quality. Confirm the provider's requirements for bleed, color mode, file format, final dimensions, and resolution. For important work, review a proof or sample output."]
+    ]
+  },
+  "image-editor": {
+    ko: [
+      ["회전·반전·자르기 후 구도를 확인하세요","좌우 반전은 글자나 로고가 거꾸로 보이게 만들 수 있고, 자르기는 사진의 맥락이나 중요한 피사체를 제외할 수 있습니다. 편집 결과를 다운로드하기 전에 미리보기에서 방향, 텍스트, 주요 대상이 올바른지 확인하세요."],
+      ["여러 편집본이 필요하면 원본에서 시작하세요","이미 편집한 결과를 다시 자르고 회전하는 과정을 반복하면 원하는 구도를 잃거나 이미지 품질 관리가 어려워질 수 있습니다. 서로 다른 용도의 편집본을 만들 때는 원본을 기준으로 각각 작업하고 파일 이름을 구분해 저장하세요."]
+    ],
+    en: [
+      ["Check composition after rotating, flipping, or cropping","A horizontal flip can make text or logos appear backward, while cropping can remove context or an important subject. Before downloading, use the preview to check orientation, text, and the placement of key elements."],
+      ["Start from the original when you need multiple edits","Repeatedly editing an already edited result can make it harder to preserve the intended composition and manage image quality. For different uses, create each version from the original and save the files with distinct names."]
+    ]
+  }
+};
+
+for (const [key, localized] of Object.entries(imageContentDepthSections) as [PageKey, Partial<Record<Lang, Array<[string, string]>>>][]) {
+  for (const language of ["ko", "en"] as const) {
+    const target = pages[key][language];
+    const extra = localized[language];
+    if (target && extra) target.sections.push(...extra);
+  }
+}
+
 export const toolKeys: PageKey[] = ["image-converter","image-compressor","image-resizer","image-size-compare","image-dpi-calculator","image-editor","batch-converter","qr-code","calculator","loan-calculator","installment-calculator","unit-converter","time-calculator","text-tools","text-cleaner","pdf-tools"];
 
 export function getSEOPageMetadata(page: PageKey, language: Lang) {

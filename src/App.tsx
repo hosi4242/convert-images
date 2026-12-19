@@ -17,7 +17,7 @@ const PDFTools = lazy(() => import("@/components/PDFTools"));
 import InfoPages from "@/components/InfoPages";
 import InfoPageNav, { type InfoPageKey } from "@/components/InfoPageNav";
 import SEOInfoPage from "@/components/SEOInfoPage";
-import { getSEOPage, pages, practicalGuides, usageExamples, faqItems } from "@/components/seoPageData";
+import { getSEOPage, pages, practicalGuides, usageExamples, faqItems, toolKeys } from "@/components/seoPageData";
 import TimerPage from "@/components/TimerPage";
 import { convertImage, isSupportedImage, createPreviewUrl, isHeicFile, type ImageFormat, type ConversionResult } from "@/utils/imageConverter";
 import type { UploadedImage } from "@/types";
@@ -30,6 +30,7 @@ const CONVERSION_QUALITY = 0.9;
 type Category = "image" | "qr" | "calculator" | "text" | "pdf" | "time";
 type ImageMode = "convert" | "compress" | "resize" | "edit" | "batch" | "compare" | "dpi";
 type TextMode = "counter" | "cleaner";
+type CalculatorMode = "basic" | "percent" | "discount" | "vat" | "date" | "unit" | "ratio" | "change" | "margin" | "loan" | "installment" | "time";
 
 function App() {
   const pathname = window.location.pathname.replace(/\/$/, "");
@@ -66,6 +67,7 @@ function MainApp() {
     "unit-converter": "unit",
     "time-calculator": "time",
   } as const)[requestedTool as "loan-calculator" | "installment-calculator" | "unit-converter" | "time-calculator"] ?? "basic";
+  const [activeCalculatorMode, setActiveCalculatorMode] = useState<CalculatorMode>(calculatorMode);
   const [uploadedImage, setUploadedImage] = useState<UploadedImage | null>(null);
   const [format, setFormat] = useState<ImageFormat>("webp");
   const [isConverting, setIsConverting] = useState(false);
@@ -134,7 +136,7 @@ function MainApp() {
 
   const activeGuideKey = category === "image"
     ? ({convert:"image-converter",compress:"image-compressor",resize:"image-resizer",edit:"image-editor",batch:"batch-converter",compare:"image-size-compare",dpi:"image-dpi-calculator"} as const)[imageMode]
-    : category === "pdf" ? "pdf-tools" : category === "qr" ? "qr-code" : category === "calculator" ? "calculator" : category === "text" ? (textMode === "cleaner" ? "text-cleaner" : "text-tools") : null;
+    : category === "pdf" ? "pdf-tools" : category === "qr" ? "qr-code" : category === "calculator" ? ({loan:"loan-calculator",installment:"installment-calculator",unit:"unit-converter",time:"time-calculator"} as const)[activeCalculatorMode as "loan" | "installment" | "unit" | "time"] ?? "calculator" : category === "text" ? (textMode === "cleaner" ? "text-cleaner" : "text-tools") : null;
   return (
     <div className="min-h-screen">
       <header className="relative overflow-hidden border-b border-blue-100/50 bg-gradient-to-br from-blue-600 via-sky-500 to-cyan-400 shadow-lg shadow-blue-200/30">
@@ -186,7 +188,7 @@ function MainApp() {
               <span className="whitespace-nowrap">{copy("QR 코드","QR Code","QRコード","二维码")}</span>
               <span className={`whitespace-nowrap text-[10px] font-medium ${category === "qr" ? "text-blue-500" : "text-slate-400"}`}>{ko ? "URL · 텍스트 · Wi-Fi" : "URL · Text · Wi-Fi"}</span>
             </button>
-            <button type="button" onClick={() => { selectCategory("calculator"); rememberTool("calculator"); }} className={categoryButton(category === "calculator")}>
+            <button type="button" onClick={() => { selectCategory("calculator"); setActiveCalculatorMode("basic"); rememberTool("calculator"); }} className={categoryButton(category === "calculator")}>
               <Calculator className={`h-6 w-6 transition-transform group-hover:scale-105 ${category === "calculator" ? "text-blue-600" : "text-slate-400"}`} />
               <span className="whitespace-nowrap">{copy("복합 계산기","Calculator","計算ツール","计算器")}</span>
               <span className={`whitespace-nowrap text-[10px] font-medium ${category === "calculator" ? "text-blue-500" : "text-slate-400"}`}>{ko ? "비율 · 할인 · 부가세" : "Percent · Discount · VAT"}</span>
@@ -293,7 +295,7 @@ function MainApp() {
         <Suspense fallback={<div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">{ko ? "도구를 불러오는 중..." : "Loading tool..."}</div>}>
           {category === "time" ? <TimerPage /> :
           category === "qr" ? <QRGenerator /> :
-         category === "calculator" ? <CompoundCalculator initialMode={calculatorMode} /> :
+         category === "calculator" ? <CompoundCalculator initialMode={calculatorMode} onModeChange={setActiveCalculatorMode} /> :
          category === "text" ? (textMode === "cleaner" ? <TextCleaner /> : <TextCounter />) :
          category === "pdf" ? <PDFTools /> :
          imageMode === "batch" ? <BatchConverter /> :
@@ -322,7 +324,7 @@ function MainApp() {
             intro: ko ? "브라우저에서 카운트다운을 실행합니다. 프리셋을 선택하거나 시간·분·초를 직접 설정해 집중, 휴식, 요리, 운동 등에 활용할 수 있습니다." : "Run a countdown in your browser. Choose a preset or enter hours, minutes, and seconds for focus sessions, breaks, cooking, and exercise.",
             sections: ko ? [["빠른 설정","1·5·10·15·25·30·60분 중 하나를 선택해 시작할 수 있습니다."],["직접 설정","직접 설정에서 시간·분·초를 입력하고 적용하세요. 0보다 큰 시간이 필요합니다."],["일시정지와 초기화","일시정지 후 남은 시간을 유지한 채 다시 시작할 수 있습니다. 초기화하면 설정 시간으로 돌아갑니다."],["알림음과 전체 화면","종료 알림음을 켜거나 끄고 전체 화면으로 시간을 크게 표시할 수 있습니다."],["사용 시 유의사항","기기 절전이나 브라우저 백그라운드 제한이 알림음에 영향을 줄 수 있으므로 중요한 일정에는 별도 알람도 사용하세요."]] : [["Presets","Choose 1, 5, 10, 15, 25, 30, or 60 minutes."],["Custom duration","Enter hours, minutes, and seconds. The duration must be greater than zero."],["Pause and reset","Pause and resume while keeping the remaining time. Reset returns to the configured duration."],["Sound and fullscreen","Toggle the completion sound and use fullscreen to make the countdown easier to see."],["Note","Device power-saving and browser background restrictions may affect sound. Use a separate alarm for critical reminders."]],
             examples: ko ? ["25분 집중 후 5분 휴식하는 작업 주기를 설정할 수 있습니다.","요리나 운동에 필요한 분·초 단위 시간을 설정할 수 있습니다."] : ["Set a 25-minute focus session followed by a 5-minute break.","Use a minutes-and-seconds countdown for cooking or exercise."],
-            questions: ko ? [{q:"원하는 시간을 직접 설정할 수 있나요?",a:"네. 시간·분·초를 입력해 원하는 길이로 설정할 수 있습니다."},{q:"일시정지 후 다시 시작할 수 있나요?",a:"네. 남은 시간을 유지한 채 다시 시작할 수 있습니다."}] : [{q:"Can I set a custom duration?",a:"Yes. Enter the hours, minutes, and seconds you need."},{q:"Can I pause and resume?",a:"Yes. The remaining time is preserved when paused."}]
+            questions: ko ? [{q:"온라인 타이머는 무료인가요?",a:"네. ToolMingle의 온라인 타이머는 별도 설치나 회원가입 없이 무료로 사용할 수 있습니다."},{q:"원하는 시간을 직접 설정할 수 있나요?",a:"네. 직접 설정을 눌러 시간, 분, 초를 입력하면 원하는 시간으로 설정할 수 있습니다."},{q:"타이머가 끝나면 소리가 나나요?",a:"네. 소리 설정이 켜져 있으면 종료 시 브라우저에서 알림음을 재생합니다."},{q:"모바일에서도 사용할 수 있나요?",a:"네. 휴대폰과 태블릿을 포함한 모바일 화면에 맞게 사용할 수 있습니다."}] : [{q:"Is the online timer free?",a:"Yes. ToolMingle's online timer is free to use without installation or sign-up."},{q:"Can I set a custom duration?",a:"Yes. Choose Custom and enter hours, minutes, and seconds."},{q:"Will the timer play a sound when it ends?",a:"Yes. When sound is enabled, the browser plays an alert sound when the timer finishes."},{q:"Can I use it on mobile?",a:"Yes. The timer is designed to work on phones and tablets as well as desktop browsers."}]
           } : null;
           const data = guide ?? timer;
           if (!data) return null;
@@ -332,7 +334,7 @@ function MainApp() {
             {practical && <div className="mt-6 rounded-xl border border-blue-100 bg-blue-50/60 p-4"><h3 className="font-bold text-slate-800">{ko ? "처리 기준과 확인할 점" : "How this tool works"}</h3><p className="mt-2 text-sm leading-7 text-slate-600">{practical}</p></div>}
             {(examples.length>0 || timer) && <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4"><h3 className="font-bold text-slate-800">{ko ? "사용 예시" : "Examples"}</h3><ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-600">{(timer ? timer.examples : examples).map((v,i)=><li key={i}>{v}</li>)}</ul></div>}
             {(questions.length>0 || timer) && <div className="mt-6 rounded-xl border border-slate-200"><h3 className="border-b border-slate-100 px-4 py-3 font-bold text-slate-800">{ko ? "자주 묻는 질문" : "Frequently asked questions"}</h3><div className="divide-y divide-slate-100">{(timer ? timer.questions : questions).map((q,i)=><details key={i} className="group px-4"><summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 py-3 text-sm font-semibold text-slate-700 marker:hidden"><span>{q.q}</span><span className="text-slate-400" aria-hidden="true">+</span></summary><p className="pb-4 text-sm leading-6 text-slate-600">{q.a}</p></details>)}</div></div>}
-            {activeGuideKey && <div className="mt-5"><a href={`/${activeGuideKey}`} className="text-sm font-semibold text-blue-600 hover:underline">{ko ? "상세 안내 페이지 보기" : "View the full tool guide"} →</a></div>}
+            {(activeGuideKey || timer) && <div className="mt-5"><a href={activeGuideKey ? `/${activeGuideKey}` : "/timer"} className="text-sm font-semibold text-blue-600 hover:underline">{ko ? "상세 안내 페이지 보기" : "View the full tool guide"} →</a></div>}
           </section>;
         })()}        </>}
         <footer className="mt-6 border-t border-slate-200/60 pt-5 pb-6 text-center text-xs leading-5 text-gray-500">
@@ -341,17 +343,12 @@ function MainApp() {
           <p className="mt-2 text-[11px] leading-5 text-slate-400">{ko ? "무료 온라인 이미지·QR·계산·텍스트·PDF·타이머 도구를 제공합니다." : "Free online tools for images, QR codes, calculations, text, PDFs, and timers."}</p>
           <nav className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1.5" aria-label={ko ? "도구 안내" : "Tool guides"}>
             {[
-              ["/image-converter", ko ? "이미지 변환" : "Image conversion"],
-              ["/image-compressor", ko ? "이미지 압축" : "Image compression"],
-              ["/image-resizer", ko ? "이미지 크기 조절" : "Image resizing"],
-              ["/image-editor", ko ? "이미지 편집" : "Image editor"],
-              ["/batch-converter", ko ? "일괄 변환" : "Batch conversion"],
-              ["/qr-code", ko ? "QR코드" : "QR code"],
-              ["/calculator", ko ? "계산기" : "Calculator"],
-              ["/timer", ko ? "온라인 타이머" : "Online timer"],
-              ["/text-tools", ko ? "텍스트 도구" : "Text tools"],
-              ["/pdf-tools", ko ? "PDF 도구" : "PDF tools"]
-            ].map(([href, label]) => (
+              ...toolKeys.map((key) => ({
+                href: `/${key}`,
+                label: (pages[key][language] ?? pages[key].en!).heading
+              })),
+              { href: "/timer", label: ko ? "온라인 타이머" : "Online Timer" }
+            ].map(({ href, label }) => (
               <a key={href} href={href} className="text-[11px] font-medium text-slate-400 hover:text-blue-600">{label}</a>
             ))}
           </nav>

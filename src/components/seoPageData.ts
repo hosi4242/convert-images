@@ -544,6 +544,62 @@ for (const [key, localized] of Object.entries(imageContentDepthSections) as [Pag
 
 export const toolKeys: PageKey[] = ["image-converter","image-compressor","image-resizer","image-size-compare","image-dpi-calculator","image-editor","batch-converter","qr-code","calculator","loan-calculator","installment-calculator","unit-converter","time-calculator","text-tools","text-cleaner","pdf-tools"];
 
+/** Troubleshooting FAQs based on the current tool implementation. */
+const troubleshootingFaqs: typeof faqItems = {
+  "image-converter": {
+    ko: [
+      {q:"이미지를 선택했는데 미리보기가 나타나지 않으면 어떻게 하나요?",a:"지원 형식인지 먼저 확인하세요. HEIC·HEIF 파일은 브라우저의 이미지 디코딩 지원 여부에 따라 열리지 않을 수 있습니다. 문제가 계속되면 JPG나 PNG로 변환한 파일을 사용해 보세요."},
+      {q:"50MB가 넘는 이미지도 변환할 수 있나요?",a:"현재 이미지 변환 도구는 50MB를 초과하는 파일을 처리하지 않습니다. 이미지 크기나 해상도를 줄인 뒤 다시 선택해 주세요."},
+      {q:"AVIF 변환을 실행할 수 없다는 메시지가 나오면 어떻게 하나요?",a:"AVIF 출력은 브라우저의 인코딩 지원 여부에 영향을 받습니다. 해당 형식을 지원하지 않는 환경에서는 WebP, PNG 또는 JPG를 선택해 변환해 보세요."}
+    ],
+    en: [
+      {q:"What should I do if the image preview does not appear?",a:"First check that the file uses a supported format. HEIC and HEIF files may not open depending on the browser's image-decoding support. If the issue continues, try a JPG or PNG copy."},
+      {q:"Can I convert an image larger than 50 MB?",a:"The image converter currently does not process files larger than 50 MB. Reduce the image dimensions or file size, then select it again."},
+      {q:"What if AVIF conversion is reported as unsupported?",a:"AVIF output depends on the browser's encoding support. If it is unavailable in your environment, choose WebP, PNG, or JPG instead."}
+    ]
+  },
+  "image-compressor": {
+    ko: [
+      {q:"이미지 압축이 실패하면 무엇을 확인해야 하나요?",a:"파일을 다시 선택해 시도하고, 큰 이미지라면 해상도나 파일 크기를 줄인 사본으로 테스트해 보세요. 브라우저 메모리가 부족할 수 있으므로 사용하지 않는 탭을 닫고 페이지를 새로 연 뒤 다시 시도할 수도 있습니다."}
+    ],
+    en: [
+      {q:"What should I check if image compression fails?",a:"Select the file again and retry. For a large image, test a copy with smaller dimensions or file size. Browser memory may be limited, so close unused tabs, reload the page, and try again."}
+    ]
+  },
+  "batch-converter": {
+    ko: [
+      {q:"30개보다 많은 파일을 선택하면 모두 변환되나요?",a:"아닙니다. 현재 도구는 지원되는 이미지 중 최대 30개까지만 처리합니다. 지원하지 않는 형식은 선택 목록에서 제외되므로, 원하는 파일이 포함됐는지 확인하고 30개 이하로 나누어 선택하세요."}
+    ],
+    en: [
+      {q:"Will every file be converted if I select more than 30?",a:"No. The tool processes up to 30 supported images at a time. Unsupported formats are filtered out, so check that the intended files are included and split larger batches into groups of 30 or fewer."}
+    ]
+  },
+  "image-editor": {
+    ko: [
+      {q:"자르기 작업에서 범위 오류가 발생하면 어떻게 수정하나요?",a:"X·Y 시작 좌표와 자르기 영역의 가로·세로 크기가 원본 이미지 경계를 벗어나지 않는지 확인하세요. 값을 줄이거나 시작 좌표를 조정해 전체 영역이 원본 안에 들어오도록 설정하면 됩니다."}
+    ],
+    en: [
+      {q:"How do I fix a crop-area error?",a:"Check that the X and Y starting coordinates and the crop width and height stay within the source image boundaries. Reduce the dimensions or adjust the starting coordinates so the full crop area fits inside the original."}
+    ]
+  },
+  "pdf-tools": {
+    ko: [
+      {q:"PDF 파일을 읽거나 합치는 작업이 실패하면 어떻게 하나요?",a:"선택한 파일이 정상적인 PDF인지 확인하고 다른 PDF 뷰어에서 열리는지 테스트하세요. 파일이 손상되었거나 비표준 방식으로 저장되었다면 원본 프로그램에서 새 PDF로 다시 저장한 뒤 시도해 보세요."}
+    ],
+    en: [
+      {q:"What should I do if a PDF cannot be read or merged?",a:"Confirm that the selected file is a valid PDF and try opening it in another PDF viewer. If it is damaged or was saved in an unusual way, export or save a fresh PDF from the original application and try again."}
+    ]
+  }
+};
+for (const [key, localized] of Object.entries(troubleshootingFaqs) as [PageKey, Partial<Record<Lang, QAItem[]>>][]) {
+  const target = faqItems[key] ?? {};
+  for (const language of ["ko", "en"] as const) {
+    const extra = localized[language];
+    if (extra?.length) target[language] = [...(target[language] ?? []), ...extra];
+  }
+  faqItems[key] = target;
+}
+
 export function getSEOPageMetadata(page: PageKey, language: Lang) {
   const data = pages[page][language] ?? pages[page].en!;
   const faq = faqItems[page]?.[language] ?? faqItems[page]?.en ?? [];

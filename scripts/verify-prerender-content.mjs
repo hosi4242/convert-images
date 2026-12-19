@@ -51,7 +51,9 @@ for (const route of routes) {
     fail(route, `expected exactly one non-empty H1; found ${h1Matches.length}`);
   }
 
-  const articleMatch = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i);
+  // The timer page uses <article> elements for individual use-case cards, not as its content wrapper.
+  // Measure its full <main> so the first card is not mistaken for the entire page content.
+  const articleMatch = route === "/timer" ? null : html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i);
   const contentHtml = articleMatch?.[1] ?? html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
   const contentLength = visibleText(contentHtml).length;
   const minimumLength = toolRoutes.has(route) ? 500 : 180;

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState, useCallback } from "react";
-import { AlertCircle, Home, Image as ImageIcon, QrCode, Calculator, Type, FileText, Clock3, Sparkles, ShieldCheck, ChefHat, ExternalLink } from "lucide-react";
+import { AlertCircle, Home, Image as ImageIcon, QrCode, Calculator, Type, FileText, Clock3, Sparkles, ShieldCheck, ChefHat } from "lucide-react";
 import UploadBox from "@/components/UploadBox";
 import ConversionSettings from "@/components/ConversionSettings";
 import ResultComparison from "@/components/ResultComparison";
@@ -303,15 +303,6 @@ function MainApp() {
               <button type="button" onClick={() => { setTextMode("cleaner"); rememberTool("cleaner"); }} className={subButton(textMode === "cleaner")}>{ko ? "텍스트 정리" : "Text cleaner"}</button>
             </div>
           </section>
-        )}
-
-        {category === "cup" && (
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-100 bg-blue-50/70 px-4 py-3">
-            <p className="text-sm leading-5 text-blue-800">{ko ? "메인 페이지에서 바로 계산할 수 있습니다. 별도 화면이 필요하면 새 창으로 열어 사용하세요." : "Use the converter right here, or open a separate window when you need more space."}</p>
-            <a href="/cup-to-gram" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg border border-blue-200 bg-white px-3 py-2 text-xs font-bold text-blue-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50">
-              {ko ? "새 창에서 열기" : "Open in a new window"} <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          </div>
         )}
 
         {error && <div className="mb-4 flex items-start gap-2 rounded-xl border border-red-100/50 bg-red-50/80 px-4 py-2.5"><AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-red-600" /><p className="text-sm text-red-700">{error}</p></div>}

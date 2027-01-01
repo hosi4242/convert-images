@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect } from "react";
 import LanguageSelector from "@/components/LanguageSelector";
+import SupportCTA from "@/components/SupportCTA";
 import { useI18n } from "@/i18n/I18nContext";
 import { faqItems, pages, practicalGuides, toolEntry, toolKeys, usageExamples, type PageKey } from "@/components/seoPageData";
 import ImageConverterTool from "@/components/ImageConverterTool";
@@ -196,6 +197,7 @@ export default function SEOInfoPage({ page }: { page: PageKey }) {
           </nav>
         )}
 
+        <SupportCTA />
         <footer className="mt-6 text-center text-xs text-slate-400">
           <nav className="flex flex-wrap justify-center gap-x-4 gap-y-2">
             <a href="/about" className="hover:text-slate-600">{label("사이트 소개","About")}</a>

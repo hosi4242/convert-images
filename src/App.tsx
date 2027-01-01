@@ -364,7 +364,7 @@ function MainApp() {
         })()}        </>}
         <SupportCTA />
         <footer className="mt-6 border-t border-slate-200/60 pt-5 pb-6 text-center text-xs leading-5 text-gray-500">
-          <p>{ko ? "ToolMingle · 이미지 · QR · 계산 · 시간대 겹침 · 텍스트 · 타이머 · PDF" : "ToolMingle · Image · QR · Calculator · Time Zone Overlap · Timer · Text · PDF"}</p>
+          <p>{ko ? "ToolMingle · 이미지 · QR · 계산 · 시간대 겹침 · 텍스트 · 타이머 · PDF" : "ToolMingle · Image · QR · Calculator · Time Zone Overlap · Kitchen Measurements · Timer · Text · PDF"}</p>
           <p className="mt-1">{ko ? "설치 없이 브라우저에서 간편하게 이용하세요." : "Simple browser-based tools with no installation required."}</p>
           <p className="mt-2 text-[11px] leading-5 text-slate-400">{ko ? "무료 온라인 이미지·QR·계산·시간대 조율·요리 계량·텍스트·PDF·타이머 도구를 제공합니다." : "Free online tools for images, QR codes, calculations, time-zone planning, kitchen measurements, text, PDFs, and timers."}</p>
           <nav className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1.5" aria-label={ko ? "도구 안내" : "Tool guides"}>

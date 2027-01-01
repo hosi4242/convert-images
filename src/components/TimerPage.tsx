@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Clock3, RotateCcw, Maximize2, Volume2, VolumeX } from "lucide-react";
 import { useI18n } from "@/i18n/I18nContext";
 import LanguageSelector from "@/components/LanguageSelector";
+import SupportCTA from "@/components/SupportCTA";
 
 const PRESETS = [1, 5, 10, 15, 25, 30, 60];
 
@@ -254,6 +255,7 @@ export default function TimerPage() {
             {[["/time-calculator",ko?"시간 계산기":"Time Calculator"],["/calculator",ko?"복합 계산기":"Calculator"],["/text-tools",ko?"텍스트 도구":"Text Tools"],["/qr-code","QR Code"]].map(([href,label])=><a key={href} href={href} className="min-h-10 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold text-slate-600 hover:bg-blue-50 hover:text-blue-700">{label}</a>)}
           </div>
         </nav>}
+        {standalone && <SupportCTA />}
         {standalone && <footer className="py-6 text-center text-xs text-slate-400">ToolMingle · {copy("온라인 타이머","Online Timer","オンラインタイマー","在线计时器")}</footer>}
       </div>
     </main>

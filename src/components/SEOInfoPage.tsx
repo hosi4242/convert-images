@@ -8,6 +8,7 @@ import ImageConverterTool from "@/components/ImageConverterTool";
 import SEOImageCompressor from "@/components/SEOImageCompressor";
 import SEOImageResizer from "@/components/SEOImageResizer";
 import SEOImageEditor from "@/components/SEOImageEditor";
+import TimeZoneOverlapEmbed from "@/components/TimeZoneOverlapEmbed";
 
 export default function SEOInfoPage({ page }: { page: PageKey }) {
   const { language } = useI18n();
@@ -94,7 +95,8 @@ export default function SEOInfoPage({ page }: { page: PageKey }) {
     "loan-calculator":["installment-calculator","calculator","unit-converter","time-calculator"],
     "installment-calculator":["loan-calculator","calculator","unit-converter","time-calculator"],
     "unit-converter":["calculator","time-calculator","loan-calculator","installment-calculator"],
-    "time-calculator":["calculator","unit-converter","loan-calculator","installment-calculator"],
+    "time-calculator":["time-zone-overlap","calculator","unit-converter","loan-calculator"],
+    "time-zone-overlap":["time-calculator","calculator","unit-converter"],
     "text-tools":["text-cleaner","qr-code","calculator"],
     "text-cleaner":["text-tools","qr-code","image-converter"],
     "pdf-tools":["image-converter","image-compressor","image-resizer","image-size-compare"]
@@ -127,6 +129,7 @@ export default function SEOInfoPage({ page }: { page: PageKey }) {
           {page === "image-compressor" && <SEOImageCompressor />}
           {page === "image-resizer" && <SEOImageResizer />}
           {page === "image-editor" && <SEOImageEditor />}
+          {page === "time-zone-overlap" && <TimeZoneOverlapEmbed />}
           {data.sections.map(([title,body])=>(
             <section key={title} className="border-b border-slate-100 py-5 first:pt-0 last:border-b-0 last:pb-0">
               <h2 className="text-base font-extrabold text-slate-800 sm:text-lg">{title}</h2>

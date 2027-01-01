@@ -333,7 +333,7 @@ export default function TimeZoneOverlapPlanner() {
         <div className="mt-4 space-y-3">
           {planner.cities.map((city, cityIndex) => <div key={city.id}>
             <div className="mb-1 flex items-center justify-between gap-2"><span className="text-xs font-bold text-slate-700">{city.name}</span><span className="text-[10px] text-slate-400">{city.tz}</span></div>
-            <div className="grid grid-cols-24 gap-px overflow-hidden rounded-lg bg-slate-100">
+            <div className="grid gap-px overflow-hidden rounded-lg bg-slate-100" style={{ gridTemplateColumns: "repeat(" + result.slots.length + ", minmax(0, 1fr))" }}>
               {result.slots.map((slot, slotIndex) => <div key={slot.startUtc} title={formatTime(engine && engine.formatTimeParts((() => {
                 const parts = new Intl.DateTimeFormat("en-US", { timeZone: city.tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(slot.startUtc));
                 return { y: 0, m: 0, d: 0, hh: Number(parts.find(part => part.type === "hour")?.value ?? 0), mm: Number(parts.find(part => part.type === "minute")?.value ?? 0) };

@@ -23,7 +23,7 @@ import { convertImage, isSupportedImage, createPreviewUrl, isHeicFile, type Imag
 import type { UploadedImage } from "@/types";
 import { useI18n } from "@/i18n/I18nContext";
 import LanguageSelector from "@/components/LanguageSelector";
-import SupportCTA from "@/components/SupportCTA";
+import SupportCTA, { SupportButton } from "@/components/SupportCTA";
 
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
 const CONVERSION_QUALITY = 0.9;
@@ -144,7 +144,8 @@ function MainApp() {
         <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
         <div className="relative mx-auto max-w-5xl px-4 py-5 sm:py-7">
-          <div className="flex items-center justify-end gap-2">
+          <div className="flex items-center justify-between gap-2">
+            <SupportButton />
             {uploadedImage && (
               <button type="button" onClick={resetImage} className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1.5 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/30">
                 <Home className="h-4 w-4" />{t.homeButton}

@@ -8,7 +8,7 @@ const routes = [
   "/image-converter", "/image-compressor", "/image-resizer",
   "/image-size-compare", "/image-dpi-calculator", "/image-editor", "/batch-converter", "/qr-code",
   "/calculator", "/loan-calculator", "/installment-calculator",
-  "/unit-converter", "/time-calculator", "/time-zone-overlap", "/text-tools",
+  "/unit-converter", "/time-calculator", "/time-zone-overlap", "/cup-to-gram", "/text-tools",
   "/text-cleaner", "/pdf-tools", "/about", "/privacy",
   "/terms", "/contact", "/timer",
 ];

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState, useCallback } from "react";
-import { AlertCircle, Home, Image as ImageIcon, QrCode, Calculator, Type, FileText, Clock3, Sparkles, ShieldCheck, ChefHat } from "lucide-react";
+import { AlertCircle, Home, Image as ImageIcon, QrCode, Calculator, Type, FileText, Clock3, Sparkles, ShieldCheck, ChefHat, ExternalLink } from "lucide-react";
 import UploadBox from "@/components/UploadBox";
 import ConversionSettings from "@/components/ConversionSettings";
 import ResultComparison from "@/components/ResultComparison";
@@ -14,6 +14,7 @@ const ImageSizeCompare = lazy(() => import("@/components/ImageSizeCompare"));
 const ImageDpiCalculator = lazy(() => import("@/components/ImageDpiCalculator"));
 const TextCleaner = lazy(() => import("@/components/TextCleaner"));
 const PDFTools = lazy(() => import("@/components/PDFTools"));
+const CupToGramCalculator = lazy(() => import("@/components/CupToGramCalculator"));
 import InfoPages from "@/components/InfoPages";
 import InfoPageNav, { type InfoPageKey } from "@/components/InfoPageNav";
 import SEOInfoPage from "@/components/SEOInfoPage";
@@ -28,7 +29,7 @@ import SupportCTA, { SupportButton } from "@/components/SupportCTA";
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
 const CONVERSION_QUALITY = 0.9;
 
-type Category = "image" | "qr" | "calculator" | "text" | "pdf" | "time";
+type Category = "image" | "qr" | "calculator" | "text" | "pdf" | "time" | "cup";
 type ImageMode = "convert" | "compress" | "resize" | "edit" | "batch" | "compare" | "dpi";
 type TextMode = "counter" | "cleaner";
 type CalculatorMode = "basic" | "percent" | "discount" | "vat" | "date" | "unit" | "ratio" | "change" | "margin" | "loan" | "installment" | "time";
@@ -51,6 +52,7 @@ function MainApp() {
     if (["calculator", "loan-calculator", "installment-calculator", "unit-converter", "time-calculator"].includes(requestedTool ?? "")) return "calculator";
     if (["text-tools", "text-cleaner"].includes(requestedTool ?? "")) return "text";
     if (requestedTool === "pdf-tools") return "pdf";
+    if (requestedTool === "cup-to-gram") return "cup";
     return "image";
   });
   const [imageMode, setImageMode] = useState<ImageMode>(() => ({
@@ -135,7 +137,7 @@ function MainApp() {
     `group flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 text-center text-xs font-bold leading-tight transition-all sm:px-3 sm:text-sm ${active ? "bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow-sm" : "bg-white/70 text-gray-600 hover:bg-white"}`;
 
 
-  const activeGuideKey = category === "image"
+  const activeGuideKey = category === "cup" ? "cup-to-gram" : category === "image"
     ? ({convert:"image-converter",compress:"image-compressor",resize:"image-resizer",edit:"image-editor",batch:"batch-converter",compare:"image-size-compare",dpi:"image-dpi-calculator"} as const)[imageMode]
     : category === "pdf" ? "pdf-tools" : category === "qr" ? "qr-code" : category === "calculator" ? ({loan:"loan-calculator",installment:"installment-calculator",unit:"unit-converter",time:"time-calculator"} as const)[activeCalculatorMode as "loan" | "installment" | "unit" | "time"] ?? "calculator" : category === "text" ? (textMode === "cleaner" ? "text-cleaner" : "text-tools") : null;
   return (
@@ -205,11 +207,11 @@ function MainApp() {
               <span className="whitespace-nowrap">{copy("온라인 타이머","Online Timer","オンラインタイマー","在线计时器")}</span>
               <span className={`whitespace-nowrap text-[10px] font-medium ${category === "time" ? "text-blue-500" : "text-slate-400"}`}>{ko ? "1~60분 · 직접 설정 · 전체화면" : "1–60 min · Custom · Fullscreen"}</span>
             </button>
-            <a href="/cup-to-gram" target="_blank" rel="noopener noreferrer" className={categoryButton(false)} aria-label={ko ? "새 탭에서 컵 그램 변환기 열기" : "Open Cup to Gram Converter in a new tab"}>
-              <ChefHat className="h-6 w-6 text-slate-400 transition-transform group-hover:scale-105" />
+            <button type="button" onClick={() => { selectCategory("cup"); rememberTool("cup"); }} className={categoryButton(category === "cup")} aria-label={ko ? "메인 페이지에서 컵 그램 변환기 사용" : "Use Cup to Gram Converter on this page"}>
+              <ChefHat className={`h-6 w-6 transition-transform group-hover:scale-105 ${category === "cup" ? "text-blue-600" : "text-slate-400"}`} />
               <span className="whitespace-nowrap">{copy("컵 그램 변환","Cup to Gram")}</span>
-              <span className="whitespace-nowrap text-[10px] font-medium text-slate-400">{ko ? "재료별 요리 계량" : "Ingredient measurements"}</span>
-            </a>
+              <span className={`whitespace-nowrap text-[10px] font-medium ${category === "cup" ? "text-blue-500" : "text-slate-400"}`}>{ko ? "재료별 요리 계량" : "Ingredient measurements"}</span>
+            </button>
           <a href="/time-zone-overlap" className={categoryButton(false)} aria-label={ko ? "시간대 겹침 찾기" : "Time Zone Overlap Finder"}>
               <Clock3 className="h-6 w-6 text-slate-400 transition-transform group-hover:scale-105" />
               <span className="whitespace-nowrap">{copy("시간대 겹침","Time Zone Overlap")}</span>
@@ -246,7 +248,8 @@ function MainApp() {
                   text: { ko: "글자 수·바이트", en: "Character counter", category: "text", textMode: "counter" },
                   cleaner: { ko: "텍스트 정리", en: "Text cleaner", category: "text", textMode: "cleaner" },
                   pdf: { ko: "PDF 도구", en: "PDF tools", category: "pdf" },
-                  timer: { ko: "온라인 타이머", en: "Online timer", category: "time" }
+                  timer: { ko: "온라인 타이머", en: "Online timer", category: "time" },
+                  cup: { ko: "컵 그램 변환", en: "Cup to Gram", category: "cup" }
                 };
                 const item = recentMap[id];
                 if (!item) return null;
@@ -302,10 +305,20 @@ function MainApp() {
           </section>
         )}
 
+        {category === "cup" && (
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-100 bg-blue-50/70 px-4 py-3">
+            <p className="text-sm leading-5 text-blue-800">{ko ? "메인 페이지에서 바로 계산할 수 있습니다. 별도 화면이 필요하면 새 창으로 열어 사용하세요." : "Use the converter right here, or open a separate window when you need more space."}</p>
+            <a href="/cup-to-gram" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg border border-blue-200 bg-white px-3 py-2 text-xs font-bold text-blue-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50">
+              {ko ? "새 창에서 열기" : "Open in a new window"} <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        )}
+
         {error && <div className="mb-4 flex items-start gap-2 rounded-xl border border-red-100/50 bg-red-50/80 px-4 py-2.5"><AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-red-600" /><p className="text-sm text-red-700">{error}</p></div>}
 
         <Suspense fallback={<div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">{ko ? "도구를 불러오는 중..." : "Loading tool..."}</div>}>
-          {category === "time" ? <TimerPage /> :
+          {category === "cup" ? <CupToGramCalculator /> :
+          category === "time" ? <TimerPage /> :
           category === "qr" ? <QRGenerator /> :
          category === "calculator" ? <CompoundCalculator initialMode={calculatorMode} onModeChange={setActiveCalculatorMode} /> :
          category === "text" ? (textMode === "cleaner" ? <TextCleaner /> : <TextCounter />) :

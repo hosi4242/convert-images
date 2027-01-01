@@ -207,7 +207,7 @@ export const toolEntry: Partial<Record<PageKey, string>> = {
   "image-dpi-calculator": "image-dpi-calculator", "image-editor": "image-editor", "batch-converter": "batch-converter", "qr-code": "qr-code",
   "calculator": "calculator", "loan-calculator": "loan-calculator",
   "installment-calculator": "installment-calculator", "unit-converter": "unit-converter",
-  "time-calculator": "time-calculator", "time-zone-overlap": "time-zone-overlap", "cup-to-gram": "cup-to-gram", "text-tools": "text-tools",
+  "time-calculator": "time-calculator", "time-zone-overlap": "time-zone-overlap", "text-tools": "text-tools",
   "text-cleaner": "text-cleaner", "pdf-tools": "pdf-tools"
 };
 

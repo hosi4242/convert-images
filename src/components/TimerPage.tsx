@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Clock3, RotateCcw, Maximize2, Volume2, VolumeX } from "lucide-react";
 import { useI18n } from "@/i18n/I18nContext";
 import LanguageSelector from "@/components/LanguageSelector";
-import SupportCTA from "@/components/SupportCTA";
+import SupportCTA, { SupportButton } from "@/components/SupportCTA";
 
 const PRESETS = [1, 5, 10, 15, 25, 30, 60];
 
@@ -157,6 +157,7 @@ export default function TimerPage() {
       <div className={standalone ? "mx-auto max-w-4xl" : ""}>
         {standalone && (
           <div className="mb-3 flex items-center justify-between gap-2">
+            <SupportButton />
             <a href="/" className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-600 shadow-sm hover:border-blue-200 hover:text-blue-700">
               <ArrowLeft className="h-4 w-4" />{copy("도구로 돌아가기","Back to tools","ツールに戻る","返回工具")}
             </a>

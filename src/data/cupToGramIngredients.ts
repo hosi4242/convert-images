@@ -1,5 +1,7 @@
-export type CupToGramIngredient = { slug:string; name:string; nameKo:string; category:string; categoryKo:string; gPerCup:number; method:string; methodKo:string; aliases:string[]; note:string; noteKo:string; sourceName:string; sourceUrl:string; sourceChecked:string };
+export type IngredientFaq = { q: string; a: string };
+export type CupToGramIngredient = { slug:string; name:string; nameKo:string; category:string; categoryKo:string; gPerCup:number; method:string; methodKo:string; aliases:string[]; note:string; noteKo:string; sourceName:string; sourceUrl:string; sourceChecked:string; range:[number,number]; faq:IngredientFaq[]; related:string[] };
 
+// Only the 12 source-verified live ingredients are included. Draft records remain unpublished.
 export const cupToGramIngredients: CupToGramIngredient[] = [
   {
     "slug": "all-purpose-flour",
@@ -19,6 +21,29 @@ export const cupToGramIngredients: CupToGramIngredient[] = [
     "sourceName": "King Arthur Baking Ingredient Weight Chart",
     "sourceUrl": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
     "sourceChecked": "2026-10-18",
+    "range": [
+      115,
+      135
+    ],
+    "faq": [
+      {
+        "q": "How many grams are in 1 US cup of all-purpose flour?",
+        "a": "CupToGram uses about 120 g for one US cup when the flour is spooned into the cup and leveled. Scooping directly from the bag can pack in more flour, so this estimate depends on the stated method."
+      },
+      {
+        "q": "Should I scoop flour straight from the bag?",
+        "a": "It is better to loosen the flour first, spoon it into a dry cup, and level the top without tapping. Scooping with the cup can compact the flour and make the measurement heavier."
+      },
+      {
+        "q": "Can I use this conversion for every flour?",
+        "a": "No. Cake flour, whole-wheat flour, almond flour, and other types have different textures and reference weights. Select the exact flour named in the recipe."
+      }
+    ],
+    "related": [
+      "bread-flour",
+      "granulated-sugar",
+      "brown-sugar"
+    ]
   },
   {
     "slug": "bread-flour",
@@ -37,6 +62,29 @@ export const cupToGramIngredients: CupToGramIngredient[] = [
     "sourceName": "King Arthur Baking Ingredient Weight Chart",
     "sourceUrl": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
     "sourceChecked": "2026-10-18",
+    "range": [
+      117,
+      137
+    ],
+    "faq": [
+      {
+        "q": "How many grams are in a cup of bread flour?",
+        "a": "The current reference is about 120 g per US cup when spooned and leveled. Use the gram weight in your recipe if it gives one, because milling and measuring technique can change the result."
+      },
+      {
+        "q": "Can I measure bread flour by scooping?",
+        "a": "Scooping directly from the bag may compact the flour. For a more consistent volume measure, loosen it, spoon it into the cup, and level the excess."
+      },
+      {
+        "q": "Is bread flour the same as all-purpose flour by weight?",
+        "a": "Their reference cup weights may be similar, but the flours have different protein characteristics and are not interchangeable in every recipe. Follow the recipe’s specified flour type."
+      }
+    ],
+    "related": [
+      "all-purpose-flour",
+      "granulated-sugar",
+      "brown-sugar"
+    ]
   },
   {
     "slug": "granulated-sugar",
@@ -55,6 +103,29 @@ export const cupToGramIngredients: CupToGramIngredient[] = [
     "sourceName": "King Arthur Baking Ingredient Weight Chart",
     "sourceUrl": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
     "sourceChecked": "2026-10-18",
+    "range": [
+      184,
+      216
+    ],
+    "faq": [
+      {
+        "q": "How many grams are in 1 cup of granulated sugar?",
+        "a": "CupToGram’s reference is about 198 g per US cup. Fill a dry measuring cup and level the top without pressing the sugar down."
+      },
+      {
+        "q": "Should granulated sugar be packed into the cup?",
+        "a": "Usually it should be leveled rather than packed unless the recipe says otherwise. Pressing or shaking the cup can change how much sugar fits."
+      },
+      {
+        "q": "Can I use this weight for brown or powdered sugar?",
+        "a": "No. Brown sugar is often measured packed, while powdered sugar is much lighter by volume. Choose the specific sugar page for the recipe ingredient."
+      }
+    ],
+    "related": [
+      "brown-sugar",
+      "powdered-sugar",
+      "honey"
+    ]
   },
   {
     "slug": "brown-sugar",
@@ -74,6 +145,29 @@ export const cupToGramIngredients: CupToGramIngredient[] = [
     "sourceName": "King Arthur Baking Ingredient Weight Chart",
     "sourceUrl": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
     "sourceChecked": "2026-10-18",
+    "range": [
+      196,
+      230
+    ],
+    "faq": [
+      {
+        "q": "How many grams are in a cup of brown sugar?",
+        "a": "The reference shown here is about 213 g per US cup when packed. Moisture and how firmly it is packed can change the weight."
+      },
+      {
+        "q": "What does packed brown sugar mean?",
+        "a": "Press the brown sugar into the measuring cup so it holds the cup’s shape when turned out, if the recipe calls for packed sugar. Do not assume packed and loose measurements are equivalent."
+      },
+      {
+        "q": "Can light and dark brown sugar weigh differently?",
+        "a": "They can differ with moisture, product formulation, and packing. Use the exact recipe instruction and weigh the ingredient when repeatability matters."
+      }
+    ],
+    "related": [
+      "granulated-sugar",
+      "powdered-sugar",
+      "honey"
+    ]
   },
   {
     "slug": "powdered-sugar",
@@ -93,6 +187,29 @@ export const cupToGramIngredients: CupToGramIngredient[] = [
     "sourceName": "King Arthur Baking Ingredient Weight Chart",
     "sourceUrl": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
     "sourceChecked": "2026-10-18",
+    "range": [
+      110,
+      130
+    ],
+    "faq": [
+      {
+        "q": "How many grams are in a cup of powdered sugar?",
+        "a": "The reference on this page is about 113 g per US cup, measured unsifted and leveled. Sifting changes how loosely the powder sits in the cup."
+      },
+      {
+        "q": "Should powdered sugar be sifted before measuring?",
+        "a": "Follow the recipe wording. '1 cup sifted powdered sugar' generally means sift first and then measure; '1 cup powdered sugar, sifted' may mean measure before sifting."
+      },
+      {
+        "q": "Can powdered sugar replace granulated sugar cup for cup?",
+        "a": "Not reliably. Their textures, weights, and effects on a recipe differ. Use the type and amount specified by the recipe."
+      }
+    ],
+    "related": [
+      "granulated-sugar",
+      "all-purpose-flour",
+      "cornstarch"
+    ]
   },
   {
     "slug": "butter",
@@ -112,6 +229,29 @@ export const cupToGramIngredients: CupToGramIngredient[] = [
     "sourceName": "King Arthur Baking Ingredient Weight Chart",
     "sourceUrl": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
     "sourceChecked": "2026-10-18",
+    "range": [
+      209,
+      245
+    ],
+    "faq": [
+      {
+        "q": "How many grams are in 1 US cup of butter?",
+        "a": "The reference is about 227 g per US cup, commonly equivalent to two standard US sticks. Package sizes and markings can differ by country."
+      },
+      {
+        "q": "Is melted butter measured before or after melting?",
+        "a": "Follow the recipe wording. A recipe may mean a measured amount of solid butter that is then melted, or a measured volume of melted butter; those instructions should not be assumed identical."
+      },
+      {
+        "q": "What is the easiest way to measure butter?",
+        "a": "Use the package’s tablespoon or cup markings when available, or weigh it on a kitchen scale. A scale is especially helpful when the recipe gives grams."
+      }
+    ],
+    "related": [
+      "milk",
+      "all-purpose-flour",
+      "honey"
+    ]
   },
   {
     "slug": "honey",
@@ -130,6 +270,29 @@ export const cupToGramIngredients: CupToGramIngredient[] = [
     "sourceName": "King Arthur Baking Ingredient Weight Chart",
     "sourceUrl": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
     "sourceChecked": "2026-10-18",
+    "range": [
+      313,
+      367
+    ],
+    "faq": [
+      {
+        "q": "How many grams are in a cup of honey?",
+        "a": "CupToGram’s reference is about 336 g per US cup. Honey is denser than water, so it weighs substantially more than the same volume of water."
+      },
+      {
+        "q": "How can I stop honey sticking to the measuring cup?",
+        "a": "A lightly coated measuring cup or spoon can help honey release. For a repeatable amount, weighing the honey is often easier than judging the volume after it sticks to the utensil."
+      },
+      {
+        "q": "Can I use the honey conversion for maple syrup?",
+        "a": "Not automatically. Honey and maple syrup have different densities and product characteristics. Use the matching ingredient page and check its verification status."
+      }
+    ],
+    "related": [
+      "granulated-sugar",
+      "milk",
+      "all-purpose-flour"
+    ]
   },
   {
     "slug": "milk",
@@ -148,6 +311,29 @@ export const cupToGramIngredients: CupToGramIngredient[] = [
     "sourceName": "King Arthur Baking Ingredient Weight Chart",
     "sourceUrl": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
     "sourceChecked": "2026-10-18",
+    "range": [
+      225,
+      265
+    ],
+    "faq": [
+      {
+        "q": "How many grams are in a US cup of milk?",
+        "a": "The reference is about 227 g per US cup. The exact mass can vary slightly with fat content and product formulation."
+      },
+      {
+        "q": "Should milk be measured in a dry or liquid cup?",
+        "a": "Use a liquid measuring jug on a level surface and read the line at eye level. For the most repeatable gram amount, weigh the milk if your recipe provides a weight."
+      },
+      {
+        "q": "Is 1 ml of milk exactly 1 gram?",
+        "a": "Not exactly. Milliliters measure volume and grams measure mass; milk is slightly different from water and can vary by formulation."
+      }
+    ],
+    "related": [
+      "butter",
+      "honey",
+      "all-purpose-flour"
+    ]
   },
   {
     "slug": "cocoa-powder",
@@ -166,6 +352,29 @@ export const cupToGramIngredients: CupToGramIngredient[] = [
     "sourceName": "King Arthur Baking Ingredient Weight Chart",
     "sourceUrl": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
     "sourceChecked": "2026-10-18",
+    "range": [
+      78,
+      92
+    ],
+    "faq": [
+      {
+        "q": "How many grams are in a cup of cocoa powder?",
+        "a": "The reference shown is about 84 g per US cup when spooned and leveled. Cocoa powder can settle or compact, so the method matters."
+      },
+      {
+        "q": "Should cocoa powder be packed into the cup?",
+        "a": "Generally, spoon it gently into a dry measuring cup and level it unless your recipe specifies another method. Avoid pressing it down."
+      },
+      {
+        "q": "Can cocoa powder be measured like flour?",
+        "a": "The same spoon-and-level approach can help, but cocoa powder has its own reference weight. Do not use the flour conversion factor for cocoa."
+      }
+    ],
+    "related": [
+      "all-purpose-flour",
+      "powdered-sugar",
+      "granulated-sugar"
+    ]
   },
   {
     "slug": "rolled-oats",
@@ -184,6 +393,29 @@ export const cupToGramIngredients: CupToGramIngredient[] = [
     "sourceName": "King Arthur Baking Ingredient Weight Chart",
     "sourceUrl": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
     "sourceChecked": "2026-10-18",
+    "range": [
+      83,
+      97
+    ],
+    "faq": [
+      {
+        "q": "How many grams are in a cup of rolled oats?",
+        "a": "The reference is about 89 g per US cup for old-fashioned or rolled oats. Oat shape, brand, and whether the cup is shaken or compressed can affect the result."
+      },
+      {
+        "q": "Should rolled oats be pressed into the cup?",
+        "a": "Usually no. Add them to the cup without deliberately compressing them, then level the top. Weighing is more repeatable for baking."
+      },
+      {
+        "q": "Can I use this value for oat flour or cooked oats?",
+        "a": "No. Ground oat flour and cooked oats have different volume-to-weight relationships. Match the ingredient form in the recipe."
+      }
+    ],
+    "related": [
+      "white-rice",
+      "all-purpose-flour",
+      "granulated-sugar"
+    ]
   },
   {
     "slug": "white-rice",
@@ -202,6 +434,29 @@ export const cupToGramIngredients: CupToGramIngredient[] = [
     "sourceName": "King Arthur Baking Ingredient Weight Chart",
     "sourceUrl": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
     "sourceChecked": "2026-10-18",
+    "range": [
+      190,
+      205
+    ],
+    "faq": [
+      {
+        "q": "How many grams are in a cup of uncooked white rice?",
+        "a": "CupToGram uses about 198 g per US cup as a reference estimate, calculated from the King Arthur Baking chart’s 99 g per 1/2 cup of dry long-grain rice. Other rice varieties may differ, so weigh the rice when precision matters."
+      },
+      {
+        "q": "Does the conversion apply to cooked rice?",
+        "a": "No. Cooking adds water and changes the weight and volume. This entry is for uncooked dry rice only; do not use it for cooked rice."
+      },
+      {
+        "q": "How should I measure uncooked rice?",
+        "a": "Use a dry US cup, fill it without pressing the grains, and level the surface. Check the rice type specified by your recipe; weighing the dry rice gives the most repeatable result."
+      }
+    ],
+    "related": [
+      "rolled-oats",
+      "all-purpose-flour",
+      "cornstarch"
+    ]
   },
   {
     "slug": "cornstarch",
@@ -221,5 +476,28 @@ export const cupToGramIngredients: CupToGramIngredient[] = [
     "sourceName": "King Arthur Baking Ingredient Weight Chart",
     "sourceUrl": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
     "sourceChecked": "2026-10-18",
+    "range": [
+      118,
+      138
+    ],
+    "faq": [
+      {
+        "q": "How many grams are in a cup of cornstarch?",
+        "a": "The reference is about 112 g per US cup when spooned and leveled. Fine starch can compact, so avoid scooping and pressing it into the cup."
+      },
+      {
+        "q": "Is cornstarch the same as cornflour?",
+        "a": "Terminology varies by country. In US usage, cornstarch is the fine starch used for thickening; in some other regions, 'cornflour' may mean a different milled corn product. Check the recipe and package."
+      },
+      {
+        "q": "Can cornstarch be measured like all-purpose flour?",
+        "a": "The spoon-and-level technique can help, but cornstarch has a different reference weight. Use the cornstarch conversion rather than the flour value."
+      }
+    ],
+    "related": [
+      "cocoa-powder",
+      "all-purpose-flour",
+      "powdered-sugar"
+    ]
   }
 ];

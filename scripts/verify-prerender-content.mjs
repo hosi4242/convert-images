@@ -66,8 +66,14 @@ for (const route of routes) {
     if (!/사용 예시|Examples/i.test(contentHtml)) fail(route, "usage examples heading is absent from prerendered HTML");
     if (!/자주 묻는 질문|Frequently asked questions/i.test(contentHtml)) fail(route, "FAQ heading is absent from prerendered HTML");
 
-    const visibleFaqCount = (contentHtml.match(/<details\b/gi) ?? []).length;
-    if (visibleFaqCount < 3) fail(route, `expected at least 3 visible FAQ entries; found ${visibleFaqCount}`);
+    // Count only entries inside the dedicated SEO FAQ section. Some tools (such as
+    // Cup to Gram) also use <details> for ingredient guides and reference tables.
+    const faqSection = [...contentHtml.matchAll(/<section\b[^>]*>[\\s\\S]*?<\\/section>/gi)]
+      .find(([section]) => /자주 묻는 질문|Frequently asked questions/i.test(section));
+    const visibleFaqCount = faqSection
+      ? (faqSection[0].match(/<details\\b/gi) ?? []).length
+      : 0;
+    if (visibleFaqCount < 3) fail(route, `expected at least 3 FAQ entries in the FAQ section; found ${visibleFaqCount}`);
 
     const schemaMatch = html.match(/<script id="toolmingle-seo-jsonld" type="application\/ld\+json">([\s\S]*?)<\/script>/i);
     if (!schemaMatch) fail(route, "JSON-LD structured data is missing");

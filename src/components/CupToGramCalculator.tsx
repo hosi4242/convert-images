@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ChefHat, Search, Scale, Info, RotateCcw } from "lucide-react";
+import { ChefHat, Search, Scale, Info, RotateCcw, ExternalLink } from "lucide-react";
 import { useI18n } from "@/i18n/I18nContext";
 import { cupToGramIngredients } from "@/data/cupToGramIngredients";
 type ConversionMode="cup-to-grams"|"grams-to-cups"|"tablespoon-to-grams"|"teaspoon-to-grams"|"cup-to-ounces";
@@ -56,6 +56,10 @@ export default function CupToGramCalculator(){
     </details>
     <p className="text-xs leading-5 text-slate-500">{ko?"이 자료는 참고용이며 모든 제품과 계량 환경에 동일하게 적용되는 절대값은 아닙니다. 정확한 베이킹에는 주방 저울을 사용하세요.":"These values are estimates, not universal constants. Ingredient brands and measuring conditions vary; use a kitchen scale when precision matters."}</p>
    </div>
+  </div>
+  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3">
+   <span className="text-xs text-slate-500">{ko?"독립된 화면에서 전체 기능을 사용하려면 새 창으로 열 수 있습니다.":"Open the standalone version in a new tab for the full independent experience."}</span>
+   <a href="/cup-to-gram" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-slate-600 hover:border-blue-200 hover:text-blue-700"><ExternalLink className="h-3.5 w-3.5" />{ko?"새 창에서 열기":"Open in new tab"}</a>
   </div>
  </section>;
 }

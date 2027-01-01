@@ -147,14 +147,15 @@ export default function TimeZoneOverlapPlanner() {
     setPlanner(current => current ? updater(current) : current);
     setStatus("");
   };
-  const updateSchedule = (index: number, patch: Partial<Schedule>) => updatePlanner(current => {
-    const schedules = current.schedules.map((item, i) => i === index ? { ...item, ...patch } : item);
+  const updateSchedule = (index: number, patch: Partial<Schedule>) => {
+    if (!planner) return;
+    const schedules = planner.schedules.map((item, i) => i === index ? { ...item, ...patch } : item);
     if (schedules[index].start === schedules[index].end) {
       setStatus(ko ? "시작 시간과 종료 시간은 같을 수 없습니다." : "Start and end times must be different.");
-      return current;
+      return;
     }
-    return { ...current, schedules };
-  });
+    updatePlanner(current => ({ ...current, schedules }));
+  };
   const selectCity = (index: number, cityId: string) => {
     const city = cities.find(item => item.id === cityId);
     if (!city) return;

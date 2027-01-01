@@ -9,7 +9,8 @@ export function SupportButton() {
   return (
     <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer"
       aria-label={ko ? "ToolMingle 후원하기" : "Support ToolMingle"}
-      className="inline-flex min-h-9 items-center justify-center rounded-lg bg-white/15 px-2 py-1 text-xs font-bold text-white transition hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-600">
+      className="inline-flex min-h-9 items-center justify-center gap-1 rounded-lg border border-amber-300/80 bg-amber-400 px-2.5 py-1 text-xs font-extrabold text-amber-950 shadow-sm shadow-blue-900/10 transition hover:-translate-y-px hover:bg-amber-500 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-600">
+      <Coffee className="h-3.5 w-3.5" aria-hidden="true" />
       {ko ? "후원하기" : "Support"}
     </a>
   );

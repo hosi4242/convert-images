@@ -123,7 +123,7 @@ export default function TimeZoneOverlapPlanner() {
         if (!loadedEngine || !loadedCities?.length) throw new Error("The time-zone data is unavailable.");
         const nowMs = Date.now();
         const detectedTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-        const initial = loadedEngine.parseUrlState("", { cities: loadedCities, nowMs, detectedTz });
+        const initial = loadedEngine.parseUrlState(window.location.search, { cities: loadedCities, nowMs, detectedTz });
         if (active) {
           setEngine(loadedEngine);
           setCities(loadedCities);

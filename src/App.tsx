@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState, useCallback } from "react";
-import { AlertCircle, Home, Image as ImageIcon, QrCode, Calculator, Type, FileText, Clock3, Sparkles, ShieldCheck } from "lucide-react";
+import { AlertCircle, Home, Image as ImageIcon, QrCode, Calculator, Type, FileText, Clock3, Sparkles, ShieldCheck, ChefHat } from "lucide-react";
 import UploadBox from "@/components/UploadBox";
 import ConversionSettings from "@/components/ConversionSettings";
 import ResultComparison from "@/components/ResultComparison";
@@ -165,7 +165,7 @@ function MainApp() {
               {copy("필요한 도구를 한곳에서","All the tools you need, in one place","必要なツールをひとつに","所需工具一站式使用")}
             </h1>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-blue-50 sm:text-base">
-              {copy("이미지부터 PDF, QR 코드, 생활 계산, 온라인 타이머까지. 설치와 회원가입 없이 브라우저에서 간편하게 이용하세요.","Images, PDFs, QR codes, everyday calculations, and online timers — all in your browser, with no installation or sign-up.","画像、PDF、QRコード、計算、オンラインタイマーまで。インストールや登録なしでブラウザから利用できます。","图片、PDF、二维码、日常计算和在线计时器，无需安装或注册即可在浏览器中使用。")}
+              {copy("이미지부터 PDF, QR 코드, 생활 계산, 요리 계량, 온라인 타이머까지. 설치와 회원가입 없이 브라우저에서 간편하게 이용하세요.","Images, PDFs, QR codes, everyday calculations, kitchen measurements, and online timers — all in your browser, with no installation or sign-up.","画像、PDF、QRコード、計算、オンラインタイマーまで。インストールや登録なしでブラウザから利用できます。","图片、PDF、二维码、日常计算和在线计时器，无需安装或注册即可在浏览器中使用。")}
             </p>
             </div>
         </div>
@@ -205,7 +205,12 @@ function MainApp() {
               <span className="whitespace-nowrap">{copy("온라인 타이머","Online Timer","オンラインタイマー","在线计时器")}</span>
               <span className={`whitespace-nowrap text-[10px] font-medium ${category === "time" ? "text-blue-500" : "text-slate-400"}`}>{ko ? "1~60분 · 직접 설정 · 전체화면" : "1–60 min · Custom · Fullscreen"}</span>
             </button>
-            <a href="/time-zone-overlap" className={categoryButton(false)} aria-label={ko ? "시간대 겹침 찾기" : "Time Zone Overlap Finder"}>
+            <a href="/cup-to-gram" className={categoryButton(false)} aria-label={ko ? "컵 그램 변환기" : "Cup to Gram Converter"}>
+              <ChefHat className="h-6 w-6 text-slate-400 transition-transform group-hover:scale-105" />
+              <span className="whitespace-nowrap">{copy("컵 그램 변환","Cup to Gram")}</span>
+              <span className="whitespace-nowrap text-[10px] font-medium text-slate-400">{ko ? "재료별 요리 계량" : "Ingredient measurements"}</span>
+            </a>
+          <a href="/time-zone-overlap" className={categoryButton(false)} aria-label={ko ? "시간대 겹침 찾기" : "Time Zone Overlap Finder"}>
               <Clock3 className="h-6 w-6 text-slate-400 transition-transform group-hover:scale-105" />
               <span className="whitespace-nowrap">{copy("시간대 겹침","Time Zone Overlap")}</span>
               <span className="whitespace-nowrap text-[10px] font-medium text-slate-400">{ko ? "해외 회의 시간 조율" : "Global meeting planner"}</span>
@@ -348,7 +353,7 @@ function MainApp() {
         <footer className="mt-6 border-t border-slate-200/60 pt-5 pb-6 text-center text-xs leading-5 text-gray-500">
           <p>{ko ? "ToolMingle · 이미지 · QR · 계산 · 시간대 겹침 · 텍스트 · 타이머 · PDF" : "ToolMingle · Image · QR · Calculator · Time Zone Overlap · Timer · Text · PDF"}</p>
           <p className="mt-1">{ko ? "설치 없이 브라우저에서 간편하게 이용하세요." : "Simple browser-based tools with no installation required."}</p>
-          <p className="mt-2 text-[11px] leading-5 text-slate-400">{ko ? "무료 온라인 이미지·QR·계산·시간대 조율·텍스트·PDF·타이머 도구를 제공합니다." : "Free online tools for images, QR codes, calculations, time-zone planning, text, PDFs, and timers."}</p>
+          <p className="mt-2 text-[11px] leading-5 text-slate-400">{ko ? "무료 온라인 이미지·QR·계산·시간대 조율·요리 계량·텍스트·PDF·타이머 도구를 제공합니다." : "Free online tools for images, QR codes, calculations, time-zone planning, kitchen measurements, text, PDFs, and timers."}</p>
           <nav className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1.5" aria-label={ko ? "도구 안내" : "Tool guides"}>
             {[
               ...toolKeys.map((key) => ({

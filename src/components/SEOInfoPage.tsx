@@ -9,6 +9,7 @@ import SEOImageCompressor from "@/components/SEOImageCompressor";
 import SEOImageResizer from "@/components/SEOImageResizer";
 import SEOImageEditor from "@/components/SEOImageEditor";
 import TimeZoneOverlapPlanner from "@/components/TimeZoneOverlapPlanner";
+import CupToGramCalculator from "@/components/CupToGramCalculator";
 
 export default function SEOInfoPage({ page }: { page: PageKey }) {
   const { language } = useI18n();
@@ -96,7 +97,8 @@ export default function SEOInfoPage({ page }: { page: PageKey }) {
     "installment-calculator":["loan-calculator","calculator","unit-converter","time-calculator"],
     "unit-converter":["calculator","time-calculator","loan-calculator","installment-calculator"],
     "time-calculator":["time-zone-overlap","calculator","unit-converter","loan-calculator"],
-    "time-zone-overlap":["time-calculator","calculator","unit-converter"],
+    "time-zone-overlap":["time-calculator","calculator","unit-converter","cup-to-gram"],
+    "cup-to-gram":["unit-converter","calculator","time-zone-overlap"],
     "text-tools":["text-cleaner","qr-code","calculator"],
     "text-cleaner":["text-tools","qr-code","image-converter"],
     "pdf-tools":["image-converter","image-compressor","image-resizer","image-size-compare"]
@@ -116,7 +118,7 @@ export default function SEOInfoPage({ page }: { page: PageKey }) {
 
   return (
     <main className="min-h-screen bg-slate-50 px-3 py-5 sm:px-4 sm:py-10">
-      <div className={`mx-auto ${page === "time-zone-overlap" ? "max-w-5xl" : "max-w-4xl"}`}>
+      <div className={`mx-auto ${(page === "time-zone-overlap" || page === "cup-to-gram") ? "max-w-5xl" : "max-w-4xl"}`}>
         <div className="mb-3 flex items-center justify-between gap-2"><SupportButton /><LanguageSelector light /></div>
         <header className="mb-5 rounded-3xl bg-gradient-to-br from-blue-600 via-sky-500 to-cyan-400 px-5 py-7 text-white shadow-lg sm:px-10 sm:py-9">
           <div className="mb-4 inline-flex rounded-xl bg-white/15 p-3"><Icon className="h-7 w-7"/></div>
@@ -130,6 +132,7 @@ export default function SEOInfoPage({ page }: { page: PageKey }) {
           {page === "image-resizer" && <SEOImageResizer />}
           {page === "image-editor" && <SEOImageEditor />}
           {page === "time-zone-overlap" && <TimeZoneOverlapPlanner />}
+          {page === "cup-to-gram" && <CupToGramCalculator />}
           {data.sections.map(([title,body])=>(
             <section key={title} className="border-b border-slate-100 py-5 first:pt-0 last:border-b-0 last:pb-0">
               <h2 className="text-base font-extrabold text-slate-800 sm:text-lg">{title}</h2>
@@ -173,7 +176,7 @@ export default function SEOInfoPage({ page }: { page: PageKey }) {
             </section>
           )}
 
-          {!infoPages.includes(page) && page !== "image-converter" && page !== "image-compressor" && page !== "image-resizer" && page !== "image-editor" && page !== "time-zone-overlap" && (
+          {!infoPages.includes(page) && page !== "image-converter" && page !== "image-compressor" && page !== "image-resizer" && page !== "image-editor" && page !== "time-zone-overlap" && page !== "cup-to-gram" && (
             <div className="mt-7 rounded-2xl border border-blue-100 bg-blue-50/70 p-4 sm:p-5">
               <h2 className="font-bold text-slate-800">{label("바로 사용하기","Use the tool")}</h2>
               <p className="mt-1 text-sm leading-6 text-slate-600">{label("버튼을 누르면 이 기능이 선택된 상태로 열립니다. 필요한 값을 입력하거나 파일을 추가해 결과를 확인하세요.","This opens the home page with this tool selected. Enter the requested values or add a file to see your result.")}</p>

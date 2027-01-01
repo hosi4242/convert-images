@@ -205,7 +205,7 @@ function MainApp() {
               <span className="whitespace-nowrap">{copy("온라인 타이머","Online Timer","オンラインタイマー","在线计时器")}</span>
               <span className={`whitespace-nowrap text-[10px] font-medium ${category === "time" ? "text-blue-500" : "text-slate-400"}`}>{ko ? "1~60분 · 직접 설정 · 전체화면" : "1–60 min · Custom · Fullscreen"}</span>
             </button>
-            <a href="/cup-to-gram" className={categoryButton(false)} aria-label={ko ? "컵 그램 변환기" : "Cup to Gram Converter"}>
+            <a href="/cup-to-gram" target="_blank" rel="noopener noreferrer" className={categoryButton(false)} aria-label={ko ? "새 탭에서 컵 그램 변환기 열기" : "Open Cup to Gram Converter in a new tab"}>
               <ChefHat className="h-6 w-6 text-slate-400 transition-transform group-hover:scale-105" />
               <span className="whitespace-nowrap">{copy("컵 그램 변환","Cup to Gram")}</span>
               <span className="whitespace-nowrap text-[10px] font-medium text-slate-400">{ko ? "재료별 요리 계량" : "Ingredient measurements"}</span>

@@ -118,22 +118,24 @@ export default function TimeZoneOverlapPlanner() {
       try {
         await loadScript(ENGINE_URL);
         await loadScript(CITIES_URL);
-        if (!window.TZO || !window.TZO_CITIES?.length) throw new Error("The time-zone data is unavailable.");
+        const loadedEngine = window.TZO;
+        const loadedCities = window.TZO_CITIES;
+        if (!loadedEngine || !loadedCities?.length) throw new Error("The time-zone data is unavailable.");
         const nowMs = Date.now();
         const detectedTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-        const initial = window.TZO.parseUrlState("", { cities: window.TZO_CITIES, nowMs, detectedTz });
+        const initial = loadedEngine.parseUrlState("", { cities: loadedCities, nowMs, detectedTz });
         if (active) {
-          setEngine(window.TZO);
-          setCities(window.TZO_CITIES);
+          setEngine(loadedEngine);
+          setCities(loadedCities);
           setPlanner(initial);
         }
       } catch {
-        if (active) setLoadError(ko ? "시간대 계산 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요." : "The time-zone resources could not be loaded. Please try again.");
+        if (active) setLoadError("resource-error");
       }
     };
     void initialise();
     return () => { active = false; };
-  }, [ko]);
+  }, []);
 
   const result = useMemo(() => {
     if (!engine || !planner) return null;
@@ -213,7 +215,7 @@ export default function TimeZoneOverlapPlanner() {
     URL.revokeObjectURL(url);
   };
 
-  if (loadError) return <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">{loadError}</div>;
+  if (loadError) return <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">{ko ? "시간대 계산 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요." : "The time-zone resources could not be loaded. Please try again."}</div>;
   if (!planner || !engine) return <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center text-sm text-slate-500">{ko ? "시간대 계산 도구를 준비하고 있습니다..." : "Loading the time-zone planner..."}</div>;
 
   const recommendation = result?.recommendation;

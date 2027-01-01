@@ -23,6 +23,7 @@ import { convertImage, isSupportedImage, createPreviewUrl, isHeicFile, type Imag
 import type { UploadedImage } from "@/types";
 import { useI18n } from "@/i18n/I18nContext";
 import LanguageSelector from "@/components/LanguageSelector";
+import SupportCTA from "@/components/SupportCTA";
 
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
 const CONVERSION_QUALITY = 0.9;
@@ -337,6 +338,7 @@ function MainApp() {
             {(activeGuideKey || timer) && <div className="mt-5"><a href={activeGuideKey ? `/${activeGuideKey}` : "/timer"} className="text-sm font-semibold text-blue-600 hover:underline">{ko ? "상세 안내 페이지 보기" : "View the full tool guide"} →</a></div>}
           </section>;
         })()}        </>}
+        <SupportCTA />
         <footer className="mt-6 border-t border-slate-200/60 pt-5 pb-6 text-center text-xs leading-5 text-gray-500">
           <p>{ko ? "ToolMingle · 이미지 · QR · 계산 · 텍스트 · 타이머 · PDF" : "ToolMingle · Image · QR · Calculator · Timer · Text · PDF"}</p>
           <p className="mt-1">{ko ? "설치 없이 브라우저에서 간편하게 이용하세요." : "Simple browser-based tools with no installation required."}</p>

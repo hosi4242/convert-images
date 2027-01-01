@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { useI18n } from "@/i18n/I18nContext";
 
 const TOOL_URL = "https://time-zone-overlap.hosi4242.workers.dev/";
@@ -5,12 +6,29 @@ const TOOL_URL = "https://time-zone-overlap.hosi4242.workers.dev/";
 export default function TimeZoneOverlapEmbed() {
   const { language } = useI18n();
   const ko = language === "ko";
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    iframeRef.current?.contentWindow?.postMessage(
+      { type: "toolmingle-language", language },
+      "https://time-zone-overlap.hosi4242.workers.dev",
+    );
+  }, [language]);
+
+  const syncLanguage = () => {
+    iframeRef.current?.contentWindow?.postMessage(
+      { type: "toolmingle-language", language },
+      "https://time-zone-overlap.hosi4242.workers.dev",
+    );
+  };
 
   return (
     <section className="mb-8" aria-label={ko ? "시간대 겹침 도구" : "Time zone overlap tool"}>
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <iframe
-          src={TOOL_URL}
+          ref={iframeRef}
+          src={`${TOOL_URL}?embed=1&lang=${language}`}
+          onLoad={syncLanguage}
           title={ko ? "시간대 겹침 찾기 도구" : "Time Zone Overlap Finder"}
           loading="lazy"
           referrerPolicy="strict-origin-when-cross-origin"

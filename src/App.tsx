@@ -205,6 +205,11 @@ function MainApp() {
               <span className="whitespace-nowrap">{copy("온라인 타이머","Online Timer","オンラインタイマー","在线计时器")}</span>
               <span className={`whitespace-nowrap text-[10px] font-medium ${category === "time" ? "text-blue-500" : "text-slate-400"}`}>{ko ? "1~60분 · 직접 설정 · 전체화면" : "1–60 min · Custom · Fullscreen"}</span>
             </button>
+            <a href="/time-zone-overlap" className={categoryButton(false)} aria-label={ko ? "시간대 겹침 찾기" : "Time Zone Overlap Finder"}>
+              <Clock3 className="h-6 w-6 text-slate-400 transition-transform group-hover:scale-105" />
+              <span className="whitespace-nowrap">{copy("시간대 겹침","Time Zone Overlap")}</span>
+              <span className="whitespace-nowrap text-[10px] font-medium text-slate-400">{ko ? "해외 회의 시간 조율" : "Global meeting planner"}</span>
+            </a>
             <button type="button" onClick={() => { selectCategory("pdf"); rememberTool("pdf"); }} className={categoryButton(category === "pdf")}>
               <FileText className={`h-6 w-6 transition-transform group-hover:scale-105 ${category === "pdf" ? "text-blue-600" : "text-slate-400"}`} />
               <span className="whitespace-nowrap">{copy("PDF 변환","PDF Tools","PDFツール","PDF工具")}</span>
@@ -341,9 +346,9 @@ function MainApp() {
         })()}        </>}
         <SupportCTA />
         <footer className="mt-6 border-t border-slate-200/60 pt-5 pb-6 text-center text-xs leading-5 text-gray-500">
-          <p>{ko ? "ToolMingle · 이미지 · QR · 계산 · 텍스트 · 타이머 · PDF" : "ToolMingle · Image · QR · Calculator · Timer · Text · PDF"}</p>
+          <p>{ko ? "ToolMingle · 이미지 · QR · 계산 · 시간대 겹침 · 텍스트 · 타이머 · PDF" : "ToolMingle · Image · QR · Calculator · Time Zone Overlap · Timer · Text · PDF"}</p>
           <p className="mt-1">{ko ? "설치 없이 브라우저에서 간편하게 이용하세요." : "Simple browser-based tools with no installation required."}</p>
-          <p className="mt-2 text-[11px] leading-5 text-slate-400">{ko ? "무료 온라인 이미지·QR·계산·텍스트·PDF·타이머 도구를 제공합니다." : "Free online tools for images, QR codes, calculations, text, PDFs, and timers."}</p>
+          <p className="mt-2 text-[11px] leading-5 text-slate-400">{ko ? "무료 온라인 이미지·QR·계산·시간대 조율·텍스트·PDF·타이머 도구를 제공합니다." : "Free online tools for images, QR codes, calculations, time-zone planning, text, PDFs, and timers."}</p>
           <nav className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1.5" aria-label={ko ? "도구 안내" : "Tool guides"}>
             {[
               ...toolKeys.map((key) => ({

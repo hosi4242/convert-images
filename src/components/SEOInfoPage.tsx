@@ -8,7 +8,7 @@ import ImageConverterTool from "@/components/ImageConverterTool";
 import SEOImageCompressor from "@/components/SEOImageCompressor";
 import SEOImageResizer from "@/components/SEOImageResizer";
 import SEOImageEditor from "@/components/SEOImageEditor";
-import TimeZoneOverlapEmbed from "@/components/TimeZoneOverlapEmbed";
+import TimeZoneOverlapPlanner from "@/components/TimeZoneOverlapPlanner";
 
 export default function SEOInfoPage({ page }: { page: PageKey }) {
   const { language } = useI18n();
@@ -129,7 +129,7 @@ export default function SEOInfoPage({ page }: { page: PageKey }) {
           {page === "image-compressor" && <SEOImageCompressor />}
           {page === "image-resizer" && <SEOImageResizer />}
           {page === "image-editor" && <SEOImageEditor />}
-          {page === "time-zone-overlap" && <TimeZoneOverlapEmbed />}
+          {page === "time-zone-overlap" && <TimeZoneOverlapPlanner />}
           {data.sections.map(([title,body])=>(
             <section key={title} className="border-b border-slate-100 py-5 first:pt-0 last:border-b-0 last:pb-0">
               <h2 className="text-base font-extrabold text-slate-800 sm:text-lg">{title}</h2>

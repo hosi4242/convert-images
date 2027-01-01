@@ -116,7 +116,7 @@ export default function SEOInfoPage({ page }: { page: PageKey }) {
 
   return (
     <main className="min-h-screen bg-slate-50 px-3 py-5 sm:px-4 sm:py-10">
-      <div className="mx-auto max-w-4xl">
+      <div className={`mx-auto ${page === "time-zone-overlap" ? "max-w-5xl" : "max-w-4xl"}`}>
         <div className="mb-3 flex items-center justify-between gap-2"><SupportButton /><LanguageSelector light /></div>
         <header className="mb-5 rounded-3xl bg-gradient-to-br from-blue-600 via-sky-500 to-cyan-400 px-5 py-7 text-white shadow-lg sm:px-10 sm:py-9">
           <div className="mb-4 inline-flex rounded-xl bg-white/15 p-3"><Icon className="h-7 w-7"/></div>

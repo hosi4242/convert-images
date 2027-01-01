@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect } from "react";
 import LanguageSelector from "@/components/LanguageSelector";
-import SupportCTA from "@/components/SupportCTA";
+import SupportCTA, { SupportButton } from "@/components/SupportCTA";
 import { useI18n } from "@/i18n/I18nContext";
 import { faqItems, pages, practicalGuides, toolEntry, toolKeys, usageExamples, type PageKey } from "@/components/seoPageData";
 import ImageConverterTool from "@/components/ImageConverterTool";
@@ -115,7 +115,7 @@ export default function SEOInfoPage({ page }: { page: PageKey }) {
   return (
     <main className="min-h-screen bg-slate-50 px-3 py-5 sm:px-4 sm:py-10">
       <div className="mx-auto max-w-4xl">
-        <div className="mb-3 flex justify-end"><LanguageSelector light /></div>
+        <div className="mb-3 flex items-center justify-between gap-2"><SupportButton /><LanguageSelector light /></div>
         <header className="mb-5 rounded-3xl bg-gradient-to-br from-blue-600 via-sky-500 to-cyan-400 px-5 py-7 text-white shadow-lg sm:px-10 sm:py-9">
           <div className="mb-4 inline-flex rounded-xl bg-white/15 p-3"><Icon className="h-7 w-7"/></div>
           <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{data.heading}</h1>
